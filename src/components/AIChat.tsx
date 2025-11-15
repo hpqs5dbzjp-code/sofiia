@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect, forwardRef } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card'; // Removed CardHeader import
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { apiService } from '@/services/apiService';
 import { toast } from 'sonner';
@@ -64,8 +64,6 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
       return;
     } else if (currentInput.startsWith(t('purchase_command_prefix').toLowerCase())) {
       onCommandRecognized('purchase');
-      // The 'product' variable was declared but not used, so it's removed.
-      // const product = currentInput.substring(t('purchase_command_prefix').toLowerCase().length).trim();
       const aiResponseText = isLoggedIn
         ? t("opening_cart_info_toast")
         : t("purchase_login_info_toast");
@@ -103,10 +101,8 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
   };
 
   return (
-    <Card ref={ref} className="w-full mx-auto h-full flex flex-col border shadow-lg rounded-3xl bg-card text-card-foreground">
-      <CardHeader className="border-b border-border">
-        {/* Removed CardTitle */}
-      </CardHeader>
+    <Card ref={ref} className="w-full mx-auto h-full flex flex-col shadow-xl rounded-3xl bg-card text-card-foreground">
+      {/* Removed CardHeader */}
       <CardContent className="flex flex-col flex-grow p-4 overflow-hidden">
         <ScrollArea className="flex-grow h-full pr-4 mb-4">
           <div className="space-y-4">
@@ -163,9 +159,9 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
               }
             }}
             disabled={isLoading}
-            className="flex-grow bg-input border-input text-foreground focus:ring-ring focus:border-ring"
+            className="flex-grow bg-input border-input text-foreground focus:ring-ring focus:border-ring rounded-full"
           />
-          <Button onClick={handleSendMessage} disabled={isLoading} className="bg-primary hover:bg-primary/90 text-primary-foreground">
+          <Button onClick={handleSendMessage} disabled={isLoading} className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full">
             <Send className="h-4 w-4" />
             <span className="sr-only">{t("send")}</span>
           </Button>

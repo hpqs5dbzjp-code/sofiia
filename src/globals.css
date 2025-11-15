@@ -7,7 +7,7 @@
     --background: 0 0% 98%; /* Light neutral background, e.g., #FAFAFA */
     --foreground: 222.2 84% 4.9%; /* Dark text */
 
-    --card: 0 0% 100%; /* White for cards/panels */
+    --card: 210 40% 96.1%; /* Light gray for cards/panels, slightly darker than background */
     --card-foreground: 222.2 84% 4.9%; /* Dark text */
 
     --popover: 0 0% 100%; /* White */
