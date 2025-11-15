@@ -136,5 +136,8 @@
   "ai_chat_help_response": "Je peux vous aider avec des questions sur les produits, les achats et les demandes générales. Essayez des commandes comme 'Afficher mon Tableau de Bord' ou 'Acheter [produit]'.",
   "typing": "Écriture...",
   "toggle_menu": "Basculer le menu",
-  "no_language_found": "Aucune langue trouvée."
+  "no_language_found": "Aucune langue trouvée.",
+  "translation_notice_title": "Traduction Incomplète",
+  "translation_notice_description": "Certains éléments de l'interface utilisateur sont affichés en anglais en raison de traductions manquantes pour la langue sélectionnée.",
+  "dismiss": "Ignorer"
 }

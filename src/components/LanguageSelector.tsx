@@ -32,6 +32,7 @@ const allLanguages = [
   { code: "hi", name: "हिन्दी" },
   { code: "ru", name: "Русский" },
   { code: "pt", name: "Português" },
+  { code: "uk", name: "Українська" }, // Added Ukrainian
   { code: "it", name: "Italiano" },
   { code: "ko", name: "한국어" },
   { code: "nl", name: "Nederlands" },
@@ -136,7 +137,7 @@ const allLanguages = [
   { code: "ss", name: "Siswati" },
   { code: "st", name: "Sesotho" },
   { code: "tn", name: "Setswana" },
-  { code: "ts", name: "Xitsonga" },
+  { code: "ts", "name": "Xitsonga" },
   { code: "ve", name: "Tshivenḓa" },
   { code: "xh", name: "isiXhosa" },
   { code: "zu", name: "isiZulu" }

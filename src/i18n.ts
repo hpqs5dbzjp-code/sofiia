@@ -14,6 +14,7 @@ import arTranslation from './locales/ar.json';
 import hiTranslation from './locales/hi.json';
 import ruTranslation from './locales/ru.json';
 import ptTranslation from './locales/pt.json';
+import ukTranslation from './locales/uk.json'; // Import Ukrainian translation
 
 i18n
   .use(LocalStorageBackend) // To store language preference in local storage
@@ -36,6 +37,7 @@ i18n
       hi: { translation: hiTranslation },
       ru: { translation: ruTranslation },
       pt: { translation: ptTranslation },
+      uk: { translation: ukTranslation }, // Add Ukrainian
     },
     backend: {
       loadPath: '/locales/{{lng}}.json', // Path to load translations (not strictly needed with 'resources' but good practice)
