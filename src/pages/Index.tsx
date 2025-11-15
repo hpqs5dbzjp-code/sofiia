@@ -9,8 +9,8 @@ import { toast } from "sonner";
 import Sidebar from "@/components/Sidebar";
 import HelpModal from "@/components/HelpModal";
 import CartModal from "@/components/CartModal"; // Mobile Sheet
-import CartIslandPanel from "@/components/CartIslandPanel"; // Desktop Island
-import FloatingCartButton from "@/components/FloatingCartButton";
+import FloatingCartButton from "@/components/FloatingCartButton"; // Simplified for mobile
+import FloatingCartWidget from "@/components/FloatingCartWidget"; // New desktop widget
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useTranslation } from "react-i18next";
@@ -52,7 +52,7 @@ const Index = () => {
         setShowLoginRegisterModal(true);
         toast.info(t("purchase_login_info_toast"));
       } else {
-        setShowCartModal(true);
+        setShowCartModal(true); // For mobile, this opens the sheet. For desktop, FloatingCartWidget handles its own state.
         setActiveSection('cart');
         toast.info(t("opening_cart_info_toast"));
       }
@@ -112,20 +112,19 @@ const Index = () => {
 
       {/* Conditional rendering for Cart UI */}
       {isMobile ? (
-        <CartModal
-          isOpen={showCartModal}
-          onClose={() => setShowCartModal(false)}
-          onShowLoginRegister={() => setShowLoginRegisterModal(true)}
-        />
+        <>
+          <CartModal
+            isOpen={showCartModal}
+            onClose={() => setShowCartModal(false)}
+            onShowLoginRegister={() => setShowLoginRegisterModal(true)}
+          />
+          <FloatingCartButton onShowCart={() => setShowCartModal(true)} />
+        </>
       ) : (
-        <CartIslandPanel
-          isOpen={showCartModal}
-          onClose={() => setShowCartModal(false)}
+        <FloatingCartWidget
           onShowLoginRegister={() => setShowLoginRegisterModal(true)}
         />
       )}
-      
-      <FloatingCartButton onShowCart={() => setShowCartModal(true)} />
     </div>
   );
 };
