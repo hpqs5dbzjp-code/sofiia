@@ -92,7 +92,7 @@ const RegistrationPage = () => {
       const generatedLink = referralLinkGenerator(userId);
       setReferralLink(generatedLink);
       toast.info(`${t("your_referral_link")}: ${generatedLink}`, { duration: 5000 });
-      emailService.triggerRegistrationEmail(userId, values.email);
+      emailService.triggerRegistrationEmail(userId, values.email); // Pass email here
       navigate("/");
     } else {
       toast.error(result.error || t("registration_failed_toast"));

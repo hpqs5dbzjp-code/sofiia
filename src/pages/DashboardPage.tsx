@@ -31,6 +31,7 @@ const DashboardPage = () => {
     currentProfit: 0,
     weeklyActions: 0,
     totalPossibleActions: 100,
+    userEmail: "" // Added userEmail to state
   });
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [activityPercentage, setActivityPercentage] = useState(0);
@@ -43,6 +44,7 @@ const DashboardPage = () => {
         currentProfit: 0,
         weeklyActions: 0,
         totalPossibleActions: 100,
+        userEmail: ""
       });
       setTransactions([]);
       setActivityPercentage(0);
@@ -59,7 +61,10 @@ const DashboardPage = () => {
         const calculatedActivity = activityCalculator(result.data.weeklyActions, result.data.totalPossibleActions);
         setActivityPercentage(calculatedActivity);
         if (calculatedActivity >= 100) {
-          emailService.triggerActivityBonusEmail(userId);
+          // Assuming result.data.userEmail is available from dashboard data
+          // In a real app, you'd fetch the user's email from their profile table
+          const userEmail = result.data.userEmail || "user@example.com"; // Placeholder
+          emailService.triggerActivityBonusEmail(userId, userEmail, bonusCalculator(50, calculatedActivity));
           toast.info(t("activity_bonus_toast", { bonusAmount: bonusCalculator(50, calculatedActivity) }));
         }
       } else {

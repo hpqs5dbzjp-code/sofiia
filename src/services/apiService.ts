@@ -1,6 +1,7 @@
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client"; // Import Supabase client
 
-const BASE_URL = "http://localhost:5000";
+const BASE_URL = "http://localhost:5000"; // Keep for other API calls if needed, but email will use Supabase functions
 
 interface ApiResponse<T> {
   success: boolean;
@@ -84,5 +85,50 @@ export const apiService = {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ userId }),
     });
+  },
+
+  // New functions to invoke Supabase Edge Functions for emails
+  sendRegistrationEmail: async (userId: string, email: string): Promise<ApiResponse<any>> => {
+    const { data, error } = await supabase.functions.invoke('send-registration-email', {
+      body: { userId, email },
+    });
+    if (error) {
+      console.error('Supabase function error (send-registration-email):', error);
+      return { success: false, error: error.message };
+    }
+    return { success: true, data };
+  },
+
+  sendTransactionAcceptedEmail: async (userId: string, email: string, transactionId: string, productService: string, referralCommission: number, userProfit: number, currentBalance: number): Promise<ApiResponse<any>> => {
+    const { data, error } = await supabase.functions.invoke('send-transaction-accepted-email', {
+      body: { userId, email, transactionId, productService, referralCommission, userProfit, currentBalance },
+    });
+    if (error) {
+      console.error('Supabase function error (send-transaction-accepted-email):', error);
+      return { success: false, error: error.message };
+    }
+    return { success: true, data };
+  },
+
+  sendActivityBonusEmail: async (userId: string, email: string, bonusAmount: number): Promise<ApiResponse<any>> => {
+    const { data, error } = await supabase.functions.invoke('send-activity-bonus-email', {
+      body: { userId, email, bonusAmount },
+    });
+    if (error) {
+      console.error('Supabase function error (send-activity-bonus-email):', error);
+      return { success: false, error: error.message };
+    }
+    return { success: true, data };
+  },
+
+  sendPayoutNotificationEmail: async (userId: string, email: string, amount: number, updatedBalance: number): Promise<ApiResponse<any>> => {
+    const { data, error } = await supabase.functions.invoke('send-payout-notification-email', {
+      body: { userId, email, amount, updatedBalance },
+    });
+    if (error) {
+      console.error('Supabase function error (send-payout-notification-email):', error);
+      return { success: false, error: error.message };
+    }
+    return { success: true, data };
   },
 };
