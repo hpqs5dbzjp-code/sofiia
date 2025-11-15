@@ -38,6 +38,26 @@ export const apiService = {
     });
   },
 
+  login: async (credentials: any): Promise<ApiResponse<{ userId: string }>> => {
+    // Placeholder for actual login logic
+    // In a real app, this would send credentials and receive a token/user ID
+    console.log("Attempting to log in with:", credentials);
+    // Simulate API call
+    return safeFetch(`${BASE_URL}/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(credentials),
+    });
+  },
+
+  chatWithAI: async (message: string): Promise<ApiResponse<{ response: string }>> => {
+    return safeFetch(`${BASE_URL}/chat`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message }),
+    });
+  },
+
   getDashboardData: async (): Promise<ApiResponse<any>> => {
     return safeFetch(`${BASE_URL}/dashboard`);
   },
@@ -58,7 +78,6 @@ export const apiService = {
     });
   },
 
-  // Placeholder for other API calls related to referral links, etc.
   generateReferralLink: async (userId: string): Promise<ApiResponse<{ referralLink: string }>> => {
     return safeFetch(`${BASE_URL}/referral/generate`, {
       method: "POST",

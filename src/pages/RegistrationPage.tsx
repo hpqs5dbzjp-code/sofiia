@@ -1,3 +1,5 @@
+"use client";
+
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -25,6 +27,8 @@ import { apiService } from "@/services/apiService";
 import { referralLinkGenerator } from "@/utils/referralLinkGenerator";
 import { emailService } from "@/services/emailService";
 import { useState } from "react";
+import { useAuth } from "@/context/AuthContext"; // Import useAuth
+import { useNavigate } from "react-router-dom"; // Import useNavigate
 
 const formSchema = z.object({
   email: z.string().email({ message: "Invalid email address." }),
@@ -43,6 +47,8 @@ const formSchema = z.object({
 
 const RegistrationPage = () => {
   const [referralLink, setReferralLink] = useState<string | null>(null);
+  const { login } = useAuth(); // Use the login function from AuthContext
+  const navigate = useNavigate(); // Initialize useNavigate
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -65,10 +71,12 @@ const RegistrationPage = () => {
     if (result.success) {
       toast.success("Registration successful!");
       const userId = result.data?.userId || "temp-user-id"; // Replace with actual user ID from backend
+      login(userId); // Log the user in after successful registration
       const generatedLink = referralLinkGenerator(userId);
       setReferralLink(generatedLink);
       toast.info(`Your referral link: ${generatedLink}`, { duration: 5000 });
       emailService.triggerRegistrationEmail(userId, values.email);
+      navigate("/"); // Redirect to the main page after registration
     } else {
       toast.error(result.error || "Registration failed.");
     }

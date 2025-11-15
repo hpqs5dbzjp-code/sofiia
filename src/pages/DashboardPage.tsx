@@ -1,3 +1,5 @@
+"use client";
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
@@ -8,6 +10,8 @@ import { activityCalculator } from "@/utils/activityCalculator";
 import { bonusCalculator } from "@/utils/bonusCalculator";
 import { toast } from "sonner";
 import { emailService } from "@/services/emailService";
+import { useAuth } from "@/context/AuthContext"; // Import useAuth
+import { Link } from "react-router-dom"; // Import Link
 
 interface Transaction {
   id: string;
@@ -18,6 +22,7 @@ interface Transaction {
 }
 
 const DashboardPage = () => {
+  const { userId, isLoggedIn } = useAuth(); // Get userId and isLoggedIn from AuthContext
   const [dashboardData, setDashboardData] = useState({
     referralLinks: 0,
     transactionsCount: 0,
@@ -27,12 +32,25 @@ const DashboardPage = () => {
   });
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [activityPercentage, setActivityPercentage] = useState(0);
-  const userId = "user-123"; // Placeholder for actual user ID
 
   useEffect(() => {
+    if (!isLoggedIn || !userId) {
+      // If not logged in, or userId is null, do not fetch dashboard data
+      setDashboardData({
+        referralLinks: 0,
+        transactionsCount: 0,
+        currentProfit: 0,
+        weeklyActions: 0,
+        totalPossibleActions: 100,
+      });
+      setTransactions([]);
+      setActivityPercentage(0);
+      return;
+    }
+
     const fetchDashboardData = async () => {
       toast.loading("Loading dashboard data...");
-      const result = await apiService.getDashboardData();
+      const result = await apiService.getDashboardData(); // Assuming backend uses session/token for user context
       toast.dismiss();
 
       if (result.success && result.data) {
@@ -49,7 +67,7 @@ const DashboardPage = () => {
     };
 
     const fetchTransactions = async () => {
-      const result = await apiService.getTransactions();
+      const result = await apiService.getTransactions(); // Assuming backend uses session/token for user context
       if (result.success && result.data) {
         setTransactions(result.data);
       } else {
@@ -59,9 +77,23 @@ const DashboardPage = () => {
 
     fetchDashboardData();
     fetchTransactions();
-  }, []);
+  }, [isLoggedIn, userId]); // Re-run effect when login status or userId changes
 
   const videoInstructionsLink = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"; // Example link
+
+  if (!isLoggedIn) {
+    return (
+      <Card className="w-full p-6 text-center">
+        <CardTitle className="mb-4">Dashboard Access</CardTitle>
+        <CardContent>
+          <p className="text-muted-foreground">Please log in or register to view your dashboard.</p>
+          <Button asChild className="mt-4">
+            <Link to="/register">Register Now</Link>
+          </Button>
+        </CardContent>
+      </Card>
+    );
+  }
 
   return (
     <div className="container mx-auto p-4 md:p-8">
