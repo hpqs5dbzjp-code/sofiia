@@ -115,7 +115,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           <Button
             variant="ghost"
             className={cn(
-              "w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative",
+              "w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative text-wrap h-auto py-2", // Added text-wrap and adjusted padding
               isActive && "bg-sidebar-accent text-sidebar-accent-foreground",
               isCollapsed && "justify-center"
             )}
@@ -151,7 +151,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               className="text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
             >
               {isCollapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
-              <span className="sr-only">{isCollapsed ? "Expand sidebar" : "Collapse sidebar"}</span>
+              <span className="sr-only">{t("toggle_menu")}</span>
             </Button>
           )}
         </div>
@@ -175,7 +175,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               <Button
                 variant="ghost"
                 className={cn(
-                  "w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+                  "w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground text-wrap h-auto py-2", // Added text-wrap and adjusted padding
                   isCollapsed && "justify-center"
                 )}
                 onClick={handleLogout}
@@ -192,7 +192,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               <Button
                 variant="ghost"
                 className={cn(
-                  "w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+                  "w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground text-wrap h-auto py-2", // Added text-wrap and adjusted padding
                   isCollapsed && "justify-center"
                 )}
                 onClick={() => { onShowLoginRegister(); if (isMobile) setIsSheetOpen(false); }}
@@ -214,10 +214,10 @@ const Sidebar: React.FC<SidebarProps> = ({
         <SheetTrigger asChild>
           <Button variant="ghost" size="icon" className="fixed top-4 left-4 z-50">
             <Menu className="h-6 w-6" />
-            <span className="sr-only">{t("toggle_menu")}</span> {/* Use t() for translation */}
+            <span className="sr-only">{t("toggle_menu")}</span>
           </Button>
         </SheetTrigger>
-        <SheetContent side="left" className="p-0 w-[250px]">
+        <SheetContent side="left" className="p-0 w-[280px]"> {/* Adjusted sheet width */}
           {sidebarContent}
         </SheetContent>
       </Sheet>
@@ -227,7 +227,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   return (
     <div className={cn(
       "hidden lg:flex flex-col h-screen fixed left-0 top-0 z-40 transition-all duration-300 ease-in-out",
-      isCollapsed ? "w-[60px]" : "w-[250px]"
+      isCollapsed ? "w-[60px]" : "w-[var(--sidebar-width)]" // Use CSS variable for width
     )}>
       {sidebarContent}
     </div>
