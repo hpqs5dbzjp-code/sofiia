@@ -11,11 +11,12 @@
     --base-dark-tertiary-text: #777777;
 
     /* Liquid Glass Effect Properties */
-    --glass-background-color: rgba(255, 255, 255, 0.15);
-    --glass-backdrop-blur: 16px;
+    --glass-background-color: rgba(255, 255, 255, 0.10); /* soft glass base */
+    --glass-backdrop-blur: 20px;
+    --glass-backdrop-brightness: 110%;
     --glass-backdrop-saturate: 180%;
-    --glass-border-color: rgba(255, 255, 255, 0.2);
-    --glass-box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    --glass-border-color: rgba(255, 255, 255, 0.25);
+    --glass-box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
 
     /* Shadcn/ui mappings to new bright glass palette */
     --background: var(--base-light-bg);
@@ -66,9 +67,9 @@
 
   /* Apply glass effect to elements that need it directly */
   .glass-effect {
-    background-color: var(--glass-background-color);
-    backdrop-filter: blur(var(--glass-backdrop-blur)) saturate(var(--glass-backdrop-saturate));
-    -webkit-backdrop-filter: blur(var(--glass-backdrop-blur)) saturate(var(--glass-backdrop-saturate));
+    background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0) 100%), var(--glass-background-color);
+    backdrop-filter: blur(var(--glass-backdrop-blur)) brightness(var(--glass-backdrop-brightness)) saturate(var(--glass-backdrop-saturate));
+    -webkit-backdrop-filter: blur(var(--glass-backdrop-blur)) brightness(var(--glass-backdrop-brightness)) saturate(var(--glass-backdrop-saturate));
     border: 1px solid var(--glass-border-color);
     box-shadow: var(--glass-box-shadow);
   }
