@@ -168,15 +168,8 @@ const Sidebar: React.FC<SidebarProps> = ({
         <SheetContent
           side="left"
           className={cn(
-            "p-0 w-[280px] flex flex-col rounded-r-3xl", // Apply rounded corners to the sheet
+            "p-0 w-[280px] flex flex-col rounded-r-3xl glass-effect" // Added glass-effect class
           )}
-          style={{
-            backgroundColor: 'rgba(30, 30, 30, 0.5)',
-            backdropFilter: 'blur(12px) saturate(150%)',
-            WebkitBackdropFilter: 'blur(12px) saturate(150%)', // For Safari
-            border: '1px solid rgba(255, 255, 255, 0.1)',
-            boxShadow: '0 4px 12px rgba(0,0,0,0.25)',
-          }}
         >
           <div className="flex h-full flex-col justify-between text-sidebar-foreground p-4">
             {sidebarInnerContent}
@@ -190,15 +183,8 @@ const Sidebar: React.FC<SidebarProps> = ({
     <div
       className={cn(
         "hidden lg:flex flex-col h-screen fixed left-0 top-0 z-40 transition-all duration-300 ease-in-out",
-        "w-[80px] p-4 rounded-r-3xl" // Apply padding and rounded corners here
+        "w-[80px] p-4 rounded-r-3xl glass-effect" // Added glass-effect class
       )}
-      style={{
-        backgroundColor: 'rgba(30, 30, 30, 0.5)',
-        backdropFilter: 'blur(12px) saturate(150%)',
-        WebkitBackdropFilter: 'blur(12px) saturate(150%)', // For Safari
-        border: '1px solid rgba(255, 255, 255, 0.1)',
-        boxShadow: '0 4px 12px rgba(0,0,0,0.25)',
-      }}
     >
       <div className="flex h-full flex-col justify-between text-sidebar-foreground">
         {sidebarInnerContent}

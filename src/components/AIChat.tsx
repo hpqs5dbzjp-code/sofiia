@@ -100,7 +100,7 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
   };
 
   return (
-    <div ref={ref} className="w-full h-full flex flex-col">
+    <div ref={ref} className="w-full h-full flex flex-col rounded-3xl glass-effect">
       <ScrollArea className="flex-grow h-full px-4 pb-4">
         <div className="space-y-4 max-w-3xl mx-auto">
           {messages.length === 0 && (

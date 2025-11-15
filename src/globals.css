@@ -4,57 +4,73 @@
 
 @layer base {
   :root {
-    --bg-main-color: rgba(30, 30, 30, 0.85); /* Explicitly define for sidebar with transparency */
-    --bg-page-color: #262626; /* Explicitly define for main content - UPDATED */
-    --bg-panel-color: #282828;
-    --bg-elevated-color: #333333;
-    --surface-color: #3A3A3A;
-    --surface-alt-color: #444444;
+    /* Base Light Theme Colors */
+    --base-light-bg: #F0F2F5; /* Very light gray for overall background */
+    --base-dark-text: #111111; /* Dark text for contrast */
+    --base-dark-secondary-text: #444444;
+    --base-dark-tertiary-text: #777777;
 
-    --background: var(--bg-page-color); /* Main content background */
-    --foreground: #FFFFFF; /* textPrimary */
+    /* Liquid Glass Effect Properties */
+    --glass-background-color: rgba(255, 255, 255, 0.15);
+    --glass-backdrop-blur: 16px;
+    --glass-backdrop-saturate: 180%;
+    --glass-border-color: rgba(255, 255, 255, 0.2);
+    --glass-box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 
-    --card: var(--bg-panel-color);
-    --card-foreground: #FFFFFF;
+    /* Shadcn/ui mappings to new bright glass palette */
+    --background: var(--base-light-bg);
+    --foreground: var(--base-dark-text);
 
-    --popover: var(--bg-panel-color);
-    --popover-foreground: #FFFFFF;
+    --card: var(--glass-background-color); /* Cards will have glass effect */
+    --card-foreground: var(--base-dark-text);
+
+    --popover: var(--glass-background-color); /* Popovers will have glass effect */
+    --popover-foreground: var(--base-dark-text);
 
     --primary: #FF9900;
-    --primary-foreground: #0D0D0F;
+    --primary-foreground: #0D0D0F; /* Dark text on primary orange */
 
-    --secondary: var(--bg-elevated-color);
-    --secondary-foreground: #FFFFFF;
+    --secondary: #E0E0E0; /* Light gray for secondary elements */
+    --secondary-foreground: var(--base-dark-text);
 
-    --muted: var(--surface-color);
-    --muted-foreground: #E5E5E5;
+    --muted: #D0D0D0; /* Slightly darker light gray for muted elements */
+    --muted-foreground: var(--base-dark-secondary-text);
 
-    --accent: var(--surface-alt-color);
-    --accent-foreground: #FFFFFF;
+    --accent: #C0C0C0; /* Another light gray for accent elements */
+    --accent-foreground: var(--base-dark-text);
 
     --destructive: #FF4D4F;
-    --destructive-foreground: #FFFFFF;
+    --destructive-foreground: #FFFFFF; /* White text on destructive red */
 
-    --border: rgba(255,255,255,0.08);
-    --input: rgba(255,255,255,0.08);
+    --border: var(--glass-border-color); /* Border for general components */
+    --input: var(--glass-background-color); /* Input fields will have glass effect */
     --ring: #FF9900;
 
     --radius: 0.5rem;
 
-    /* Sidebar colors now explicitly use bg-main-color */
-    --sidebar-background: var(--bg-main-color);
-    --sidebar-foreground: var(--foreground);
+    /* Sidebar specific variables, now using glass effect */
+    --sidebar-background: var(--glass-background-color);
+    --sidebar-foreground: var(--base-dark-text);
     --sidebar-primary: var(--primary);
     --sidebar-primary-foreground: var(--primary-foreground);
-    --sidebar-accent: var(--accent);
-    --sidebar-accent-foreground: var(--accent-foreground);
-    --sidebar-border: var(--border);
+    --sidebar-accent: var(--accent); /* Use a light accent for hover */
+    --sidebar-accent-foreground: var(--base-dark-text); /* Dark text on light accent hover */
+    --sidebar-border: var(--glass-border-color);
     --sidebar-ring: var(--ring);
-    --sidebar-width: 80px; /* Increased sidebar width */
+    --sidebar-width: 80px;
   }
 
   body {
     @apply bg-background text-foreground;
+  }
+
+  /* Apply glass effect to elements that need it directly */
+  .glass-effect {
+    background-color: var(--glass-background-color);
+    backdrop-filter: blur(var(--glass-backdrop-blur)) saturate(var(--glass-backdrop-saturate));
+    -webkit-backdrop-filter: blur(var(--glass-backdrop-blur)) saturate(var(--glass-backdrop-saturate));
+    border: 1px solid var(--glass-border-color);
+    box-shadow: var(--glass-box-shadow);
   }
 }
 
