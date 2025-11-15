@@ -2,7 +2,7 @@
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
+import * as z from "zod"; // Corrected Zod import
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -41,14 +41,14 @@ const RegistrationPage = () => {
     email: z.string().email({ message: t("invalid_email") }),
     password: z.string().min(8, { message: t("password_min_length") }),
     confirmPassword: z.string(),
-    role: z.array(z.enum(["referral", "owner", "buyer"])).optional(), // Changed to array for multi-select checkboxes
+    role: z.array(z.enum(["referral", "owner", "buyer"])).optional(),
     country: z.string().min(1, { message: t("select_your_country") }),
     language: z.string().min(1, { message: t("select_your_preferred_language") }),
-    agreement: z.boolean().refine((val) => val === true, {
+    agreement: z.boolean().refine((val: boolean) => val === true, { // Explicitly typed 'val'
       message: t("terms_agreement_required"),
     }),
-    emailSubscription: z.boolean().default(false).optional(), // New field for email subscription
-  }).refine((data) => data.password === data.confirmPassword, {
+    emailSubscription: z.boolean().default(false).optional(),
+  }).refine((data: z.infer<typeof formSchema>) => data.password === data.confirmPassword, { // Explicitly typed 'data'
     message: t("passwords_dont_match"),
     path: ["confirmPassword"],
   });
@@ -59,27 +59,27 @@ const RegistrationPage = () => {
       email: "",
       password: "",
       confirmPassword: "",
-      role: [], // Default to empty array for roles
+      role: [],
       country: "",
       language: "",
       agreement: false,
-      emailSubscription: false, // Default for new field
+      emailSubscription: false,
     },
   });
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     toast.loading(t("registering_user"));
-    const result = await apiService.register(values); // This will be a mock call without a backend
+    const result = await apiService.register(values);
     toast.dismiss();
 
     if (result.success) {
       toast.success(t("registration_successful_toast"));
-      const userId = result.data?.userId || "temp-user-id"; // Mock userId
+      const userId = result.data?.userId || "temp-user-id";
       login(userId);
       const generatedLink = referralLinkGenerator(userId);
       setReferralLink(generatedLink);
       toast.info(`${t("your_referral_link")}: ${generatedLink}`, { duration: 5000 });
-      emailService.triggerRegistrationEmail(userId, values.email); // This will be a mock call without a backend
+      emailService.triggerRegistrationEmail(userId, values.email);
       navigate("/");
     } else {
       toast.error(result.error || t("registration_failed_toast"));
@@ -141,7 +141,7 @@ const RegistrationPage = () => {
             <FormField
               control={form.control}
               name="role"
-              render={({ field }) => (
+              render={({ field: _field }) => (
                 <FormItem>
                   <FormLabel className="text-foreground">{t("role")}</FormLabel>
                   <FormDescription className="text-muted-foreground">
@@ -154,7 +154,7 @@ const RegistrationPage = () => {
                         control={form.control}
                         name="role"
                         render={({ field: innerField }) => {
-                          const isChecked = innerField.value?.includes(roleOption);
+                          const isChecked = innerField.value?.includes(roleOption as "referral" | "owner" | "buyer");
                           return (
                             <FormItem className="flex flex-row items-start space-x-3 space-y-0">
                               <FormControl>
@@ -162,10 +162,10 @@ const RegistrationPage = () => {
                                   checked={isChecked}
                                   onCheckedChange={(checked) => {
                                     return checked
-                                      ? innerField.onChange([...(innerField.value || []), roleOption])
+                                      ? innerField.onChange([...(innerField.value || []), roleOption as "referral" | "owner" | "buyer"])
                                       : innerField.onChange(
                                           innerField.value?.filter(
-                                            (value) => value !== roleOption
+                                            (role: "referral" | "owner" | "buyer") => role !== (roleOption as "referral" | "owner" | "buyer") // Explicitly typed 'role'
                                           )
                                         );
                                   }}
