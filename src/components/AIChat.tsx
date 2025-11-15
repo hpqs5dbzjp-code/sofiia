@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, forwardRef } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -9,7 +9,7 @@ import { apiService } from '@/services/apiService';
 import { toast } from 'sonner';
 import { Send } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
-import { cn } from '@/lib/utils'; // Import cn for conditional class names
+import { cn } from '@/lib/utils';
 
 interface Message {
   id: string;
@@ -22,7 +22,7 @@ interface AIChatProps {
   onCommandRecognized: (command: 'showDashboard' | 'purchase' | 'help') => void;
 }
 
-const AIChat: React.FC<AIChatProps> = ({ onCommandRecognized }) => {
+const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized }, ref) => {
   const { isLoggedIn } = useAuth();
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
@@ -100,7 +100,7 @@ const AIChat: React.FC<AIChatProps> = ({ onCommandRecognized }) => {
   };
 
   return (
-    <Card className="w-full max-w-2xl mx-auto h-[600px] flex flex-col border-none shadow-xl dark:shadow-none bg-white dark:bg-gray-800">
+    <Card ref={ref} className="w-full max-w-2xl mx-auto h-[600px] flex flex-col border-none shadow-xl dark:shadow-none bg-white dark:bg-gray-800">
       <CardHeader className="border-b dark:border-gray-700">
         <CardTitle className="text-center text-gray-900 dark:text-gray-100">SofiIA Chat Assistant</CardTitle>
       </CardHeader>
@@ -118,15 +118,15 @@ const AIChat: React.FC<AIChatProps> = ({ onCommandRecognized }) => {
                 className={cn(
                   "flex",
                   message.sender === 'user' ? 'justify-end' : 'justify-start',
-                  "animate-fade-in-up" // Apply animation
+                  "animate-fade-in-up"
                 )}
               >
                 <div
                   className={cn(
                     "max-w-[70%] p-3 rounded-lg shadow-md",
                     message.sender === 'user'
-                      ? 'bg-blue-500 text-white' // User messages
-                      : 'bg-gray-200 text-gray-800 dark:bg-gray-700 dark:text-gray-200' // AI messages
+                      ? 'bg-blue-500 text-white'
+                      : 'bg-gray-200 text-gray-800 dark:bg-gray-700 dark:text-gray-200'
                   )}
                 >
                   {message.text}
@@ -146,7 +146,7 @@ const AIChat: React.FC<AIChatProps> = ({ onCommandRecognized }) => {
                 </div>
               </div>
             )}
-            <div ref={messagesEndRef} /> {/* Scroll target */}
+            <div ref={messagesEndRef} />
           </div>
         </ScrollArea>
         <div className="flex gap-2 pt-4 border-t dark:border-gray-700">
@@ -170,6 +170,8 @@ const AIChat: React.FC<AIChatProps> = ({ onCommandRecognized }) => {
       </CardContent>
     </Card>
   );
-};
+});
+
+AIChat.displayName = 'AIChat';
 
 export default AIChat;

@@ -7,7 +7,8 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import RegistrationPage from "./pages/RegistrationPage";
 import DashboardPage from "./pages/DashboardPage";
-import { AuthProvider } from "@/context/AuthContext"; // Import AuthProvider using alias
+import { AuthProvider } from "@/context/AuthContext";
+import { CartProvider } from "@/context/CartContext"; // Import CartProvider
 
 const queryClient = new QueryClient();
 
@@ -17,14 +18,16 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <AuthProvider> {/* Wrap routes with AuthProvider */}
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/register" element={<RegistrationPage />} />
-            <Route path="/dashboard" element={<DashboardPage />} />
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+        <AuthProvider>
+          <CartProvider> {/* Wrap with CartProvider */}
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/register" element={<RegistrationPage />} />
+              <Route path="/dashboard" element={<DashboardPage />} />
+              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </CartProvider>
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>

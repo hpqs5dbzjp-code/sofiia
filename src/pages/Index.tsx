@@ -1,20 +1,41 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import AIChat from "@/components/AIChat";
 import DashboardPage from "./DashboardPage";
 import { useAuth } from "@/context/AuthContext";
 import LoginRegisterModal from "@/components/LoginRegisterModal";
 import { toast } from "sonner";
-import Sidebar from "@/components/Sidebar"; // Import the new Sidebar component
-import { cn } from "@/lib/utils"; // Import cn for conditional class names
+import Sidebar from "@/components/Sidebar";
+import HelpModal from "@/components/HelpModal";
+import CartModal from "@/components/CartModal";
+import { cn } from "@/lib/utils";
 
 const Index = () => {
   const { isLoggedIn } = useAuth();
   const [showLoginRegisterModal, setShowLoginRegisterModal] = useState(false);
-  const [showDashboardContent, setShowDashboardContent] = useState(false); // State to control dashboard visibility
+  const [showHelpModal, setShowHelpModal] = useState(false);
+  const [showCartModal, setShowCartModal] = useState(false);
+  const [showDashboardContent, setShowDashboardContent] = useState(false);
+  const [activeSection, setActiveSection] = useState<'chat' | 'dashboard' | 'cart' | 'help' | 'home'>('chat');
 
-  const videoInstructionsLink = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"; // Example link
+  const chatRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // When user logs in, automatically show dashboard and set active section
+    if (isLoggedIn && !showDashboardContent) {
+      setShowDashboardContent(true);
+      setActiveSection('dashboard');
+    } else if (!isLoggedIn && showDashboardContent) {
+      // If logged out, hide dashboard
+      setShowDashboardContent(false);
+      setActiveSection('chat'); // Default to chat
+    }
+  }, [isLoggedIn]);
+
+  const scrollToChat = () => {
+    chatRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
 
   const handleAIChatCommand = (command: 'showDashboard' | 'purchase' | 'help') => {
     if (command === 'showDashboard') {
@@ -22,7 +43,8 @@ const Index = () => {
         setShowLoginRegisterModal(true);
         toast.info("Please log in or register to view your dashboard.");
       } else {
-        setShowDashboardContent(true); // Show dashboard if logged in
+        setShowDashboardContent(true);
+        setActiveSection('dashboard');
         toast.info("Your dashboard is displayed.");
       }
     } else if (command === 'purchase') {
@@ -30,12 +52,14 @@ const Index = () => {
         setShowLoginRegisterModal(true);
         toast.info("Please log in or register to make a purchase.");
       } else {
-        toast.info("Redirecting you to the purchase flow (not implemented yet).");
-        // In a real app, you'd navigate to a purchase page or open a purchase modal
+        setShowCartModal(true); // Open cart modal for purchase flow
+        setActiveSection('cart');
+        toast.info("Opening your cart for purchase.");
       }
     } else if (command === 'help') {
-      toast.info(`Here's some help! You can watch our video instructions: ${videoInstructionsLink}`);
-      // In a real app, you might display a help section or a more detailed response
+      setShowHelpModal(true);
+      setActiveSection('help');
+      toast.info("Opening help and instructions.");
     }
   };
 
@@ -44,11 +68,17 @@ const Index = () => {
       <Sidebar
         onToggleDashboard={setShowDashboardContent}
         showDashboardContent={showDashboardContent}
+        onShowLoginRegister={() => setShowLoginRegisterModal(true)}
+        onShowHelp={() => setShowHelpModal(true)}
+        onShowCart={() => setShowCartModal(true)}
+        onScrollToChat={scrollToChat}
+        activeSection={activeSection}
+        onSetActiveSection={setActiveSection}
       />
 
       <div className={cn(
         "flex-1 flex flex-col items-center justify-center p-4 transition-all duration-300 ease-in-out",
-        "lg:ml-[250px]" // Offset for desktop sidebar
+        "lg:ml-[250px] lg:w-[calc(100%-250px)]" // Default offset for desktop sidebar
       )}>
         <div className="text-center max-w-4xl mx-auto mb-8">
           <h1 className="text-5xl font-extrabold mb-6 leading-tight">Welcome to SofiIA</h1>
@@ -59,7 +89,7 @@ const Index = () => {
 
         <div className="grid grid-cols-1 gap-8 w-full max-w-6xl">
           {/* AI Chat Component - Always visible */}
-          <div className="flex flex-col items-center justify-center">
+          <div ref={chatRef} className="flex flex-col items-center justify-center">
             <AIChat onCommandRecognized={handleAIChatCommand} />
           </div>
 
@@ -75,6 +105,15 @@ const Index = () => {
       <LoginRegisterModal
         isOpen={showLoginRegisterModal}
         onClose={() => setShowLoginRegisterModal(false)}
+      />
+      <HelpModal
+        isOpen={showHelpModal}
+        onClose={() => setShowHelpModal(false)}
+      />
+      <CartModal
+        isOpen={showCartModal}
+        onClose={() => setShowCartModal(false)}
+        onShowLoginRegister={() => setShowLoginRegisterModal(true)}
       />
     </div>
   );
