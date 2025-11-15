@@ -46,20 +46,15 @@
     --sidebar-width: 60px; /* Fixed width for collapsed sidebar */
   }
 
-  /* Remove explicit dark theme definition as :root now defines the dark theme */
-  .dark {
-    /* No changes needed here, :root now defines the dark theme */
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* This rule is moved here to ensure the 'border-border' utility class
+   is available after Tailwind's utility classes have been generated. */
+* {
+  @apply border-border;
 }
 
 @keyframes fade-in-up {
