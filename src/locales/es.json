@@ -136,8 +136,5 @@
   "ai_chat_help_response": "Puedo ayudarte con preguntas sobre productos, compras y consultas generales. Prueba comandos como 'Mostrar mi Panel de Control' o 'Comprar [producto]'.",
   "typing": "Escribiendo...",
   "toggle_menu": "Alternar menú",
-  "no_language_found": "No se encontró el idioma.",
-  "translation_notice_title": "Traducción Incompleta",
-  "translation_notice_description": "Algunos elementos de la interfaz de usuario se muestran en inglés debido a la falta de traducciones para el idioma seleccionado.",
-  "dismiss": "Descartar"
+  "no_language_found": "No se encontró el idioma."
 }

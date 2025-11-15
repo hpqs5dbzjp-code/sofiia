@@ -136,8 +136,5 @@
   "ai_chat_help_response": "我可以帮助您解决产品问题、购买和一般查询。尝试使用“显示我的仪表盘”或“购买 [产品]”等命令。",
   "typing": "正在输入...",
   "toggle_menu": "切换菜单",
-  "no_language_found": "未找到语言。",
-  "translation_notice_title": "翻译不完整",
-  "translation_notice_description": "由于所选语言缺少翻译，某些 UI 元素以英文显示。",
-  "dismiss": "关闭"
+  "no_language_found": "未找到语言。"
 }

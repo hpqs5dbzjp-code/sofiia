@@ -136,8 +136,5 @@
   "ai_chat_help_response": "Posso ajudá-lo com perguntas sobre produtos, compras e dúvidas gerais. Tente comandos como 'Mostrar meu Painel' ou 'Comprar [produto]'.",
   "typing": "Digitando...",
   "toggle_menu": "Alternar menu",
-  "no_language_found": "Nenhum idioma encontrado.",
-  "translation_notice_title": "Tradução Incompleta",
-  "translation_notice_description": "Alguns elementos da interface do usuário são mostrados em inglês devido a traduções ausentes para o idioma selecionado.",
-  "dismiss": "Descartar"
+  "no_language_found": "Nenhum idioma encontrado."
 }

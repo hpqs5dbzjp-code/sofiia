@@ -83,7 +83,7 @@
   "language": "Langue",
   "select_your_preferred_language": "Sélectionnez votre langue préférée",
   "english": "Anglais",
-  "spanish": "Espagnol",
+  "spanish": "Español",
   "french": "Français",
   "agreement_label": "J'accepte les termes et conditions",
   "agreement_description": "Vous devez accepter nos conditions pour vous inscrire.",
@@ -136,8 +136,5 @@
   "ai_chat_help_response": "Je peux vous aider avec des questions sur les produits, les achats et les demandes générales. Essayez des commandes comme 'Afficher mon Tableau de Bord' ou 'Acheter [produit]'.",
   "typing": "Écriture...",
   "toggle_menu": "Basculer le menu",
-  "no_language_found": "Aucune langue trouvée.",
-  "translation_notice_title": "Traduction Incomplète",
-  "translation_notice_description": "Certains éléments de l'interface utilisateur sont affichés en anglais en raison de traductions manquantes pour la langue sélectionnée.",
-  "dismiss": "Ignorer"
+  "no_language_found": "Aucune langue trouvée."
 }

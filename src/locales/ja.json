@@ -136,8 +136,5 @@
   "ai_chat_help_response": "私は製品に関する質問、購入、一般的な問い合わせをお手伝いできます。「ダッシュボードを表示」や「[製品名]を購入」などのコマンドを試してください。",
   "typing": "入力中...",
   "toggle_menu": "メニューを切り替える",
-  "no_language_found": "言語が見つかりません。",
-  "translation_notice_title": "翻訳が不完全です",
-  "translation_notice_description": "選択された言語の翻訳が不足しているため、一部のUI要素は英語で表示されます。",
-  "dismiss": "閉じる"
+  "no_language_found": "言語が見つかりません。"
 }

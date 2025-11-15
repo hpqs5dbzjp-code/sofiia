@@ -12,11 +12,6 @@ import CartModal from "@/components/CartModal";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useTranslation } from "react-i18next"; // Import useTranslation
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { XCircle } from "lucide-react";
-import { Button } from "@/components/ui/button"; // Import Button component
-
-const fullySupportedLanguages = ['en', 'es', 'fr', 'de', 'zh', 'ja', 'ar', 'hi', 'ru', 'pt']; // List of languages with full translation files
 
 const Index = () => {
   const { isLoggedIn } = useAuth();
@@ -27,8 +22,7 @@ const Index = () => {
   const [showDashboardContent, setShowDashboardContent] = useState(false);
   const [activeSection, setActiveSection] = useState<'chat' | 'dashboard' | 'cart' | 'help' | 'home'>('chat');
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
-  const [showTranslationNotice, setShowTranslationNotice] = useState(false); // State for translation notice
-  const { t, i18n } = useTranslation(); // Initialize useTranslation
+  const { t } = useTranslation(); // Initialize useTranslation
 
   const chatRef = useRef<HTMLDivElement>(null);
 
@@ -43,15 +37,6 @@ const Index = () => {
       setActiveSection('chat'); // Default to chat
     }
   }, [isLoggedIn, showDashboardContent]);
-
-  useEffect(() => {
-    // Check if the current language is fully supported
-    if (!fullySupportedLanguages.includes(i18n.language)) {
-      setShowTranslationNotice(true);
-    } else {
-      setShowTranslationNotice(false);
-    }
-  }, [i18n.language]); // Re-run when language changes
 
   const scrollToChat = () => {
     chatRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -122,24 +107,6 @@ const Index = () => {
         mainContentWidthClass,
         "min-h-screen"
       )}>
-        {showTranslationNotice && (
-          <Alert className="mb-4 bg-yellow-50 border-yellow-200 text-yellow-800 dark:bg-yellow-950 dark:border-yellow-700 dark:text-yellow-200">
-            <XCircle className="h-4 w-4" />
-            <AlertTitle>{t("translation_notice_title")}</AlertTitle>
-            <AlertDescription>
-              {t("translation_notice_description")}
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setShowTranslationNotice(false)}
-                className="ml-auto p-0 h-auto text-yellow-800 dark:text-yellow-200 hover:bg-transparent"
-              >
-                {t("dismiss")}
-              </Button>
-            </AlertDescription>
-          </Alert>
-        )}
-
         <div className="flex-1 flex flex-col w-full">
           <div ref={chatRef} className="flex-1 flex flex-col">
             <AIChat onCommandRecognized={handleAIChatCommand} />

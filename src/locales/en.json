@@ -136,8 +136,5 @@
   "ai_chat_help_response": "I can help you with product questions, purchases, and general inquiries. Try commands like 'Show my Dashboard' or 'Purchase [product]'.",
   "typing": "Typing...",
   "toggle_menu": "Toggle menu",
-  "no_language_found": "No language found.",
-  "translation_notice_title": "Incomplete Translation",
-  "translation_notice_description": "Some UI elements are shown in English due to missing translations for the selected language.",
-  "dismiss": "Dismiss"
+  "no_language_found": "No language found."
 }

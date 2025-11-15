@@ -136,8 +136,5 @@
   "ai_chat_help_response": "Ich kann Ihnen bei Produktfragen, Einkäufen und allgemeinen Anfragen helfen. Probieren Sie Befehle wie 'Mein Dashboard anzeigen' oder 'Produkt [Produktname] kaufen'.",
   "typing": "Tippt...",
   "toggle_menu": "Menü umschalten",
-  "no_language_found": "Keine Sprache gefunden.",
-  "translation_notice_title": "Unvollständige Übersetzung",
-  "translation_notice_description": "Einige UI-Elemente werden aufgrund fehlender Übersetzungen für die ausgewählte Sprache auf Englisch angezeigt.",
-  "dismiss": "Schließen"
+  "no_language_found": "Keine Sprache gefunden."
 }
