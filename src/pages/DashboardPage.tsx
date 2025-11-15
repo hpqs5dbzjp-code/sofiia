@@ -89,7 +89,7 @@ const DashboardPage = () => {
 
   if (!isLoggedIn) {
     return (
-      <Card className="w-full p-6 text-center bg-card text-card-foreground rounded-lg">
+      <Card className="w-full p-6 text-center bg-card text-card-foreground rounded-lg border-none">
         <CardTitle className="mb-4 text-foreground">{t("dashboard_access")}</CardTitle>
         <CardContent>
           <p className="text-muted-foreground">{t("dashboard_login_prompt")}</p>
@@ -106,7 +106,7 @@ const DashboardPage = () => {
       <h1 className="text-3xl font-bold mb-6 text-foreground">{t("dashboard")}</h1>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <Card className="bg-card text-card-foreground rounded-lg">
+        <Card className="bg-card text-card-foreground rounded-lg border-none">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-foreground">{t("referral_links")}</CardTitle>
             <span className="text-muted-foreground">🔗</span>
@@ -118,7 +118,7 @@ const DashboardPage = () => {
             </p>
           </CardContent>
         </Card>
-        <Card className="bg-card text-card-foreground rounded-lg">
+        <Card className="bg-card text-card-foreground rounded-lg border-none">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-foreground">{t("transactions")}</CardTitle>
             <span className="text-muted-foreground">💸</span>
@@ -130,7 +130,7 @@ const DashboardPage = () => {
             </p>
           </CardContent>
         </Card>
-        <Card className="bg-card text-card-foreground rounded-lg">
+        <Card className="bg-card text-card-foreground rounded-lg border-none">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-foreground">{t("current_profit")}</CardTitle>
             <span className="text-muted-foreground">💰</span>
@@ -144,7 +144,7 @@ const DashboardPage = () => {
         </Card>
       </div>
 
-      <Card className="mb-8 bg-card text-card-foreground rounded-lg">
+      <Card className="mb-8 bg-card text-card-foreground rounded-lg border-none">
         <CardHeader>
           <CardTitle className="text-foreground">{t("weekly_activity")}</CardTitle>
         </CardHeader>
@@ -161,7 +161,7 @@ const DashboardPage = () => {
         </CardContent>
       </Card>
 
-      <Card className="mb-8 bg-card text-card-foreground rounded-lg">
+      <Card className="mb-8 bg-card text-card-foreground rounded-lg border-none">
         <CardHeader>
           <CardTitle className="text-foreground">{t("transactions_history")}</CardTitle>
         </CardHeader>
@@ -203,7 +203,7 @@ const DashboardPage = () => {
         </CardContent>
       </Card>
 
-      <Card className="bg-card text-card-foreground rounded-lg">
+      <Card className="bg-card text-card-foreground rounded-lg border-none">
         <CardHeader>
           <CardTitle className="text-foreground">{t("video_instructions")}</CardTitle>
         </CardHeader>
