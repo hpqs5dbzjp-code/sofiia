@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { useTranslation } from "react-i18next"; // Import useTranslation
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -11,7 +11,6 @@ import {
   HelpCircle,
   LogOut,
   Home,
-  MessageSquare,
   ShoppingCart,
   User,
   ChevronLeft,
@@ -24,7 +23,7 @@ import { useCart } from "@/context/CartContext";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { toast } from "sonner";
-import LanguageSelector from "./LanguageSelector"; // Import LanguageSelector
+import LanguageSelector from "./LanguageSelector";
 
 interface SidebarProps {
   onToggleDashboard: (show: boolean) => void;
@@ -32,7 +31,7 @@ interface SidebarProps {
   onShowLoginRegister: () => void;
   onShowHelp: () => void;
   onShowCart: () => void;
-  onScrollToChat: () => void;
+  // onScrollToChat removed as it's no longer used
   activeSection: 'chat' | 'dashboard' | 'cart' | 'help' | 'home';
   onSetActiveSection: (section: 'chat' | 'dashboard' | 'cart' | 'help' | 'home') => void;
   isCollapsed: boolean;
@@ -45,7 +44,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   onShowLoginRegister,
   onShowHelp,
   onShowCart,
-  onScrollToChat,
+  // onScrollToChat removed from destructuring
   activeSection,
   onSetActiveSection,
   isCollapsed,
@@ -55,7 +54,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   const { cartItemCount } = useCart();
   const isMobile = useIsMobile();
   const [isSheetOpen, setIsSheetOpen] = React.useState(false);
-  const { t } = useTranslation(); // Initialize useTranslation
+  const { t } = useTranslation();
 
   const handleLogout = () => {
     logout();
@@ -67,13 +66,6 @@ const Sidebar: React.FC<SidebarProps> = ({
   const handleDashboardClick = () => {
     onToggleDashboard(true);
     onSetActiveSection('dashboard');
-    if (isMobile) setIsSheetOpen(false);
-  };
-
-  const handleAIChatClick = () => {
-    onToggleDashboard(false);
-    onScrollToChat();
-    onSetActiveSection('chat');
     if (isMobile) setIsSheetOpen(false);
   };
 
@@ -99,7 +91,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   const renderMenuItem = (
     icon: React.ElementType,
-    labelKey: string, // Use labelKey for translation
+    labelKey: string,
     onClick: () => void,
     isActive: boolean,
     showBadge?: number,
@@ -115,14 +107,14 @@ const Sidebar: React.FC<SidebarProps> = ({
           <Button
             variant="ghost"
             className={cn(
-              "w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative text-wrap h-auto py-2", // Added text-wrap and adjusted padding
+              "w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative text-wrap h-auto py-2",
               isActive && "bg-sidebar-accent text-sidebar-accent-foreground",
               isCollapsed && "justify-center"
             )}
             onClick={onClick}
           >
             <IconComponent className={cn("h-4 w-4", !isCollapsed && "mr-2")} />
-            {!isCollapsed && t(labelKey)} {/* Use t() for translation */}
+            {!isCollapsed && t(labelKey)}
             {showBadge !== undefined && showBadge > 0 && (
               <span className="absolute right-2 top-1/2 -translate-y-1/2 ml-auto px-2 py-0.5 text-xs font-bold bg-red-500 text-white rounded-full">
                 {showBadge}
@@ -130,7 +122,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             )}
           </Button>
         </TooltipTrigger>
-        {isCollapsed && <TooltipContent side="right">{t(labelKey)}</TooltipContent>} {/* Use t() for translation */}
+        {isCollapsed && <TooltipContent side="right">{t(labelKey)}</TooltipContent>}
       </Tooltip>
     );
   };
@@ -158,7 +150,6 @@ const Sidebar: React.FC<SidebarProps> = ({
 
         {renderMenuItem(Home, "home", handleHomeClick, activeSection === 'home')}
         {isLoggedIn && renderMenuItem(LayoutDashboard, "dashboard", handleDashboardClick, showDashboardContent)}
-        {renderMenuItem(MessageSquare, "ai_chat", handleAIChatClick, activeSection === 'chat')}
         {renderMenuItem(ShoppingCart, "cart", handleCartClick, activeSection === 'cart', cartItemCount)}
         {renderMenuItem(HelpCircle, "help_instructions", handleHelpClick, activeSection === 'help')}
 
@@ -168,23 +159,23 @@ const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       <div className="mt-auto space-y-2">
-        <LanguageSelector isCollapsed={isCollapsed} /> {/* Language Selector */}
+        <LanguageSelector isCollapsed={isCollapsed} />
         {isLoggedIn ? (
           <Tooltip delayDuration={0}>
             <TooltipTrigger asChild>
               <Button
                 variant="ghost"
                 className={cn(
-                  "w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground text-wrap h-auto py-2", // Added text-wrap and adjusted padding
+                  "w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground text-wrap h-auto py-2",
                   isCollapsed && "justify-center"
                 )}
                 onClick={handleLogout}
               >
                 <LogOut className={cn("h-4 w-4", !isCollapsed && "mr-2")} />
-                {!isCollapsed && `${t("logout")} (${userId})`} {/* Use t() for translation */}
+                {!isCollapsed && `${t("logout")} (${userId})`}
               </Button>
             </TooltipTrigger>
-            {isCollapsed && <TooltipContent side="right">{`${t("logout")} (${userId})`}</TooltipContent>} {/* Use t() for translation */}
+            {isCollapsed && <TooltipContent side="right">{`${t("logout")} (${userId})`}</TooltipContent>}
           </Tooltip>
         ) : (
           <Tooltip delayDuration={0}>
@@ -192,16 +183,16 @@ const Sidebar: React.FC<SidebarProps> = ({
               <Button
                 variant="ghost"
                 className={cn(
-                  "w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground text-wrap h-auto py-2", // Added text-wrap and adjusted padding
+                  "w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground text-wrap h-auto py-2",
                   isCollapsed && "justify-center"
                 )}
                 onClick={() => { onShowLoginRegister(); if (isMobile) setIsSheetOpen(false); }}
               >
                 <User className={cn("h-4 w-4", !isCollapsed && "mr-2")} />
-                {!isCollapsed && t("login_register")} {/* Use t() for translation */}
+                {!isCollapsed && t("login_register")}
               </Button>
             </TooltipTrigger>
-            {isCollapsed && <TooltipContent side="right">{t("login_register")}</TooltipContent>} {/* Use t() for translation */}
+            {isCollapsed && <TooltipContent side="right">{t("login_register")}</TooltipContent>}
           </Tooltip>
         )}
       </div>
@@ -217,7 +208,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             <span className="sr-only">{t("toggle_menu")}</span>
           </Button>
         </SheetTrigger>
-        <SheetContent side="left" className="p-0 w-[280px]"> {/* Adjusted sheet width */}
+        <SheetContent side="left" className="p-0 w-[280px]">
           {sidebarContent}
         </SheetContent>
       </Sheet>
@@ -227,7 +218,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   return (
     <div className={cn(
       "hidden lg:flex flex-col h-screen fixed left-0 top-0 z-40 transition-all duration-300 ease-in-out",
-      isCollapsed ? "w-[60px]" : "w-[var(--sidebar-width)]" // Use CSS variable for width
+      isCollapsed ? "w-[60px]" : "w-[var(--sidebar-width)]"
     )}>
       {sidebarContent}
     </div>
