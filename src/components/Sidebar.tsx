@@ -130,7 +130,26 @@ const Sidebar: React.FC<SidebarProps> = ({
           {renderMenuItem(Home, "home", handleHomeClick, activeSection === 'home')}
           {isLoggedIn && renderMenuItem(LayoutDashboard, "dashboard", handleDashboardClick, showDashboardContent)}
           {renderMenuItem(HelpCircle, "help_instructions", handleHelpClick, activeSection === 'help')}
-          {isAdmin && renderMenuItem(ShieldCheck, "admin_panel", handleAdminClick, false, undefined, isAdmin)} {/* Admin Panel Link */}
+          
+          {isAdmin && (
+            <Tooltip delayDuration={0}>
+              <TooltipTrigger asChild>
+                <Button
+                  variant="default" // Make it stand out
+                  className={cn(
+                    "w-full justify-center relative text-wrap h-auto py-2 text-base",
+                    "bg-primary text-primary-foreground hover:bg-primary/90", // Explicit primary styling
+                    "mt-4" // Add some top margin to separate it
+                  )}
+                  onClick={handleAdminClick}
+                  aria-label={t("admin_panel")}
+                >
+                  <ShieldCheck className="h-5 w-5" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent side="right">{t("admin_panel")}</TooltipContent>
+            </Tooltip>
+          )}
 
           {isLoggedIn && renderMenuItem(LinkIcon, "referrals", () => { toast.info(t("referrals_coming_soon_toast")); if (isMobile) setIsSheetOpen(false); }, false)}
           {renderMenuItem(Settings, "settings", () => { toast.info(t("settings_coming_soon_toast")); if (isMobile) setIsSheetOpen(false); }, false)}
