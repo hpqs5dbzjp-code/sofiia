@@ -1,7 +1,7 @@
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client"; // Import Supabase client
 
-const BASE_URL = "http://localhost:5000"; // Keep for other API calls if needed, but email will use Supabase functions
+// const BASE_URL = "http://localhost:5000"; // No longer needed for auth, keep for other API calls if needed
 
 interface ApiResponse<T> {
   success: boolean;
@@ -9,6 +9,8 @@ interface ApiResponse<T> {
   error?: string;
 }
 
+// This function is now less critical for auth, as Supabase methods handle their own errors
+// Keeping it for potential future non-Supabase API calls if BASE_URL is used.
 const handleResponse = async <T>(response: Response): Promise<ApiResponse<T>> => {
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({ message: "Something went wrong parsing error" }));
@@ -19,6 +21,8 @@ const handleResponse = async <T>(response: Response): Promise<ApiResponse<T>> =>
   return { success: true, data };
 };
 
+// This function is now less critical for auth, as Supabase methods handle their own errors
+// Keeping it for potential future non-Supabase API calls if BASE_URL is used.
 const safeFetch = async <T>(url: string, options?: RequestInit): Promise<ApiResponse<T>> => {
   try {
     const response = await fetch(url, options);
@@ -31,27 +35,55 @@ const safeFetch = async <T>(url: string, options?: RequestInit): Promise<ApiResp
 };
 
 export const apiService = {
-  register: async (userData: any): Promise<ApiResponse<any>> => {
-    return safeFetch(`${BASE_URL}/register`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(userData),
+  register: async (userData: any): Promise<ApiResponse<{ userId: string }>> => {
+    const { email, password, role, first_name, last_name } = userData; // Extract role and names for meta_data
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          role: role && role.length > 0 ? role[0] : 'buyer', // Store first selected role, default to 'buyer'
+          first_name: first_name || null,
+          last_name: last_name || null,
+        },
+      },
     });
+
+    if (error) {
+      console.error("Supabase registration error:", error);
+      return { success: false, error: error.message };
+    }
+
+    if (data.user) {
+      return { success: true, data: { userId: data.user.id } };
+    } else {
+      // This case might happen if email confirmation is required but not yet done
+      return { success: false, error: "Registration successful, but user data not immediately available. Check email for confirmation." };
+    }
   },
 
   login: async (credentials: any): Promise<ApiResponse<{ userId: string }>> => {
-    // Placeholder for actual login logic
-    // In a real app, this would send credentials and receive a token/user ID
-    console.log("Attempting to log in with:", credentials);
-    // Simulate API call
-    return safeFetch(`${BASE_URL}/login`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(credentials),
+    const { email, password } = credentials;
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
     });
+
+    if (error) {
+      console.error("Supabase login error:", error);
+      return { success: false, error: error.message };
+    }
+
+    if (data.user) {
+      return { success: true, data: { userId: data.user.id } };
+    } else {
+      return { success: false, error: "Login failed: No user data returned." };
+    }
   },
 
   chatWithAI: async (message: string, language: string = 'en'): Promise<ApiResponse<{ response: string }>> => {
+    // Assuming BASE_URL is still used for AI chat
+    const BASE_URL = "http://localhost:5000";
     return safeFetch(`${BASE_URL}/chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -60,10 +92,14 @@ export const apiService = {
   },
 
   getDashboardData: async (): Promise<ApiResponse<any>> => {
+    // Assuming BASE_URL is still used for dashboard data
+    const BASE_URL = "http://localhost:5000";
     return safeFetch(`${BASE_URL}/dashboard`);
   },
 
   getTransactions: async (): Promise<ApiResponse<any>> => {
+    // Assuming BASE_URL is still used for transactions
+    const BASE_URL = "http://localhost:5000";
     return safeFetch(`${BASE_URL}/transactions`);
   },
 
@@ -80,7 +116,7 @@ export const apiService = {
         userRoles: [
           { id: 'user1', email: 'user1@example.com', role: 'referrer' },
           { id: 'user2', email: 'user2@example.com', role: 'buyer' },
-          { id: 'admin-user-id', email: 'admin@example.com', role: 'admin' },
+          { id: 'admin-user-id', email: 'admin@example.com', role: 'admin' }, // This ID will be replaced by actual Supabase user IDs
         ],
         logs: [
           { id: 'log1', timestamp: new Date().toISOString(), user: 'user1@example.com', action: 'registration' },
@@ -99,6 +135,8 @@ export const apiService = {
   },
 
   generateReferralLink: async (userId: string): Promise<ApiResponse<{ referralLink: string }>> => {
+    // Assuming BASE_URL is still used for referral link generation
+    const BASE_URL = "http://localhost:5000";
     return safeFetch(`${BASE_URL}/referral/generate`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },

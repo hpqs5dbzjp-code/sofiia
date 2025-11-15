@@ -34,7 +34,7 @@ const LoginRegisterModal: React.FC<LoginRegisterModalProps> = ({ isOpen, onClose
     const result = await apiService.login({ email, password });
     toast.dismiss();
     if (result.success && result.data?.userId) {
-      login(result.data.userId);
+      login(result.data.userId); // AuthContext will now handle session and profile fetching
       toast.success(t("login_success_toast"));
       onClose();
     } else {

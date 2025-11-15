@@ -44,12 +44,11 @@ interface RegistrationFormValues {
 }
 
 const RegistrationPage = () => {
-  const { t } = useTranslation(); // 't' is now in scope here
+  const { t } = useTranslation();
   const [referralLink, setReferralLink] = useState<string | null>(null);
   const { login } = useAuth();
   const navigate = useNavigate();
 
-  // Moved formSchema definition inside the component
   const formSchema = z.object({
     email: z.string().email({ message: t("invalid_email") }),
     password: z.string().min(8, { message: t("password_min_length") }),
@@ -82,17 +81,22 @@ const RegistrationPage = () => {
 
   const onSubmit = async (values: RegistrationFormValues) => {
     toast.loading(t("registering_user"));
-    const result = await apiService.register(values);
+    // Pass the role to the register function
+    const result = await apiService.register({
+      email: values.email,
+      password: values.password,
+      role: values.role, // Pass the selected roles
+    });
     toast.dismiss();
 
-    if (result.success) {
+    if (result.success && result.data?.userId) {
       toast.success(t("registration_successful_toast"));
-      const userId = result.data?.userId || "temp-user-id";
-      login(userId);
+      const userId = result.data.userId;
+      login(userId); // AuthContext will now handle session and profile fetching
       const generatedLink = referralLinkGenerator(userId);
       setReferralLink(generatedLink);
       toast.info(`${t("your_referral_link")}: ${generatedLink}`, { duration: 5000 });
-      emailService.triggerRegistrationEmail(userId, values.email); // Pass email here
+      emailService.triggerRegistrationEmail(userId, values.email);
       navigate("/");
     } else {
       toast.error(result.error || t("registration_failed_toast"));
