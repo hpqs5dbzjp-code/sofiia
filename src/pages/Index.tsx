@@ -1,4 +1,3 @@
-import { MadeWithDyad } from "@/components/made-with-dyad";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
@@ -17,13 +16,7 @@ const Index = () => {
           <Button asChild size="lg" variant="outline" className="border-blue-600 text-blue-600 hover:bg-blue-50 dark:border-blue-400 dark:text-blue-400 dark:hover:bg-gray-800">
             <Link to="/dashboard">Dashboard</Link>
           </Button>
-          <Button asChild size="lg" variant="secondary" className="bg-green-600 hover:bg-green-700 text-white">
-            <Link to="/admin">Admin Panel</Link>
-          </Button>
         </div>
-      </div>
-      <div className="absolute bottom-4">
-        <MadeWithDyad />
       </div>
     </div>
   );
