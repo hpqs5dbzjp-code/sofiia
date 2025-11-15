@@ -50,11 +50,11 @@ export const apiService = {
     });
   },
 
-  chatWithAI: async (message: string): Promise<ApiResponse<{ response: string }>> => {
+  chatWithAI: async (message: string, language: string = 'en'): Promise<ApiResponse<{ response: string }>> => {
     return safeFetch(`${BASE_URL}/chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message }),
+      body: JSON.stringify({ message, language }), // Pass language to the AI backend
     });
   },
 

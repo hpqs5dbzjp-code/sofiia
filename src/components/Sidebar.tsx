@@ -1,6 +1,7 @@
 "use client";
 
-import React from "react"; // Removed useState as it's now managed by parent
+import React from "react";
+import { useTranslation } from "react-i18next"; // Import useTranslation
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -23,6 +24,7 @@ import { useCart } from "@/context/CartContext";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { toast } from "sonner";
+import LanguageSelector from "./LanguageSelector"; // Import LanguageSelector
 
 interface SidebarProps {
   onToggleDashboard: (show: boolean) => void;
@@ -33,8 +35,8 @@ interface SidebarProps {
   onScrollToChat: () => void;
   activeSection: 'chat' | 'dashboard' | 'cart' | 'help' | 'home';
   onSetActiveSection: (section: 'chat' | 'dashboard' | 'cart' | 'help' | 'home') => void;
-  isCollapsed: boolean; // New prop
-  toggleCollapse: () => void; // New prop
+  isCollapsed: boolean;
+  toggleCollapse: () => void;
 }
 
 const Sidebar: React.FC<SidebarProps> = ({
@@ -46,13 +48,14 @@ const Sidebar: React.FC<SidebarProps> = ({
   onScrollToChat,
   activeSection,
   onSetActiveSection,
-  isCollapsed, // Destructure new prop
-  toggleCollapse, // Destructure new prop
+  isCollapsed,
+  toggleCollapse,
 }) => {
   const { isLoggedIn, logout, userId } = useAuth();
   const { cartItemCount } = useCart();
   const isMobile = useIsMobile();
-  const [isSheetOpen, setIsSheetOpen] = React.useState(false); // For mobile sheet, still internal
+  const [isSheetOpen, setIsSheetOpen] = React.useState(false);
+  const { t } = useTranslation(); // Initialize useTranslation
 
   const handleLogout = () => {
     logout();
@@ -96,7 +99,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   const renderMenuItem = (
     icon: React.ElementType,
-    label: string,
+    labelKey: string, // Use labelKey for translation
     onClick: () => void,
     isActive: boolean,
     showBadge?: number,
@@ -119,7 +122,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             onClick={onClick}
           >
             <IconComponent className={cn("h-4 w-4", !isCollapsed && "mr-2")} />
-            {!isCollapsed && label}
+            {!isCollapsed && t(labelKey)} {/* Use t() for translation */}
             {showBadge !== undefined && showBadge > 0 && (
               <span className="absolute right-2 top-1/2 -translate-y-1/2 ml-auto px-2 py-0.5 text-xs font-bold bg-red-500 text-white rounded-full">
                 {showBadge}
@@ -127,7 +130,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             )}
           </Button>
         </TooltipTrigger>
-        {isCollapsed && <TooltipContent side="right">{label}</TooltipContent>}
+        {isCollapsed && <TooltipContent side="right">{t(labelKey)}</TooltipContent>} {/* Use t() for translation */}
       </Tooltip>
     );
   };
@@ -144,7 +147,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             <Button
               variant="ghost"
               size="icon"
-              onClick={toggleCollapse} // Use prop toggleCollapse
+              onClick={toggleCollapse}
               className="text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
             >
               {isCollapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
@@ -153,18 +156,19 @@ const Sidebar: React.FC<SidebarProps> = ({
           )}
         </div>
 
-        {renderMenuItem(Home, "Home", handleHomeClick, activeSection === 'home')}
-        {isLoggedIn && renderMenuItem(LayoutDashboard, "Dashboard", handleDashboardClick, showDashboardContent)}
-        {renderMenuItem(MessageSquare, "AI Chat", handleAIChatClick, activeSection === 'chat')}
-        {renderMenuItem(ShoppingCart, "Cart", handleCartClick, activeSection === 'cart', cartItemCount)}
-        {renderMenuItem(HelpCircle, "Help & Instructions", handleHelpClick, activeSection === 'help')}
+        {renderMenuItem(Home, "home", handleHomeClick, activeSection === 'home')}
+        {isLoggedIn && renderMenuItem(LayoutDashboard, "dashboard", handleDashboardClick, showDashboardContent)}
+        {renderMenuItem(MessageSquare, "ai_chat", handleAIChatClick, activeSection === 'chat')}
+        {renderMenuItem(ShoppingCart, "cart", handleCartClick, activeSection === 'cart', cartItemCount)}
+        {renderMenuItem(HelpCircle, "help_instructions", handleHelpClick, activeSection === 'help')}
 
         {/* Optional/Future Menu Items */}
-        {isLoggedIn && renderMenuItem(LinkIcon, "Referrals", () => { toast.info("Referrals feature coming soon!"); if (isMobile) setIsSheetOpen(false); }, false)}
-        {renderMenuItem(Settings, "Settings", () => { toast.info("Settings feature coming soon!"); if (isMobile) setIsSheetOpen(false); }, false)}
+        {isLoggedIn && renderMenuItem(LinkIcon, "referrals", () => { toast.info(t("referrals_coming_soon_toast")); if (isMobile) setIsSheetOpen(false); }, false)}
+        {renderMenuItem(Settings, "settings", () => { toast.info(t("settings_coming_soon_toast")); if (isMobile) setIsSheetOpen(false); }, false)}
       </div>
 
       <div className="mt-auto space-y-2">
+        <LanguageSelector isCollapsed={isCollapsed} /> {/* Language Selector */}
         {isLoggedIn ? (
           <Tooltip delayDuration={0}>
             <TooltipTrigger asChild>
@@ -177,10 +181,10 @@ const Sidebar: React.FC<SidebarProps> = ({
                 onClick={handleLogout}
               >
                 <LogOut className={cn("h-4 w-4", !isCollapsed && "mr-2")} />
-                {!isCollapsed && `Logout (${userId})`}
+                {!isCollapsed && `${t("logout")} (${userId})`} {/* Use t() for translation */}
               </Button>
             </TooltipTrigger>
-            {isCollapsed && <TooltipContent side="right">{`Logout (${userId})`}</TooltipContent>}
+            {isCollapsed && <TooltipContent side="right">{`${t("logout")} (${userId})`}</TooltipContent>} {/* Use t() for translation */}
           </Tooltip>
         ) : (
           <Tooltip delayDuration={0}>
@@ -194,10 +198,10 @@ const Sidebar: React.FC<SidebarProps> = ({
                 onClick={() => { onShowLoginRegister(); if (isMobile) setIsSheetOpen(false); }}
               >
                 <User className={cn("h-4 w-4", !isCollapsed && "mr-2")} />
-                {!isCollapsed && "Login / Register"}
+                {!isCollapsed && t("login_register")} {/* Use t() for translation */}
               </Button>
             </TooltipTrigger>
-            {isCollapsed && <TooltipContent side="right">Login / Register</TooltipContent>}
+            {isCollapsed && <TooltipContent side="right">{t("login_register")}</TooltipContent>} {/* Use t() for translation */}
           </Tooltip>
         )}
       </div>
@@ -210,7 +214,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         <SheetTrigger asChild>
           <Button variant="ghost" size="icon" className="fixed top-4 left-4 z-50">
             <Menu className="h-6 w-6" />
-            <span className="sr-only">Toggle menu</span>
+            <span className="sr-only">{t("toggle_menu")}</span> {/* Use t() for translation */}
           </Button>
         </SheetTrigger>
         <SheetContent side="left" className="p-0 w-[250px]">

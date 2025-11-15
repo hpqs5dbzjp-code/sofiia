@@ -8,7 +8,9 @@ import NotFound from "./pages/NotFound";
 import RegistrationPage from "./pages/RegistrationPage";
 import DashboardPage from "./pages/DashboardPage";
 import { AuthProvider } from "@/context/AuthContext";
-import { CartProvider } from "@/context/CartContext"; // Import CartProvider
+import { CartProvider } from "@/context/CartContext";
+import { I18nextProvider } from "react-i18next"; // Import I18nextProvider
+import i18n from "./i18n"; // Import i18n configuration
 
 const queryClient = new QueryClient();
 
@@ -18,17 +20,19 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <AuthProvider>
-          <CartProvider> {/* Wrap with CartProvider */}
-            <Routes>
-              <Route path="/" element={<Index />} />
-              <Route path="/register" element={<RegistrationPage />} />
-              <Route path="/dashboard" element={<DashboardPage />} />
-              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </CartProvider>
-        </AuthProvider>
+        <I18nextProvider i18n={i18n}> {/* Wrap with I18nextProvider */}
+          <AuthProvider>
+            <CartProvider>
+              <Routes>
+                <Route path="/" element={<Index />} />
+                <Route path="/register" element={<RegistrationPage />} />
+                <Route path="/dashboard" element={<DashboardPage />} />
+                {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </CartProvider>
+          </AuthProvider>
+        </I18nextProvider>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

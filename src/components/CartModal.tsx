@@ -14,6 +14,7 @@ import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
 import { toast } from "sonner";
 import { Trash2, Minus, Plus } from "lucide-react";
+import { useTranslation } from "react-i18next"; // Import useTranslation
 
 interface CartModalProps {
   isOpen: boolean;
@@ -24,15 +25,15 @@ interface CartModalProps {
 const CartModal: React.FC<CartModalProps> = ({ isOpen, onClose, onShowLoginRegister }) => {
   const { cartItems, removeItem, updateItemQuantity, clearCart, cartTotal } = useCart();
   const { isLoggedIn } = useAuth();
+  const { t } = useTranslation(); // Initialize useTranslation
 
   const handleCheckout = () => {
     if (!isLoggedIn) {
       onShowLoginRegister();
-      toast.info("Please log in or register to complete your purchase.");
+      toast.info(t("purchase_login_info_toast"));
       onClose();
     } else {
-      toast.success("Proceeding to checkout! (Feature not fully implemented)");
-      // In a real app, this would navigate to a checkout page or trigger a payment process
+      toast.success(t("proceeding_to_checkout_toast"));
       clearCart();
       onClose();
     }
@@ -42,15 +43,15 @@ const CartModal: React.FC<CartModalProps> = ({ isOpen, onClose, onShowLoginRegis
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-[600px] max-h-[80vh] flex flex-col">
         <DialogHeader>
-          <DialogTitle className="text-center">Your Shopping Cart</DialogTitle>
+          <DialogTitle className="text-center">{t("cart_modal_title")}</DialogTitle>
           <DialogDescription className="text-center">
-            Review your items before proceeding to checkout.
+            {t("cart_modal_description")}
           </DialogDescription>
         </DialogHeader>
         <ScrollArea className="flex-grow p-4 -mx-4">
           {cartItems.length === 0 ? (
             <div className="text-center text-muted-foreground py-8">
-              Your cart is empty. Start adding some items!
+              {t("cart_empty")}
             </div>
           ) : (
             <div className="space-y-4">
@@ -58,7 +59,7 @@ const CartModal: React.FC<CartModalProps> = ({ isOpen, onClose, onShowLoginRegis
                 <div key={item.id} className="flex items-center justify-between border-b pb-4 last:border-b-0">
                   <div className="flex-1">
                     <h4 className="font-medium text-gray-900 dark:text-gray-100">{item.name}</h4>
-                    <p className="text-sm text-muted-foreground">${item.price.toFixed(2)} each</p>
+                    <p className="text-sm text-muted-foreground">${item.price.toFixed(2)} {t("each")}</p>
                   </div>
                   <div className="flex items-center space-x-2">
                     <Button
@@ -94,14 +95,14 @@ const CartModal: React.FC<CartModalProps> = ({ isOpen, onClose, onShowLoginRegis
         {cartItems.length > 0 && (
           <div className="flex flex-col gap-4 pt-4 border-t dark:border-gray-700">
             <div className="flex justify-between text-lg font-semibold">
-              <span>Total:</span>
+              <span>{t("total")}:</span>
               <span>${cartTotal.toFixed(2)}</span>
             </div>
             <Button onClick={handleCheckout} className="w-full">
-              Proceed to Checkout
+              {t("proceed_to_checkout")}
             </Button>
             <Button variant="outline" onClick={clearCart} className="w-full">
-              Clear Cart
+              {t("clear_cart")}
             </Button>
           </div>
         )}

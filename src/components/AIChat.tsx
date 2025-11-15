@@ -3,13 +3,14 @@
 import { useState, useRef, useEffect, forwardRef } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader } from '@/components/ui/card'; // Removed CardTitle
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { apiService } from '@/services/apiService';
 import { toast } from 'sonner';
 import { Send } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next'; // Import useTranslation
 
 interface Message {
   id: string;
@@ -28,6 +29,7 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const { t, i18n } = useTranslation(); // Initialize useTranslation
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -51,28 +53,28 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
     setIsLoading(true);
 
     // Check for specific commands
-    if (currentInput === 'show my dashboard') {
+    if (currentInput === t('show_my_dashboard_command').toLowerCase()) {
       onCommandRecognized('showDashboard');
       const aiResponseText = isLoggedIn
-        ? "Okay, your dashboard is displayed."
-        : "Please log in or register to view your dashboard. I've opened the login/register modal for you.";
+        ? t("dashboard_displayed_info_toast")
+        : t("dashboard_login_info_toast");
       const aiMessage: Message = { id: (Date.now() + 1).toString(), text: aiResponseText, sender: 'ai', timestamp: new Date() };
       setMessages((prev) => [...prev, aiMessage]);
       setIsLoading(false);
       return;
-    } else if (currentInput.startsWith('purchase ')) {
+    } else if (currentInput.startsWith(t('purchase_command_prefix').toLowerCase())) {
       onCommandRecognized('purchase');
-      const product = currentInput.substring('purchase '.length).trim();
+      const product = currentInput.substring(t('purchase_command_prefix').toLowerCase().length).trim();
       const aiResponseText = isLoggedIn
-        ? `Okay, initiating purchase for ${product}. (Feature not fully implemented yet)`
-        : `To purchase ${product}, please log in or register. I've opened the login/register modal for you.`;
+        ? t("opening_cart_info_toast")
+        : t("purchase_login_info_toast");
       const aiMessage: Message = { id: (Date.now() + 1).toString(), text: aiResponseText, sender: 'ai', timestamp: new Date() };
       setMessages((prev) => [...prev, aiMessage]);
       setIsLoading(false);
       return;
-    } else if (currentInput === 'help') {
+    } else if (currentInput === t('help_command').toLowerCase()) {
       onCommandRecognized('help');
-      const aiMessage: Message = { id: (Date.now() + 1).toString(), text: "I can help you with product questions, purchases, and general inquiries. Try commands like 'Show my Dashboard' or 'Purchase [product]'.", sender: 'ai', timestamp: new Date() };
+      const aiMessage: Message = { id: (Date.now() + 1).toString(), text: t("ai_chat_help_response"), sender: 'ai', timestamp: new Date() };
       setMessages((prev) => [...prev, aiMessage]);
       setIsLoading(false);
       return;
@@ -80,19 +82,19 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
 
     // If not a command, send to AI backend
     try {
-      const result = await apiService.chatWithAI(currentInput);
+      const result = await apiService.chatWithAI(currentInput, i18n.language); // Pass current language
       if (result.success && result.data?.response) {
         const aiMessage: Message = { id: (Date.now() + 1).toString(), text: result.data.response, sender: 'ai', timestamp: new Date() };
         setMessages((prev) => [...prev, aiMessage]);
       } else {
-        toast.error(result.error || "Failed to get AI response.");
-        const errorMessage: Message = { id: (Date.now() + 1).toString(), text: "Sorry, I couldn't get a response. Please try again.", sender: 'ai', timestamp: new Date() };
+        toast.error(t("ai_response_fail_toast"));
+        const errorMessage: Message = { id: (Date.now() + 1).toString(), text: t("ai_error_try_again_toast"), sender: 'ai', timestamp: new Date() };
         setMessages((prev) => [...prev, errorMessage]);
       }
     } catch (error) {
       console.error("Error sending message to AI:", error);
-      toast.error("An error occurred while connecting to the AI.");
-      const errorMessage: Message = { id: (Date.now() + 1).toString(), text: "An unexpected error occurred. Please try again.", sender: 'ai', timestamp: new Date() };
+      toast.error(t("ai_network_error_toast"));
+      const errorMessage: Message = { id: (Date.now() + 1).toString(), text: t("ai_unexpected_error_toast"), sender: 'ai', timestamp: new Date() };
       setMessages((prev) => [...prev, errorMessage]);
     } finally {
       setIsLoading(false);
@@ -102,14 +104,14 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
   return (
     <Card ref={ref} className="w-full mx-auto h-full flex flex-col border-none shadow-xl dark:shadow-none bg-white dark:bg-gray-800">
       <CardHeader className="border-b dark:border-gray-700">
-        {/* Removed CardTitle: <CardTitle className="text-center text-gray-900 dark:text-gray-100">SofiIA Chat Assistant</CardTitle> */}
+        {/* Removed CardTitle */}
       </CardHeader>
       <CardContent className="flex flex-col flex-grow p-4 overflow-hidden">
         <ScrollArea className="flex-grow h-full pr-4 mb-4">
           <div className="space-y-4">
             {messages.length === 0 && (
               <div className="text-center text-muted-foreground py-8">
-                Ask me anything about our products or referral program! Try "Help" for commands.
+                {t("chat_empty_message")}
               </div>
             )}
             {messages.map((message) => (
@@ -142,7 +144,7 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
             {isLoading && (
               <div className="flex justify-start animate-fade-in-up">
                 <div className="max-w-[70%] p-3 rounded-lg bg-gray-200 text-gray-800 dark:bg-gray-700 dark:text-gray-200 animate-pulse shadow-md">
-                  Typing...
+                  {t("typing")}
                 </div>
               </div>
             )}
@@ -151,7 +153,7 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
         </ScrollArea>
         <div className="flex gap-2 pt-4 border-t dark:border-gray-700">
           <Input
-            placeholder="Type your question or command..."
+            placeholder={t("chat_input_placeholder")}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyPress={(e) => {
@@ -164,7 +166,7 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
           />
           <Button onClick={handleSendMessage} disabled={isLoading} className="bg-blue-600 hover:bg-blue-700 text-white">
             <Send className="h-4 w-4" />
-            <span className="sr-only">Send</span>
+            <span className="sr-only">{t("send")}</span>
           </Button>
         </div>
       </CardContent>

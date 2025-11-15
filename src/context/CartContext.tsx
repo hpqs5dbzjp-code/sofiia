@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useState, ReactNode } from 'react';
 import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next'; // Import useTranslation
 
 interface CartItem {
   id: string;
@@ -24,18 +25,19 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const { t } = useTranslation(); // Initialize useTranslation
 
   const addItem = (item: Omit<CartItem, 'id'> & { id?: string }) => {
     setCartItems((prevItems) => {
-      const existingItem = prevItems.find((i) => i.name === item.name); // Assuming name is unique for simplicity
+      const existingItem = prevItems.find((i) => i.name === item.name);
       if (existingItem) {
-        toast.info(`Updated quantity for ${item.name}`);
+        toast.info(t("updated_quantity_toast", { itemName: item.name })); // Use translation
         return prevItems.map((i) =>
           i.name === item.name ? { ...i, quantity: i.quantity + (item.quantity || 1) } : i
         );
       } else {
         const newItem: CartItem = { ...item, id: item.id || Date.now().toString(), quantity: item.quantity || 1 };
-        toast.success(`${newItem.name} added to cart!`);
+        toast.success(t("item_added_to_cart_toast", { itemName: newItem.name })); // Use translation
         return [...prevItems, newItem];
       }
     });
@@ -45,7 +47,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     setCartItems((prevItems) => {
       const itemToRemove = prevItems.find(item => item.id === itemId);
       if (itemToRemove) {
-        toast.info(`${itemToRemove.name} removed from cart.`);
+        toast.info(t("item_removed_from_cart_toast", { itemName: itemToRemove.name })); // Use translation
       }
       return prevItems.filter((item) => item.id !== itemId);
     });
@@ -64,7 +66,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 
   const clearCart = () => {
     setCartItems([]);
-    toast.info("Cart cleared.");
+    toast.info(t("cart_cleared_toast")); // Use translation
   };
 
   const cartTotal = cartItems.reduce((total, item) => total + item.price * item.quantity, 0);

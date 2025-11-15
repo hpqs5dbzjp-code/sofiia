@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next'; // Import useTranslation
 
 interface AuthContextType {
   isLoggedIn: boolean;
@@ -15,9 +16,9 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
   const [userId, setUserId] = useState<string | null>(null);
+  const { t } = useTranslation(); // Initialize useTranslation
 
   useEffect(() => {
-    // Check for a stored token or user ID on initial load
     const storedUserId = localStorage.getItem('userId');
     if (storedUserId) {
       setUserId(storedUserId);
@@ -28,15 +29,15 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const login = (id: string) => {
     setIsLoggedIn(true);
     setUserId(id);
-    localStorage.setItem('userId', id); // Store user ID for persistence
-    toast.success("You are now logged in!");
+    localStorage.setItem('userId', id);
+    toast.success(t("login_success_toast")); // Use translation
   };
 
   const logout = () => {
     setIsLoggedIn(false);
     setUserId(null);
-    localStorage.removeItem('userId'); // Clear stored user ID
-    toast.info("You have been logged out.");
+    localStorage.removeItem('userId');
+    toast.info(t("logout_info_toast")); // Use translation
   };
 
   return (

@@ -10,8 +10,9 @@ import { activityCalculator } from "@/utils/activityCalculator";
 import { bonusCalculator } from "@/utils/bonusCalculator";
 import { toast } from "sonner";
 import { emailService } from "@/services/emailService";
-import { useAuth } from "@/context/AuthContext"; // Import useAuth
-import { Link } from "react-router-dom"; // Import Link
+import { useAuth } from "@/context/AuthContext";
+import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next"; // Import useTranslation
 
 interface Transaction {
   id: string;
@@ -22,20 +23,20 @@ interface Transaction {
 }
 
 const DashboardPage = () => {
-  const { userId, isLoggedIn } = useAuth(); // Get userId and isLoggedIn from AuthContext
+  const { userId, isLoggedIn } = useAuth();
+  const { t } = useTranslation(); // Initialize useTranslation
   const [dashboardData, setDashboardData] = useState({
     referralLinks: 0,
     transactionsCount: 0,
     currentProfit: 0,
     weeklyActions: 0,
-    totalPossibleActions: 100, // Example value
+    totalPossibleActions: 100,
   });
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [activityPercentage, setActivityPercentage] = useState(0);
 
   useEffect(() => {
     if (!isLoggedIn || !userId) {
-      // If not logged in, or userId is null, do not fetch dashboard data
       setDashboardData({
         referralLinks: 0,
         transactionsCount: 0,
@@ -49,8 +50,8 @@ const DashboardPage = () => {
     }
 
     const fetchDashboardData = async () => {
-      toast.loading("Loading dashboard data...");
-      const result = await apiService.getDashboardData(); // Assuming backend uses session/token for user context
+      toast.loading(t("loading_dashboard_data"));
+      const result = await apiService.getDashboardData();
       toast.dismiss();
 
       if (result.success && result.data) {
@@ -59,36 +60,36 @@ const DashboardPage = () => {
         setActivityPercentage(calculatedActivity);
         if (calculatedActivity >= 100) {
           emailService.triggerActivityBonusEmail(userId);
-          toast.info(`Congratulations! You achieved 100% activity and earned a bonus of $${bonusCalculator(50, calculatedActivity)}!`);
+          toast.info(t("activity_bonus_toast", { bonusAmount: bonusCalculator(50, calculatedActivity) }));
         }
       } else {
-        toast.error(result.error || "Failed to load dashboard data.");
+        toast.error(result.error || t("failed_to_load_dashboard_data"));
       }
     };
 
     const fetchTransactions = async () => {
-      const result = await apiService.getTransactions(); // Assuming backend uses session/token for user context
+      const result = await apiService.getTransactions();
       if (result.success && result.data) {
         setTransactions(result.data);
       } else {
-        toast.error(result.error || "Failed to load transactions.");
+        toast.error(result.error || t("failed_to_load_transactions"));
       }
     };
 
     fetchDashboardData();
     fetchTransactions();
-  }, [isLoggedIn, userId]); // Re-run effect when login status or userId changes
+  }, [isLoggedIn, userId, t]);
 
-  const videoInstructionsLink = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"; // Example link
+  const videoInstructionsLink = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
 
   if (!isLoggedIn) {
     return (
       <Card className="w-full p-6 text-center">
-        <CardTitle className="mb-4">Dashboard Access</CardTitle>
+        <CardTitle className="mb-4">{t("dashboard_access")}</CardTitle>
         <CardContent>
-          <p className="text-muted-foreground">Please log in or register to view your dashboard.</p>
+          <p className="text-muted-foreground">{t("dashboard_login_prompt")}</p>
           <Button asChild className="mt-4">
-            <Link to="/register">Register Now</Link>
+            <Link to="/register">{t("register_now")}</Link>
           </Button>
         </CardContent>
       </Card>
@@ -97,42 +98,42 @@ const DashboardPage = () => {
 
   return (
     <div className="container mx-auto p-4 md:p-8">
-      <h1 className="text-3xl font-bold mb-6 text-gray-900">Dashboard</h1>
+      <h1 className="text-3xl font-bold mb-6 text-gray-900">{t("dashboard")}</h1>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Referral Links</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("referral_links")}</CardTitle>
             <span className="text-muted-foreground">🔗</span>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{dashboardData.referralLinks}</div>
             <p className="text-xs text-muted-foreground">
-              Total links created
+              {t("total_links_created")}
             </p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Transactions</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("transactions")}</CardTitle>
             <span className="text-muted-foreground">💸</span>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{dashboardData.transactionsCount}</div>
             <p className="text-xs text-muted-foreground">
-              Completed transactions
+              {t("completed_transactions")}
             </p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Current Profit</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("current_profit")}</CardTitle>
             <span className="text-muted-foreground">💰</span>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">${dashboardData.currentProfit.toFixed(2)}</div>
             <p className="text-xs text-muted-foreground">
-              Your earnings so far
+              {t("your_earnings_so_far")}
             </p>
           </CardContent>
         </Card>
@@ -140,7 +141,7 @@ const DashboardPage = () => {
 
       <Card className="mb-8">
         <CardHeader>
-          <CardTitle>Weekly Activity</CardTitle>
+          <CardTitle>{t("weekly_activity")}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex items-center space-x-4">
@@ -149,15 +150,15 @@ const DashboardPage = () => {
           </div>
           <p className="text-sm text-muted-foreground mt-2">
             {activityPercentage === 100
-              ? "Fantastic! You've reached 100% activity this week. Keep up the great work!"
-              : `Keep going! You're at ${activityPercentage}% activity this week. A little more effort can make a big difference!`}
+              ? t("activity_100_percent_message")
+              : t("activity_progress_message", { percentage: activityPercentage })}
           </p>
         </CardContent>
       </Card>
 
       <Card className="mb-8">
         <CardHeader>
-          <CardTitle>Transactions History</CardTitle>
+          <CardTitle>{t("transactions_history")}</CardTitle>
         </CardHeader>
         <CardContent>
           {transactions.length > 0 ? (
@@ -165,10 +166,10 @@ const DashboardPage = () => {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Product/Service</TableHead>
-                    <TableHead>Referral Commission</TableHead>
-                    <TableHead>Profit</TableHead>
-                    <TableHead>Status</TableHead>
+                    <TableHead>{t("product_service")}</TableHead>
+                    <TableHead>{t("referral_commission")}</TableHead>
+                    <TableHead>{t("profit")}</TableHead>
+                    <TableHead>{t("status")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -192,22 +193,22 @@ const DashboardPage = () => {
               </Table>
             </div>
           ) : (
-            <p className="text-center text-muted-foreground">No transactions yet.</p>
+            <p className="text-center text-muted-foreground">{t("no_transactions_yet")}</p>
           )}
         </CardContent>
       </Card>
 
       <Card>
         <CardHeader>
-          <CardTitle>Video Instructions</CardTitle>
+          <CardTitle>{t("video_instructions")}</CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-sm text-muted-foreground mb-4">
-            Watch our detailed video instructions to maximize your earnings and understand the platform better.
+            {t("video_instructions_description")}
           </p>
           <Button asChild>
             <a href={videoInstructionsLink} target="_blank" rel="noopener noreferrer">
-              Watch Video
+              {t("watch_video")}
             </a>
           </Button>
         </CardContent>

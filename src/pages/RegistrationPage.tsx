@@ -27,28 +27,30 @@ import { apiService } from "@/services/apiService";
 import { referralLinkGenerator } from "@/utils/referralLinkGenerator";
 import { emailService } from "@/services/emailService";
 import { useState } from "react";
-import { useAuth } from "@/context/AuthContext"; // Import useAuth
-import { useNavigate } from "react-router-dom"; // Import useNavigate
-
-const formSchema = z.object({
-  email: z.string().email({ message: "Invalid email address." }),
-  password: z.string().min(8, { message: "Password must be at least 8 characters." }),
-  confirmPassword: z.string(),
-  role: z.enum(["referral", "owner", "buyer"], { message: "Please select a role." }),
-  country: z.string().min(1, { message: "Please select a country." }),
-  language: z.string().min(1, { message: "Please select a language." }),
-  agreement: z.boolean().refine((val) => val === true, {
-    message: "You must accept the terms and conditions.",
-  }),
-}).refine((data) => data.password === data.confirmPassword, {
-  message: "Passwords don't match.",
-  path: ["confirmPassword"],
-});
+import { useAuth } from "@/context/AuthContext";
+import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next"; // Import useTranslation
 
 const RegistrationPage = () => {
+  const { t } = useTranslation(); // Initialize useTranslation
   const [referralLink, setReferralLink] = useState<string | null>(null);
-  const { login } = useAuth(); // Use the login function from AuthContext
-  const navigate = useNavigate(); // Initialize useNavigate
+  const { login } = useAuth();
+  const navigate = useNavigate();
+
+  const formSchema = z.object({
+    email: z.string().email({ message: t("invalid_email") }),
+    password: z.string().min(8, { message: t("password_min_length") }),
+    confirmPassword: z.string(),
+    role: z.enum(["referral", "owner", "buyer"], { message: t("select_role_prompt") }),
+    country: z.string().min(1, { message: t("select_your_country") }),
+    language: z.string().min(1, { message: t("select_your_preferred_language") }),
+    agreement: z.boolean().refine((val) => val === true, {
+      message: t("terms_agreement_required"),
+    }),
+  }).refine((data) => data.password === data.confirmPassword, {
+    message: t("passwords_dont_match"),
+    path: ["confirmPassword"],
+  });
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -56,7 +58,7 @@ const RegistrationPage = () => {
       email: "",
       password: "",
       confirmPassword: "",
-      role: "buyer", // Default role
+      role: "buyer",
       country: "",
       language: "",
       agreement: false,
@@ -64,21 +66,21 @@ const RegistrationPage = () => {
   });
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
-    toast.loading("Registering user...");
+    toast.loading(t("registering_user"));
     const result = await apiService.register(values);
     toast.dismiss();
 
     if (result.success) {
-      toast.success("Registration successful!");
-      const userId = result.data?.userId || "temp-user-id"; // Replace with actual user ID from backend
-      login(userId); // Log the user in after successful registration
+      toast.success(t("registration_successful_toast"));
+      const userId = result.data?.userId || "temp-user-id";
+      login(userId);
       const generatedLink = referralLinkGenerator(userId);
       setReferralLink(generatedLink);
-      toast.info(`Your referral link: ${generatedLink}`, { duration: 5000 });
+      toast.info(`${t("your_referral_link")}: ${generatedLink}`, { duration: 5000 });
       emailService.triggerRegistrationEmail(userId, values.email);
-      navigate("/"); // Redirect to the main page after registration
+      navigate("/");
     } else {
-      toast.error(result.error || "Registration failed.");
+      toast.error(result.error || t("registration_failed_toast"));
     }
   };
 
@@ -87,10 +89,10 @@ const RegistrationPage = () => {
       <div className="max-w-md w-full space-y-8 bg-white p-10 rounded-lg shadow-md">
         <div>
           <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-            Register for SofiIA
+            {t("registration_page_title")}
           </h2>
           <p className="mt-2 text-center text-sm text-gray-600">
-            Create your account to get started.
+            {t("registration_page_description")}
           </p>
         </div>
         <Form {...form}>
@@ -100,7 +102,7 @@ const RegistrationPage = () => {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel>{t("email")}</FormLabel>
                   <FormControl>
                     <Input placeholder="you@example.com" {...field} />
                   </FormControl>
@@ -113,7 +115,7 @@ const RegistrationPage = () => {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Password</FormLabel>
+                  <FormLabel>{t("password")}</FormLabel>
                   <FormControl>
                     <Input type="password" placeholder="********" {...field} />
                   </FormControl>
@@ -126,7 +128,7 @@ const RegistrationPage = () => {
               name="confirmPassword"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Confirm Password</FormLabel>
+                  <FormLabel>{t("confirm_password")}</FormLabel>
                   <FormControl>
                     <Input type="password" placeholder="********" {...field} />
                   </FormControl>
@@ -139,21 +141,21 @@ const RegistrationPage = () => {
               name="role"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Role</FormLabel>
+                  <FormLabel>{t("role")}</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select a role" />
+                        <SelectValue placeholder={t("select_a_role")} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value="referral">Referral</SelectItem>
-                      <SelectItem value="owner">Owner</SelectItem>
-                      <SelectItem value="buyer">Buyer</SelectItem>
+                      <SelectItem value="referral">{t("referral_role")}</SelectItem>
+                      <SelectItem value="owner">{t("owner_role")}</SelectItem>
+                      <SelectItem value="buyer">{t("buyer_role")}</SelectItem>
                     </SelectContent>
                   </Select>
                   <FormDescription>
-                    Choose your primary role in the platform.
+                    {t("role_description")}
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -164,19 +166,18 @@ const RegistrationPage = () => {
               name="country"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Country</FormLabel>
+                  <FormLabel>{t("country")}</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select your country" />
+                        <SelectValue placeholder={t("select_your_country")} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value="usa">United States</SelectItem>
-                      <SelectItem value="uk">United Kingdom</SelectItem>
-                      <SelectItem value="canada">Canada</SelectItem>
-                      <SelectItem value="australia">Australia</SelectItem>
-                      {/* Add more countries as needed */}
+                      <SelectItem value="usa">{t("usa")}</SelectItem>
+                      <SelectItem value="uk">{t("uk")}</SelectItem>
+                      <SelectItem value="canada">{t("canada")}</SelectItem>
+                      <SelectItem value="australia">{t("australia")}</SelectItem>
                     </SelectContent>
                   </Select>
                   <FormMessage />
@@ -188,18 +189,17 @@ const RegistrationPage = () => {
               name="language"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Language</FormLabel>
+                  <FormLabel>{t("language")}</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select your preferred language" />
+                        <SelectValue placeholder={t("select_your_preferred_language")} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value="en">English</SelectItem>
-                      <SelectItem value="es">Spanish</SelectItem>
-                      <SelectItem value="fr">French</SelectItem>
-                      {/* Add more languages as needed */}
+                      <SelectItem value="en">{t("english")}</SelectItem>
+                      <SelectItem value="es">{t("spanish")}</SelectItem>
+                      <SelectItem value="fr">{t("french")}</SelectItem>
                     </SelectContent>
                   </Select>
                   <FormMessage />
@@ -219,22 +219,22 @@ const RegistrationPage = () => {
                   </FormControl>
                   <div className="space-y-1 leading-none">
                     <FormLabel>
-                      I agree to the terms and conditions
+                      {t("agreement_label")}
                     </FormLabel>
                     <FormDescription>
-                      You must agree to our terms to register.
+                      {t("agreement_description")}
                     </FormDescription>
                   </div>
                   <FormMessage />
                 </FormItem>
               )}
             />
-            <Button type="submit" className="w-full">Register</Button>
+            <Button type="submit" className="w-full">{t("register")}</Button>
           </form>
         </Form>
         {referralLink && (
           <div className="mt-4 p-4 bg-green-50 border border-green-200 rounded-md text-sm text-green-800">
-            <p className="font-medium">Your unique referral link:</p>
+            <p className="font-medium">{t("your_referral_link")}</p>
             <a href={referralLink} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline break-all">
               {referralLink}
             </a>
@@ -243,11 +243,11 @@ const RegistrationPage = () => {
               size="sm"
               onClick={() => {
                 navigator.clipboard.writeText(referralLink);
-                toast.info("Referral link copied to clipboard!");
+                toast.info(t("referral_link_copied_toast"));
               }}
               className="ml-2"
             >
-              Copy
+              {t("copy")}
             </Button>
           </div>
         )}
