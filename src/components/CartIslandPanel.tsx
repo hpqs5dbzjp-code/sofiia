@@ -103,20 +103,22 @@ const CartIslandPanel: React.FC<CartIslandPanelProps> = ({ isOpen, onClose, onSh
                 </div>
                 <div className="flex items-center space-x-2">
                   <Button
-                    variant="outline"
+                    variant="default" // Changed to default variant
                     size="icon"
                     onClick={() => updateItemQuantity(item.id, item.quantity - 1)}
                     disabled={item.quantity <= 1}
                     aria-label={t("decrease_quantity", { itemName: item.name })}
+                    className="bg-primary text-primary-foreground hover:bg-primary/90" // Added accent color
                   >
                     <Minus className="h-4 w-4" />
                   </Button>
                   <span className="w-8 text-center font-medium">{item.quantity}</span>
                   <Button
-                    variant="outline"
+                    variant="default" // Changed to default variant
                     size="icon"
                     onClick={() => updateItemQuantity(item.id, item.quantity + 1)}
                     aria-label={t("increase_quantity", { itemName: item.name })}
+                    className="bg-primary text-primary-foreground hover:bg-primary/90" // Added accent color
                   >
                     <Plus className="h-4 w-4" />
                   </Button>
