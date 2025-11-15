@@ -100,7 +100,7 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
   };
 
   return (
-    <Card ref={ref} className="w-full max-w-2xl mx-auto h-[600px] flex flex-col border-none shadow-xl dark:shadow-none bg-white dark:bg-gray-800">
+    <Card ref={ref} className="w-full mx-auto h-full flex flex-col border-none shadow-xl dark:shadow-none bg-white dark:bg-gray-800">
       <CardHeader className="border-b dark:border-gray-700">
         <CardTitle className="text-center text-gray-900 dark:text-gray-100">SofiIA Chat Assistant</CardTitle>
       </CardHeader>

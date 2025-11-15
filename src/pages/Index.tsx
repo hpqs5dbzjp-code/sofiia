@@ -77,6 +77,13 @@ const Index = () => {
       ? "lg:ml-[60px]" // Collapsed sidebar width
       : "lg:ml-[250px]"; // Expanded sidebar width
 
+  // Determine the width for the main content based on sidebar state
+  const mainContentWidthClass = isMobile
+    ? "w-full" // Full width on mobile
+    : isSidebarCollapsed
+      ? "lg:w-[calc(100%-60px)]" // Collapsed sidebar width
+      : "lg:w-[calc(100%-250px)]"; // Expanded sidebar width
+
   return (
     <div className="flex min-h-screen bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
       <Sidebar
@@ -93,9 +100,10 @@ const Index = () => {
       />
 
       <div className={cn(
-        "flex-1 flex flex-col items-center justify-center p-4 transition-all duration-300 ease-in-out",
+        "flex-1 flex flex-col p-4 transition-all duration-300 ease-in-out",
         mainContentMarginClass, // Apply dynamic margin
-        "lg:w-[calc(100%-var(--sidebar-width))]" // Adjust width dynamically
+        mainContentWidthClass, // Apply dynamic width
+        "min-h-screen" // Ensure it stretches vertically
       )}>
         <div className="text-center max-w-4xl mx-auto mb-8">
           <h1 className="text-5xl font-extrabold mb-6 leading-tight">Welcome to SofiIA</h1>
@@ -104,15 +112,16 @@ const Index = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 w-full max-w-6xl">
+        {/* This div will now take up the remaining height and width */}
+        <div className="flex-1 flex flex-col w-full">
           {/* AI Chat Component - Always visible */}
-          <div ref={chatRef} className="flex flex-col items-center justify-center">
+          <div ref={chatRef} className="flex-1 flex flex-col"> {/* This needs to stretch vertically */}
             <AIChat onCommandRecognized={handleAIChatCommand} />
           </div>
 
           {/* Conditional Content: Dashboard for logged-in users, toggled by sidebar */}
           {isLoggedIn && showDashboardContent && (
-            <div className="w-full mt-8">
+            <div className="w-full mt-8 flex-1"> {/* Dashboard also needs to stretch */}
               <DashboardPage />
             </div>
           )}
