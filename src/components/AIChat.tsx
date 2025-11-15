@@ -8,12 +8,13 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { apiService } from '@/services/apiService';
 import { toast } from 'sonner';
 import { Send } from 'lucide-react';
-import { useAuth } from '@/context/AuthContext'; // Import useAuth
+import { useAuth } from '@/context/AuthContext';
 
 interface Message {
   id: string;
   text: string;
   sender: 'user' | 'ai';
+  timestamp: Date; // Added timestamp
 }
 
 interface AIChatProps {
@@ -21,15 +22,19 @@ interface AIChatProps {
 }
 
 const AIChat: React.FC<AIChatProps> = ({ onCommandRecognized }) => {
-  const { isLoggedIn } = useAuth(); // Use useAuth to check login status
+  const { isLoggedIn } = useAuth();
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
+  const formatTimestamp = (date: Date) => {
+    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  };
+
   const handleSendMessage = async () => {
     if (input.trim() === '') return;
 
-    const userMessage: Message = { id: Date.now().toString(), text: input, sender: 'user' };
+    const userMessage: Message = { id: Date.now().toString(), text: input, sender: 'user', timestamp: new Date() };
     setMessages((prev) => [...prev, userMessage]);
     const currentInput = input.trim().toLowerCase();
     setInput('');
@@ -41,7 +46,7 @@ const AIChat: React.FC<AIChatProps> = ({ onCommandRecognized }) => {
       const aiResponseText = isLoggedIn
         ? "Okay, your dashboard is displayed below."
         : "Please log in or register to view your dashboard. I've opened the login/register modal for you.";
-      const aiMessage: Message = { id: (Date.now() + 1).toString(), text: aiResponseText, sender: 'ai' };
+      const aiMessage: Message = { id: (Date.now() + 1).toString(), text: aiResponseText, sender: 'ai', timestamp: new Date() };
       setMessages((prev) => [...prev, aiMessage]);
       setIsLoading(false);
       return;
@@ -51,13 +56,13 @@ const AIChat: React.FC<AIChatProps> = ({ onCommandRecognized }) => {
       const aiResponseText = isLoggedIn
         ? `Okay, initiating purchase for ${product}. (Feature not fully implemented yet)`
         : `To purchase ${product}, please log in or register. I've opened the login/register modal for you.`;
-      const aiMessage: Message = { id: (Date.now() + 1).toString(), text: aiResponseText, sender: 'ai' };
+      const aiMessage: Message = { id: (Date.now() + 1).toString(), text: aiResponseText, sender: 'ai', timestamp: new Date() };
       setMessages((prev) => [...prev, aiMessage]);
       setIsLoading(false);
       return;
     } else if (currentInput === 'help') {
       onCommandRecognized('help');
-      const aiMessage: Message = { id: (Date.now() + 1).toString(), text: "I can help you with product questions, purchases, and general inquiries. Try commands like 'Show my Dashboard' or 'Purchase [product]'.", sender: 'ai' };
+      const aiMessage: Message = { id: (Date.now() + 1).toString(), text: "I can help you with product questions, purchases, and general inquiries. Try commands like 'Show my Dashboard' or 'Purchase [product]'.", sender: 'ai', timestamp: new Date() };
       setMessages((prev) => [...prev, aiMessage]);
       setIsLoading(false);
       return;
@@ -67,17 +72,17 @@ const AIChat: React.FC<AIChatProps> = ({ onCommandRecognized }) => {
     try {
       const result = await apiService.chatWithAI(currentInput);
       if (result.success && result.data?.response) {
-        const aiMessage: Message = { id: (Date.now() + 1).toString(), text: result.data.response, sender: 'ai' };
+        const aiMessage: Message = { id: (Date.now() + 1).toString(), text: result.data.response, sender: 'ai', timestamp: new Date() };
         setMessages((prev) => [...prev, aiMessage]);
       } else {
         toast.error(result.error || "Failed to get AI response.");
-        const errorMessage: Message = { id: (Date.now() + 1).toString(), text: "Sorry, I couldn't get a response. Please try again.", sender: 'ai' };
+        const errorMessage: Message = { id: (Date.now() + 1).toString(), text: "Sorry, I couldn't get a response. Please try again.", sender: 'ai', timestamp: new Date() };
         setMessages((prev) => [...prev, errorMessage]);
       }
     } catch (error) {
       console.error("Error sending message to AI:", error);
       toast.error("An error occurred while connecting to the AI.");
-      const errorMessage: Message = { id: (Date.now() + 1).toString(), text: "An unexpected error occurred. Please try again.", sender: 'ai' };
+      const errorMessage: Message = { id: (Date.now() + 1).toString(), text: "An unexpected error occurred. Please try again.", sender: 'ai', timestamp: new Date() };
       setMessages((prev) => [...prev, errorMessage]);
     } finally {
       setIsLoading(false);
@@ -110,6 +115,9 @@ const AIChat: React.FC<AIChatProps> = ({ onCommandRecognized }) => {
                   }`}
                 >
                   {message.text}
+                  <span className={`block text-xs mt-1 ${message.sender === 'user' ? 'text-blue-100' : 'text-gray-500 dark:text-gray-400'}`}>
+                    {formatTimestamp(message.timestamp)}
+                  </span>
                 </div>
               </div>
             ))}
