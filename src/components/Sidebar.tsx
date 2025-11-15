@@ -15,7 +15,7 @@ import {
   Link as LinkIcon,
   Settings,
   Sparkles,
-  ShieldCheck, // Added for Admin Panel
+  ShieldCheck,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
@@ -23,7 +23,7 @@ import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { toast } from "sonner";
 import LanguageSelector from "./LanguageSelector";
-import { useNavigate } from "react-router-dom"; // Import useNavigate
+import { useNavigate } from "react-router-dom";
 
 interface SidebarProps {
   onToggleDashboard: (show: boolean) => void;
@@ -42,26 +42,26 @@ const Sidebar: React.FC<SidebarProps> = ({
   activeSection,
   onSetActiveSection,
 }) => {
-  const { isLoggedIn, logout, userId, isAdmin } = useAuth(); // Get isAdmin
+  const { isLoggedIn, logout, userId, isAdmin } = useAuth();
   const {  } = useCart();
   const isMobile = useIsMobile();
   const [isSheetOpen, setIsSheetOpen] = React.useState(false);
   const { t } = useTranslation();
-  const navigate = useNavigate(); // Initialize useNavigate
+  const navigate = useNavigate();
 
   const handleLogout = () => {
     logout();
     onToggleDashboard(false);
     onSetActiveSection('home');
     if (isMobile) setIsSheetOpen(false);
-    navigate('/'); // Redirect to home after logout
+    navigate('/');
   };
 
   const handleDashboardClick = () => {
     onToggleDashboard(true);
     onSetActiveSection('dashboard');
     if (isMobile) setIsSheetOpen(false);
-    navigate('/dashboard'); // Navigate to dashboard page
+    navigate('/dashboard');
   };
 
   const handleHelpClick = () => {
@@ -75,14 +75,14 @@ const Sidebar: React.FC<SidebarProps> = ({
     onToggleDashboard(false);
     onSetActiveSection('home');
     if (isMobile) setIsSheetOpen(false);
-    navigate('/'); // Navigate to home page
+    navigate('/');
   };
 
   const handleAdminClick = () => {
-    onToggleDashboard(false); // Admin panel is a separate view
+    onToggleDashboard(false);
     onSetActiveSection('home'); // Admin panel is not 'chat' or 'dashboard'
     if (isMobile) setIsSheetOpen(false);
-    navigate('/admin'); // Navigate to admin page
+    navigate('/admin'); // Navigate to the new Admin Analytics page
   };
 
   const renderMenuItem = (
@@ -135,11 +135,11 @@ const Sidebar: React.FC<SidebarProps> = ({
             <Tooltip delayDuration={0}>
               <TooltipTrigger asChild>
                 <Button
-                  variant="default" // Make it stand out
+                  variant="default"
                   className={cn(
                     "w-full justify-center relative text-wrap h-auto py-2 text-base",
-                    "bg-primary text-primary-foreground hover:bg-primary/90", // Explicit primary styling
-                    "mt-4" // Add some top margin to separate it
+                    "bg-primary text-primary-foreground hover:bg-primary/90",
+                    "mt-4"
                   )}
                   onClick={handleAdminClick}
                   aria-label={t("admin_panel")}

@@ -20,7 +20,7 @@ interface AdminData {
   logs: { id: string; timestamp: string; user: string; action: string; details?: string }[];
 }
 
-const AdminPanel: React.FC = () => {
+const AdminAnalyticsContent: React.FC = () => { // Renamed component
   const { t } = useTranslation();
   const [adminData, setAdminData] = useState<AdminData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -69,7 +69,7 @@ const AdminPanel: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-[60vh] text-foreground">
+      <div className="flex items-center justify-center min-h-[30vh] text-foreground">
         <RefreshCcw className="h-8 w-8 animate-spin text-primary" />
         <span className="ml-3">{t("loading_admin_data")}</span>
       </div>
@@ -78,18 +78,16 @@ const AdminPanel: React.FC = () => {
 
   if (!adminData) {
     return (
-      <div className="flex items-center justify-center min-h-[60vh] text-destructive">
+      <div className="flex items-center justify-center min-h-[30vh] text-destructive">
         <span className="ml-3">{t("admin_data_unavailable_toast")}</span>
       </div>
     );
   }
 
   return (
-    <div className="container mx-auto p-4 md:p-8">
-      <h1 className="text-3xl font-bold mb-6 text-foreground">{t("admin_panel_title")}</h1>
-
+    <div className="space-y-8">
       {/* Data Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <Card className="bg-card text-card-foreground rounded-lg shadow-lg">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-foreground">{t("total_active_users")}</CardTitle>
@@ -129,75 +127,73 @@ const AdminPanel: React.FC = () => {
       </div>
 
       {/* Control Actions */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-        <Card className="bg-card text-card-foreground rounded-lg shadow-lg">
-          <CardHeader>
-            <CardTitle className="text-foreground">{t("payout_management")}</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="flex flex-col gap-2">
-              <label htmlFor="payout-user" className="text-sm font-medium text-foreground">{t("select_user_for_payout")}</label>
-              <Select onValueChange={setSelectedUserForPayout} value={selectedUserForPayout}>
-                <SelectTrigger id="payout-user" className="bg-input text-foreground border-border">
-                  <SelectValue placeholder={t("select_user")} />
-                </SelectTrigger>
-                <SelectContent className="bg-popover text-popover-foreground border-border">
-                  {adminData.userRoles.map(user => (
-                    <SelectItem key={user.id} value={user.id}>{user.email} ({user.role})</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="flex flex-col gap-2">
-              <label htmlFor="payout-amount" className="text-sm font-medium text-foreground">{t("payout_amount")}</label>
-              <Input
-                id="payout-amount"
-                type="number"
-                placeholder="100.00"
-                value={payoutAmount}
-                onChange={(e) => setPayoutAmount(e.target.value)}
-                className="bg-input text-foreground border-border"
-              />
-            </div>
-            <div className="flex gap-2">
-              <Button onClick={() => handleTriggerPayout('manual')} className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground rounded-md">
-                <DollarSign className="h-4 w-4 mr-2" /> {t("manual_payout")}
-              </Button>
-              <Button onClick={() => handleTriggerPayout('automatic')} variant="secondary" className="flex-1 bg-secondary hover:bg-accent text-secondary-foreground rounded-md">
-                <DollarSign className="h-4 w-4 mr-2" /> {t("automatic_payout")}
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
+      <Card className="bg-card text-card-foreground rounded-lg shadow-lg">
+        <CardHeader>
+          <CardTitle className="text-foreground">{t("payout_management")}</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="flex flex-col gap-2">
+            <label htmlFor="payout-user" className="text-sm font-medium text-foreground">{t("select_user_for_payout")}</label>
+            <Select onValueChange={setSelectedUserForPayout} value={selectedUserForPayout}>
+              <SelectTrigger id="payout-user" className="bg-input text-foreground border-border">
+                <SelectValue placeholder={t("select_user")} />
+              </SelectTrigger>
+              <SelectContent className="bg-popover text-popover-foreground border-border">
+                {adminData.userRoles.map(user => (
+                  <SelectItem key={user.id} value={user.id}>{user.email} ({user.role})</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="payout-amount" className="text-sm font-medium text-foreground">{t("payout_amount")}</label>
+            <Input
+              id="payout-amount"
+              type="number"
+              placeholder="100.00"
+              value={payoutAmount}
+              onChange={(e) => setPayoutAmount(e.target.value)}
+              className="bg-input text-foreground border-border"
+            />
+          </div>
+          <div className="flex gap-2">
+            <Button onClick={() => handleTriggerPayout('manual')} className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground rounded-md">
+              <DollarSign className="h-4 w-4 mr-2" /> {t("manual_payout")}
+            </Button>
+            <Button onClick={() => handleTriggerPayout('automatic')} variant="secondary" className="flex-1 bg-secondary hover:bg-accent text-secondary-foreground rounded-md">
+              <DollarSign className="h-4 w-4 mr-2" /> {t("automatic_payout")}
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
 
-        <Card className="bg-card text-card-foreground rounded-lg shadow-lg">
-          <CardHeader>
-            <CardTitle className="text-foreground">{t("campaign_management")}</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <p className="text-muted-foreground">
-              {campaignPaused ? t("campaign_status_paused") : t("campaign_status_active")}
-            </p>
-            <Button onClick={handleToggleCampaign} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-md">
-              {campaignPaused ? (
-                <>
-                  <PlayCircle className="h-4 w-4 mr-2" /> {t("resume_campaign")}
-                </>
-              ) : (
-                <>
-                  <PauseCircle className="h-4 w-4 mr-2" /> {t("pause_campaign")}
-                </>
-              )}
-            </Button>
-            <Button variant="outline" className="w-full border-border bg-secondary hover:bg-accent text-secondary-foreground rounded-md">
-              <ClipboardList className="h-4 w-4 mr-2" /> {t("manage_user_roles")}
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
+      <Card className="bg-card text-card-foreground rounded-lg shadow-lg">
+        <CardHeader>
+          <CardTitle className="text-foreground">{t("campaign_management")}</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <p className="text-muted-foreground">
+            {campaignPaused ? t("campaign_status_paused") : t("campaign_status_active")}
+          </p>
+          <Button onClick={handleToggleCampaign} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-md">
+            {campaignPaused ? (
+              <>
+                <PlayCircle className="h-4 w-4 mr-2" /> {t("resume_campaign")}
+              </>
+            ) : (
+              <>
+                <PauseCircle className="h-4 w-4 mr-2" /> {t("pause_campaign")}
+              </>
+            )}
+          </Button>
+          <Button variant="outline" className="w-full border-border bg-secondary hover:bg-accent text-secondary-foreground rounded-md">
+            <ClipboardList className="h-4 w-4 mr-2" /> {t("manage_user_roles")}
+          </Button>
+        </CardContent>
+      </Card>
 
       {/* Logs */}
-      <Card className="mb-8 bg-card text-card-foreground rounded-lg shadow-lg">
+      <Card className="bg-card text-card-foreground rounded-lg shadow-lg">
         <CardHeader>
           <CardTitle className="text-foreground">{t("activity_logs")}</CardTitle>
         </CardHeader>
@@ -234,4 +230,4 @@ const AdminPanel: React.FC = () => {
   );
 };
 
-export default AdminPanel;
+export default AdminAnalyticsContent;

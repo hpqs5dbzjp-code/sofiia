@@ -15,6 +15,8 @@ import { useAuth } from "@/context/AuthContext";
 import { apiService } from "@/services/apiService";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
+import { supabase } from '@/integrations/supabase/client'; // Import supabase client
 
 interface LoginRegisterModalProps {
   isOpen: boolean;
@@ -22,11 +24,12 @@ interface LoginRegisterModalProps {
 }
 
 const LoginRegisterModal: React.FC<LoginRegisterModalProps> = ({ isOpen, onClose }) => {
-  const { login } = useAuth();
+  const { login } = useAuth(); // Removed isAdmin as it's not directly used here
   const { t } = useTranslation();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const navigate = useNavigate();
 
   const handleLogin = async () => {
     setIsLoggingIn(true);
@@ -34,9 +37,22 @@ const LoginRegisterModal: React.FC<LoginRegisterModalProps> = ({ isOpen, onClose
     const result = await apiService.login({ email, password });
     toast.dismiss();
     if (result.success && result.data?.userId) {
-      login(result.data.userId); // AuthContext will now handle session and profile fetching
+      login(result.data.userId);
       toast.success(t("login_success_toast"));
       onClose();
+      
+      const { data: profileData, error: profileError } = await supabase
+        .from('profiles')
+        .select('role')
+        .eq('id', result.data.userId)
+        .single();
+
+      if (!profileError && profileData?.role === 'admin') {
+        navigate('/admin');
+      } else {
+        navigate('/');
+      }
+
     } else {
       toast.error(result.error || t("login_failed_toast"));
     }

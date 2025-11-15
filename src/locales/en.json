@@ -30,7 +30,7 @@
   "completed_transactions": "Completed transactions",
   "your_earnings_so_far": "Your earnings so far",
   "weekly_activity": "Weekly Activity",
-  "activity_100_percent_message": "Fantastic! You've reached 100% activity this week. Keep up the great work!",
+  "activity_100_percent_message": "Fantastic! You achieved 100% activity this week. Keep up the great work!",
   "activity_progress_message": "Keep going! You're at {{percentage}}% activity this week. A little more effort can make a big difference!",
   "transactions_history": "Transactions History",
   "product_service": "Product/Service",
@@ -179,5 +179,9 @@
   "payout_success_toast": "Payout initiated successfully!",
   "payout_fail_toast": "Failed to initiate payout.",
   "campaign_paused_toast": "Referral campaign paused.",
-  "campaign_resumed_toast": "Referral campaign resumed."
+  "campaign_resumed_toast": "Referral campaign resumed.",
+  "admin_analytics_page_title": "Admin Analytics & Control",
+  "admin_ai_chat_description": "Chat with the AI assistant for platform insights and management commands.",
+  "connected_ai_agents": "Connected AI Agents",
+  "ai_agent_status": "{{agentName}} (Status: {{status}})"
 }

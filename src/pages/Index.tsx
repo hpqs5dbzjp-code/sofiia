@@ -14,9 +14,10 @@ import FloatingCartWidget from "@/components/FloatingCartWidget"; // New desktop
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom"; // Import useNavigate
 
 const Index = () => {
-  const { isLoggedIn } = useAuth();
+  const { isLoggedIn, isAdmin } = useAuth();
   const isMobile = useIsMobile();
   const [showLoginRegisterModal, setShowLoginRegisterModal] = useState(false);
   const [showHelpModal, setShowHelpModal] = useState(false);
@@ -24,18 +25,23 @@ const Index = () => {
   const [showDashboardContent, setShowDashboardContent] = useState(false);
   const [activeSection, setActiveSection] = useState<'chat' | 'dashboard' | 'cart' | 'help' | 'home'>('chat');
   const { t } = useTranslation();
+  const navigate = useNavigate(); // Initialize useNavigate
 
   const chatRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (isLoggedIn && !showDashboardContent) {
-      setShowDashboardContent(true);
-      setActiveSection('dashboard');
+    if (isLoggedIn) {
+      if (isAdmin) {
+        navigate('/admin'); // Redirect admin to admin page
+      } else if (!showDashboardContent) {
+        setShowDashboardContent(true);
+        setActiveSection('dashboard');
+      }
     } else if (!isLoggedIn && showDashboardContent) {
       setShowDashboardContent(false);
       setActiveSection('chat');
     }
-  }, [isLoggedIn, showDashboardContent]);
+  }, [isLoggedIn, isAdmin, showDashboardContent, navigate]);
 
   const handleAIChatCommand = (command: 'showDashboard' | 'purchase' | 'help') => {
     if (command === 'showDashboard') {
