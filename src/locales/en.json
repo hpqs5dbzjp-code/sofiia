@@ -206,5 +206,6 @@
   "user_activated_toast": "User activated successfully!",
   "user_blocked_toast": "User blocked successfully!",
   "sending_message_to_user_toast": "Sending message to {{email}}...",
-  "viewing_user_stats_toast": "Viewing statistics for {{email}}..."
+  "viewing_user_stats_toast": "Viewing statistics for {{email}}...",
+  "supabase_realtime_error_toast": "Supabase Realtime connection error. Data might not be real-time."
 }

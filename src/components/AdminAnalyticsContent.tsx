@@ -11,7 +11,7 @@ import { apiService } from "@/services/apiService";
 import { useTranslation } from "react-i18next";
 import { RefreshCcw, PauseCircle, PlayCircle, DollarSign, Users, Percent, ClipboardList, Search, MessageSquare, Ban, CheckCircle, Eye } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"; // Added Tooltip imports
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 interface AdminData {
   activeUsers: number;
@@ -49,7 +49,6 @@ const AdminAnalyticsContent: React.FC = () => {
     const result = await apiService.getAdminData();
     if (result.success && result.data) {
       setAdminData(result.data);
-      // toast.success(t("admin_data_loaded_toast")); // Removed to avoid spamming toast on every refresh
     } else {
       toast.error(result.error || t("admin_data_load_fail_toast"));
     }
@@ -96,7 +95,12 @@ const AdminAnalyticsContent: React.FC = () => {
         console.log('Change received!', payload);
         fetchAdminData(); // Re-fetch all data on any change to profiles
       })
-      .subscribe();
+      .subscribe((status, err) => {
+        if (status === 'CHANNEL_ERROR') {
+          console.error('Supabase Realtime Channel Error:', err);
+          toast.error(t("supabase_realtime_error_toast"));
+        }
+      });
 
     return () => {
       supabase.removeChannel(channel);
@@ -147,7 +151,7 @@ const AdminAnalyticsContent: React.FC = () => {
     // Implement actual message sending logic here (e.g., open a chat modal, navigate to messaging page)
   };
 
-  const handleViewStatistics = (_userId: string, userEmail: string) => { // Renamed userId to _userId
+  const handleViewStatistics = (_userId: string, userEmail: string) => {
     toast.info(t("viewing_user_stats_toast", { email: userEmail }));
     // Implement actual navigation to user-specific statistics page
   };

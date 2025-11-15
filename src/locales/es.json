@@ -206,5 +206,6 @@
   "user_activated_toast": "¡Usuario activado correctamente!",
   "user_blocked_toast": "¡Usuario bloqueado correctamente!",
   "sending_message_to_user_toast": "Enviando mensaje a {{email}}...",
-  "viewing_user_stats_toast": "Viendo estadísticas para {{email}}..."
+  "viewing_user_stats_toast": "Viendo estadísticas para {{email}}...",
+  "supabase_realtime_error_toast": "Error de conexión en tiempo real de Supabase. Los datos могут быть не в реальном времени."
 }
