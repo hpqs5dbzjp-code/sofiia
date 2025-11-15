@@ -17,6 +17,7 @@ import {
   ChevronRight,
   Link as LinkIcon,
   Settings,
+  Sparkles, // Import Sparkles icon
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
@@ -135,7 +136,10 @@ const Sidebar: React.FC<SidebarProps> = ({
       <div className="space-y-2">
         {/* SofiIA Title */}
         {!isCollapsed && (
-          <h2 className="text-xl font-bold text-sidebar-primary-foreground mb-4 text-center">SofiIA</h2>
+          <div className="flex items-center justify-center mb-4">
+            <Sparkles className="h-6 w-6 text-blue-600 mr-2" />
+            <h2 className="text-3xl font-extrabold text-blue-600 text-center">SofiIA</h2>
+          </div>
         )}
         {/* Toggle button */}
         <div className={cn("flex items-center mb-4", isCollapsed ? "justify-center" : "justify-end")}>
