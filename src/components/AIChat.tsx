@@ -3,7 +3,6 @@
 import { useState, useRef, useEffect, forwardRef } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card'; // Removed CardHeader import
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { apiService } from '@/services/apiService';
 import { toast } from 'sonner';
@@ -101,54 +100,53 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
   };
 
   return (
-    <Card ref={ref} className="w-full mx-auto h-full flex flex-col shadow-xl rounded-3xl bg-card text-card-foreground">
-      {/* Removed CardHeader */}
-      <CardContent className="flex flex-col flex-grow p-4 overflow-hidden">
-        <ScrollArea className="flex-grow h-full pr-4 mb-4">
-          <div className="space-y-4">
-            {messages.length === 0 && (
-              <div className="text-center text-muted-foreground py-8">
-                {t("chat_empty_message")}
-              </div>
-            )}
-            {messages.map((message) => (
+    <div ref={ref} className="w-full h-full flex flex-col">
+      <ScrollArea className="flex-grow h-full px-4 pb-4">
+        <div className="space-y-4 max-w-3xl mx-auto">
+          {messages.length === 0 && (
+            <div className="text-center text-muted-foreground py-8">
+              {t("chat_empty_message")}
+            </div>
+          )}
+          {messages.map((message) => (
+            <div
+              key={message.id}
+              className={cn(
+                "flex",
+                message.sender === 'user' ? 'justify-end' : 'justify-start',
+                "animate-fade-in-up"
+              )}
+            >
               <div
-                key={message.id}
                 className={cn(
-                  "flex",
-                  message.sender === 'user' ? 'justify-end' : 'justify-start',
-                  "animate-fade-in-up"
+                  "max-w-[70%] p-3 rounded-lg shadow-md",
+                  message.sender === 'user'
+                    ? 'bg-primary text-primary-foreground'
+                    : 'bg-muted text-muted-foreground'
                 )}
               >
-                <div
-                  className={cn(
-                    "max-w-[70%] p-3 rounded-lg shadow-md",
-                    message.sender === 'user'
-                      ? 'bg-primary text-primary-foreground'
-                      : 'bg-muted text-muted-foreground'
-                  )}
-                >
-                  {message.text}
-                  <span className={cn(
-                    "block text-xs mt-1",
-                    message.sender === 'user' ? 'text-primary-foreground/80' : 'text-muted-foreground/80'
-                  )}>
-                    {formatTimestamp(message.timestamp)}
-                  </span>
-                </div>
+                {message.text}
+                <span className={cn(
+                  "block text-xs mt-1",
+                  message.sender === 'user' ? 'text-primary-foreground/80' : 'text-muted-foreground/80'
+                )}>
+                  {formatTimestamp(message.timestamp)}
+                </span>
               </div>
-            ))}
-            {isLoading && (
-              <div className="flex justify-start animate-fade-in-up">
-                <div className="max-w-[70%] p-3 rounded-lg bg-muted text-muted-foreground animate-pulse shadow-md">
-                  {t("typing")}
-                </div>
+            </div>
+          ))}
+          {isLoading && (
+            <div className="flex justify-start animate-fade-in-up">
+              <div className="max-w-[70%] p-3 rounded-lg bg-muted text-muted-foreground animate-pulse shadow-md">
+                {t("typing")}
               </div>
-            )}
-            <div ref={messagesEndRef} />
-          </div>
-        </ScrollArea>
-        <div className="flex gap-2 pt-4 border-t border-border">
+            </div>
+          )}
+          <div ref={messagesEndRef} />
+        </div>
+      </ScrollArea>
+      <div className="p-4"> {/* Wrapper for the input island, provides bottom padding */}
+        <div className="flex items-center gap-2 p-3 bg-card rounded-full shadow-lg mx-auto max-w-3xl"> {/* Input island */}
           <Input
             placeholder={t("chat_input_placeholder")}
             value={input}
@@ -166,8 +164,8 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
             <span className="sr-only">{t("send")}</span>
           </Button>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 });
 
