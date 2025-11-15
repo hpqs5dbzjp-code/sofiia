@@ -9,7 +9,7 @@ import AIChat from '@/components/AIChat';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"; // Import Card components
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const AdminAnalyticsPage: React.FC = () => {
   const { isAdmin, isLoggedIn } = useAuth();
@@ -51,7 +51,7 @@ const AdminAnalyticsPage: React.FC = () => {
       )}>
         {/* Main AI Chat Assistant */}
         <div className={cn(
-          "flex flex-col rounded-3xl bg-card shadow-lg",
+          "flex flex-col rounded-3xl bg-card", // Removed shadow-lg
           isMobile ? "col-span-1 h-[50vh]" : "lg:col-span-2 h-[80vh]"
         )}>
           <div className="p-4 border-b border-border">
@@ -70,7 +70,7 @@ const AdminAnalyticsPage: React.FC = () => {
         )}>
           <AdminAnalyticsContent />
           {/* Placeholder for AI Agents or other admin-specific widgets */}
-          <Card className="bg-card text-card-foreground rounded-lg shadow-lg">
+          <Card className="bg-card text-card-foreground rounded-lg"> {/* Removed shadow-lg */}
             <CardHeader>
               <CardTitle className="text-foreground">{t("connected_ai_agents")}</CardTitle>
             </CardHeader>

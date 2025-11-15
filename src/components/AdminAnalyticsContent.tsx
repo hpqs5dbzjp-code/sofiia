@@ -20,7 +20,7 @@ interface AdminData {
   logs: { id: string; timestamp: string; user: string; action: string; details?: string }[];
 }
 
-const AdminAnalyticsContent: React.FC = () => { // Renamed component
+const AdminAnalyticsContent: React.FC = () => {
   const { t } = useTranslation();
   const [adminData, setAdminData] = useState<AdminData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -88,7 +88,7 @@ const AdminAnalyticsContent: React.FC = () => { // Renamed component
     <div className="space-y-8">
       {/* Data Overview */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Card className="bg-card text-card-foreground rounded-lg shadow-lg">
+        <Card className="bg-card text-card-foreground rounded-lg"> {/* Removed shadow-lg */}
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-foreground">{t("total_active_users")}</CardTitle>
             <Users className="h-4 w-4 text-muted-foreground" />
@@ -97,7 +97,7 @@ const AdminAnalyticsContent: React.FC = () => { // Renamed component
             <div className="text-2xl font-bold text-foreground">{adminData.activeUsers}</div>
           </CardContent>
         </Card>
-        <Card className="bg-card text-card-foreground rounded-lg shadow-lg">
+        <Card className="bg-card text-card-foreground rounded-lg"> {/* Removed shadow-lg */}
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-foreground">{t("referral_conversion_rate")}</CardTitle>
             <Percent className="h-4 w-4 text-muted-foreground" />
@@ -106,7 +106,7 @@ const AdminAnalyticsContent: React.FC = () => { // Renamed component
             <div className="text-2xl font-bold text-foreground">{(adminData.referralConversionRate * 100).toFixed(2)}%</div>
           </CardContent>
         </Card>
-        <Card className="bg-card text-card-foreground rounded-lg shadow-lg">
+        <Card className="bg-card text-card-foreground rounded-lg"> {/* Removed shadow-lg */}
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-foreground">{t("total_user_profit")}</CardTitle>
             <DollarSign className="h-4 w-4 text-muted-foreground" />
@@ -115,7 +115,7 @@ const AdminAnalyticsContent: React.FC = () => { // Renamed component
             <div className="text-2xl font-bold text-foreground">${adminData.totalUserProfit.toFixed(2)}</div>
           </CardContent>
         </Card>
-        <Card className="bg-card text-card-foreground rounded-lg shadow-lg">
+        <Card className="bg-card text-card-foreground rounded-lg"> {/* Removed shadow-lg */}
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-foreground">{t("total_platform_profit")}</CardTitle>
             <DollarSign className="h-4 w-4 text-muted-foreground" />
@@ -127,7 +127,7 @@ const AdminAnalyticsContent: React.FC = () => { // Renamed component
       </div>
 
       {/* Control Actions */}
-      <Card className="bg-card text-card-foreground rounded-lg shadow-lg">
+      <Card className="bg-card text-card-foreground rounded-lg"> {/* Removed shadow-lg */}
         <CardHeader>
           <CardTitle className="text-foreground">{t("payout_management")}</CardTitle>
         </CardHeader>
@@ -135,7 +135,7 @@ const AdminAnalyticsContent: React.FC = () => { // Renamed component
           <div className="flex flex-col gap-2">
             <label htmlFor="payout-user" className="text-sm font-medium text-foreground">{t("select_user_for_payout")}</label>
             <Select onValueChange={setSelectedUserForPayout} value={selectedUserForPayout}>
-              <SelectTrigger id="payout-user" className="bg-input text-foreground border-border">
+              <SelectTrigger id="payout-user" className="bg-input text-foreground border-none"> {/* Changed border-border to border-none */}
                 <SelectValue placeholder={t("select_user")} />
               </SelectTrigger>
               <SelectContent className="bg-popover text-popover-foreground border-border">
@@ -153,7 +153,7 @@ const AdminAnalyticsContent: React.FC = () => { // Renamed component
               placeholder="100.00"
               value={payoutAmount}
               onChange={(e) => setPayoutAmount(e.target.value)}
-              className="bg-input text-foreground border-border"
+              className="bg-input text-foreground border-none" // Changed border-border to border-none
             />
           </div>
           <div className="flex gap-2">
@@ -167,7 +167,7 @@ const AdminAnalyticsContent: React.FC = () => { // Renamed component
         </CardContent>
       </Card>
 
-      <Card className="bg-card text-card-foreground rounded-lg shadow-lg">
+      <Card className="bg-card text-card-foreground rounded-lg"> {/* Removed shadow-lg */}
         <CardHeader>
           <CardTitle className="text-foreground">{t("campaign_management")}</CardTitle>
         </CardHeader>
@@ -193,7 +193,7 @@ const AdminAnalyticsContent: React.FC = () => { // Renamed component
       </Card>
 
       {/* Logs */}
-      <Card className="bg-card text-card-foreground rounded-lg shadow-lg">
+      <Card className="bg-card text-card-foreground rounded-lg"> {/* Removed shadow-lg */}
         <CardHeader>
           <CardTitle className="text-foreground">{t("activity_logs")}</CardTitle>
         </CardHeader>
