@@ -99,30 +99,55 @@ const Sidebar: React.FC<SidebarProps> = ({
 
     const IconComponent = icon;
 
-    return (
-      <Tooltip delayDuration={0}>
-        <TooltipTrigger asChild>
-          <Button
-            variant="ghost"
-            className={cn(
-              "w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative text-wrap h-auto py-2",
-              isActive && "bg-sidebar-accent text-sidebar-accent-foreground",
-              isCollapsed && "justify-center"
-            )}
-            onClick={onClick}
-          >
-            <IconComponent className={cn("h-4 w-4", !isCollapsed && "mr-2")} />
-            {!isCollapsed && t(labelKey)}
-            {showBadge !== undefined && showBadge > 0 && (
-              <span className="absolute right-2 top-1/2 -translate-y-1/2 ml-auto px-2 py-0.5 text-xs font-bold bg-red-500 text-white rounded-full">
-                {showBadge}
-              </span>
-            )}
-          </Button>
-        </TooltipTrigger>
-        {isCollapsed && <TooltipContent side="right">{t(labelKey)}</TooltipContent>}
-      </Tooltip>
+    const buttonContent = (
+      <>
+        <IconComponent className={cn("h-4 w-4", !isCollapsed && "mr-2")} />
+        {!isCollapsed && t(labelKey)}
+        {showBadge !== undefined && showBadge > 0 && (
+          <span className="absolute right-2 top-1/2 -translate-y-1/2 ml-auto px-2 py-0.5 text-xs font-bold bg-red-500 text-white rounded-full">
+            {showBadge}
+          </span>
+        )}
+      </>
     );
+
+    if (isCollapsed) {
+      return (
+        <Tooltip delayDuration={0}>
+          <TooltipTrigger asChild>
+            <Button
+              variant="ghost"
+              className={cn(
+                "w-full justify-center text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative text-wrap h-auto py-2",
+                isActive && "bg-sidebar-accent text-sidebar-accent-foreground"
+              )}
+              onClick={onClick}
+            >
+              <IconComponent className="h-4 w-4" />
+              {showBadge !== undefined && showBadge > 0 && (
+                <span className="absolute right-2 top-1/2 -translate-y-1/2 ml-auto px-2 py-0.5 text-xs font-bold bg-red-500 text-white rounded-full">
+                  {showBadge}
+                </span>
+              )}
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="right">{t(labelKey)}</TooltipContent>
+        </Tooltip>
+      );
+    } else {
+      return (
+        <Button
+          variant="ghost"
+          className={cn(
+            "w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative text-wrap h-auto py-2",
+            isActive && "bg-sidebar-accent text-sidebar-accent-foreground"
+          )}
+          onClick={onClick}
+        >
+          {buttonContent}
+        </Button>
+      );
+    }
   };
 
   const sidebarContent = (
