@@ -50,7 +50,7 @@
     --sidebar-accent-foreground: var(--accent-foreground);
     --sidebar-border: var(--border);
     --sidebar-ring: var(--ring);
-    --sidebar-width: 60px;
+    --sidebar-width: 80px; /* Increased sidebar width */
   }
 
   body {

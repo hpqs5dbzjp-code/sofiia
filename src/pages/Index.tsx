@@ -65,11 +65,11 @@ const Index = () => {
 
   const mainContentMarginClass = isMobile
     ? "ml-0"
-    : "lg:ml-[60px]";
+    : "lg:ml-[var(--sidebar-width)]"; // Use CSS variable for consistency
 
   const mainContentWidthClass = isMobile
     ? "w-full"
-    : "lg:w-[calc(100%-60px)]";
+    : "lg:w-[calc(100%-var(--sidebar-width))]"; // Use CSS variable
 
   return (
     <div className="flex min-h-screen bg-background text-foreground">

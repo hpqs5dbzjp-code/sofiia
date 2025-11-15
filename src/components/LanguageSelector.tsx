@@ -179,7 +179,7 @@ const LanguageSelector: React.FC = () => {
               variant="ghost"
               role="combobox"
               aria-expanded={open}
-              className="w-full justify-center text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+              className="w-full justify-center text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground text-sm" // Added text-sm
             >
               {selectedLanguage.code.toUpperCase()}
               <span className="sr-only">{t("select_your_preferred_language")}</span>
