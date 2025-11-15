@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react"; // Removed useState as it's now managed by parent
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -15,14 +15,14 @@ import {
   User,
   ChevronLeft,
   ChevronRight,
-  Link as LinkIcon, // Renamed to avoid conflict with react-router-dom Link
+  Link as LinkIcon,
   Settings,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { toast } from "sonner"; // Import toast
+import { toast } from "sonner";
 
 interface SidebarProps {
   onToggleDashboard: (show: boolean) => void;
@@ -33,66 +33,65 @@ interface SidebarProps {
   onScrollToChat: () => void;
   activeSection: 'chat' | 'dashboard' | 'cart' | 'help' | 'home';
   onSetActiveSection: (section: 'chat' | 'dashboard' | 'cart' | 'help' | 'home') => void;
+  isCollapsed: boolean; // New prop
+  toggleCollapse: () => void; // New prop
 }
 
 const Sidebar: React.FC<SidebarProps> = ({
   onToggleDashboard,
-  showDashboardContent, // This prop is now explicitly used below
+  showDashboardContent,
   onShowLoginRegister,
   onShowHelp,
   onShowCart,
   onScrollToChat,
   activeSection,
   onSetActiveSection,
+  isCollapsed, // Destructure new prop
+  toggleCollapse, // Destructure new prop
 }) => {
   const { isLoggedIn, logout, userId } = useAuth();
   const { cartItemCount } = useCart();
   const isMobile = useIsMobile();
-  const [isSheetOpen, setIsSheetOpen] = useState(false); // For mobile sheet
-  const [isCollapsed, setIsCollapsed] = useState(false); // For desktop collapse
+  const [isSheetOpen, setIsSheetOpen] = React.useState(false); // For mobile sheet, still internal
 
   const handleLogout = () => {
     logout();
-    onToggleDashboard(false); // Hide dashboard on logout
-    onSetActiveSection('home'); // Reset active section
+    onToggleDashboard(false);
+    onSetActiveSection('home');
     if (isMobile) setIsSheetOpen(false);
   };
 
   const handleDashboardClick = () => {
-    onToggleDashboard(true); // Always show dashboard when clicked from sidebar
+    onToggleDashboard(true);
     onSetActiveSection('dashboard');
     if (isMobile) setIsSheetOpen(false);
   };
 
   const handleAIChatClick = () => {
-    onToggleDashboard(false); // Hide dashboard when going to chat
+    onToggleDashboard(false);
     onScrollToChat();
     onSetActiveSection('chat');
     if (isMobile) setIsSheetOpen(false);
   };
 
   const handleCartClick = () => {
-    onToggleDashboard(false); // Hide dashboard when going to cart
+    onToggleDashboard(false);
     onShowCart();
     onSetActiveSection('cart');
     if (isMobile) setIsSheetOpen(false);
   };
 
   const handleHelpClick = () => {
-    onToggleDashboard(false); // Hide dashboard when going to help
+    onToggleDashboard(false);
     onShowHelp();
     onSetActiveSection('help');
     if (isMobile) setIsSheetOpen(false);
   };
 
   const handleHomeClick = () => {
-    onToggleDashboard(false); // Hide dashboard when going home
+    onToggleDashboard(false);
     onSetActiveSection('home');
     if (isMobile) setIsSheetOpen(false);
-  };
-
-  const toggleCollapse = () => {
-    setIsCollapsed(!isCollapsed);
   };
 
   const renderMenuItem = (
@@ -141,11 +140,11 @@ const Sidebar: React.FC<SidebarProps> = ({
       <div className="space-y-2">
         <div className={cn("flex items-center mb-4", isCollapsed ? "justify-center" : "justify-between")}>
           {!isCollapsed && <h2 className="text-xl font-bold text-sidebar-primary-foreground">SofiIA</h2>}
-          {!isMobile && ( // Only show collapse button on desktop
+          {!isMobile && (
             <Button
               variant="ghost"
               size="icon"
-              onClick={toggleCollapse}
+              onClick={toggleCollapse} // Use prop toggleCollapse
               className="text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
             >
               {isCollapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
@@ -155,7 +154,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         {renderMenuItem(Home, "Home", handleHomeClick, activeSection === 'home')}
-        {isLoggedIn && renderMenuItem(LayoutDashboard, "Dashboard", handleDashboardClick, showDashboardContent)} {/* Changed activeSection === 'dashboard' to showDashboardContent */}
+        {isLoggedIn && renderMenuItem(LayoutDashboard, "Dashboard", handleDashboardClick, showDashboardContent)}
         {renderMenuItem(MessageSquare, "AI Chat", handleAIChatClick, activeSection === 'chat')}
         {renderMenuItem(ShoppingCart, "Cart", handleCartClick, activeSection === 'cart', cartItemCount)}
         {renderMenuItem(HelpCircle, "Help & Instructions", handleHelpClick, activeSection === 'help')}

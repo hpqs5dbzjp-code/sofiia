@@ -10,14 +10,17 @@ import Sidebar from "@/components/Sidebar";
 import HelpModal from "@/components/HelpModal";
 import CartModal from "@/components/CartModal";
 import { cn } from "@/lib/utils";
+import { useIsMobile } from "@/hooks/use-mobile"; // Import useIsMobile
 
 const Index = () => {
   const { isLoggedIn } = useAuth();
+  const isMobile = useIsMobile(); // Use the hook
   const [showLoginRegisterModal, setShowLoginRegisterModal] = useState(false);
   const [showHelpModal, setShowHelpModal] = useState(false);
   const [showCartModal, setShowCartModal] = useState(false);
   const [showDashboardContent, setShowDashboardContent] = useState(false);
   const [activeSection, setActiveSection] = useState<'chat' | 'dashboard' | 'cart' | 'help' | 'home'>('chat');
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false); // New state for sidebar collapse
 
   const chatRef = useRef<HTMLDivElement>(null);
 
@@ -31,7 +34,7 @@ const Index = () => {
       setShowDashboardContent(false);
       setActiveSection('chat'); // Default to chat
     }
-  }, [isLoggedIn]);
+  }, [isLoggedIn, showDashboardContent]);
 
   const scrollToChat = () => {
     chatRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -63,6 +66,17 @@ const Index = () => {
     }
   };
 
+  const toggleSidebarCollapse = () => {
+    setIsSidebarCollapsed(!isSidebarCollapsed);
+  };
+
+  // Determine the margin-left for the main content based on sidebar state
+  const mainContentMarginClass = isMobile
+    ? "ml-0" // No margin on mobile, sidebar is a sheet
+    : isSidebarCollapsed
+      ? "lg:ml-[60px]" // Collapsed sidebar width
+      : "lg:ml-[250px]"; // Expanded sidebar width
+
   return (
     <div className="flex min-h-screen bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
       <Sidebar
@@ -74,11 +88,14 @@ const Index = () => {
         onScrollToChat={scrollToChat}
         activeSection={activeSection}
         onSetActiveSection={setActiveSection}
+        isCollapsed={isSidebarCollapsed} // Pass state
+        toggleCollapse={toggleSidebarCollapse} // Pass toggle function
       />
 
       <div className={cn(
         "flex-1 flex flex-col items-center justify-center p-4 transition-all duration-300 ease-in-out",
-        "lg:ml-[250px] lg:w-[calc(100%-250px)]" // Default offset for desktop sidebar
+        mainContentMarginClass, // Apply dynamic margin
+        "lg:w-[calc(100%-var(--sidebar-width))]" // Adjust width dynamically
       )}>
         <div className="text-center max-w-4xl mx-auto mb-8">
           <h1 className="text-5xl font-extrabold mb-6 leading-tight">Welcome to SofiIA</h1>
