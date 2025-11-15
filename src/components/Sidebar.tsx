@@ -15,6 +15,7 @@ import {
   Link as LinkIcon,
   Settings,
   Sparkles,
+  ShieldCheck, // Added for Admin Panel
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
@@ -22,6 +23,7 @@ import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { toast } from "sonner";
 import LanguageSelector from "./LanguageSelector";
+import { useNavigate } from "react-router-dom"; // Import useNavigate
 
 interface SidebarProps {
   onToggleDashboard: (show: boolean) => void;
@@ -40,23 +42,26 @@ const Sidebar: React.FC<SidebarProps> = ({
   activeSection,
   onSetActiveSection,
 }) => {
-  const { isLoggedIn, logout, userId } = useAuth();
+  const { isLoggedIn, logout, userId, isAdmin } = useAuth(); // Get isAdmin
   const {  } = useCart();
   const isMobile = useIsMobile();
   const [isSheetOpen, setIsSheetOpen] = React.useState(false);
   const { t } = useTranslation();
+  const navigate = useNavigate(); // Initialize useNavigate
 
   const handleLogout = () => {
     logout();
     onToggleDashboard(false);
     onSetActiveSection('home');
     if (isMobile) setIsSheetOpen(false);
+    navigate('/'); // Redirect to home after logout
   };
 
   const handleDashboardClick = () => {
     onToggleDashboard(true);
     onSetActiveSection('dashboard');
     if (isMobile) setIsSheetOpen(false);
+    navigate('/dashboard'); // Navigate to dashboard page
   };
 
   const handleHelpClick = () => {
@@ -70,6 +75,14 @@ const Sidebar: React.FC<SidebarProps> = ({
     onToggleDashboard(false);
     onSetActiveSection('home');
     if (isMobile) setIsSheetOpen(false);
+    navigate('/'); // Navigate to home page
+  };
+
+  const handleAdminClick = () => {
+    onToggleDashboard(false); // Admin panel is a separate view
+    onSetActiveSection('home'); // Admin panel is not 'chat' or 'dashboard'
+    if (isMobile) setIsSheetOpen(false);
+    navigate('/admin'); // Navigate to admin page
   };
 
   const renderMenuItem = (
@@ -117,6 +130,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           {renderMenuItem(Home, "home", handleHomeClick, activeSection === 'home')}
           {isLoggedIn && renderMenuItem(LayoutDashboard, "dashboard", handleDashboardClick, showDashboardContent)}
           {renderMenuItem(HelpCircle, "help_instructions", handleHelpClick, activeSection === 'help')}
+          {isAdmin && renderMenuItem(ShieldCheck, "admin_panel", handleAdminClick, false, undefined, isAdmin)} {/* Admin Panel Link */}
 
           {isLoggedIn && renderMenuItem(LinkIcon, "referrals", () => { toast.info(t("referrals_coming_soon_toast")); if (isMobile) setIsSheetOpen(false); }, false)}
           {renderMenuItem(Settings, "settings", () => { toast.info(t("settings_coming_soon_toast")); if (isMobile) setIsSheetOpen(false); }, false)}

@@ -68,15 +68,34 @@ export const apiService = {
   },
 
   getAdminData: async (): Promise<ApiResponse<any>> => {
-    return safeFetch(`${BASE_URL}/admin`);
+    // Placeholder for fetching admin-specific data
+    // In a real app, this would fetch from your backend/Supabase
+    return {
+      success: true,
+      data: {
+        activeUsers: 123,
+        referralConversionRate: 0.15,
+        totalUserProfit: 15000.75,
+        platformProfit: 2500.50,
+        userRoles: [
+          { id: 'user1', email: 'user1@example.com', role: 'referrer' },
+          { id: 'user2', email: 'user2@example.com', role: 'buyer' },
+          { id: 'admin-user-id', email: 'admin@example.com', role: 'admin' },
+        ],
+        logs: [
+          { id: 'log1', timestamp: new Date().toISOString(), user: 'user1@example.com', action: 'registration' },
+          { id: 'log2', timestamp: new Date().toISOString(), user: 'user2@example.com', action: 'transaction', details: 'Product A purchased' },
+          { id: 'log3', timestamp: new Date().toISOString(), user: 'admin@example.com', action: 'payout', details: 'Manual payout to user1' },
+        ]
+      }
+    };
   },
 
-  triggerPayout: async (type: 'manual' | 'automatic'): Promise<ApiResponse<any>> => {
-    return safeFetch(`${BASE_URL}/payout`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ type }),
-    });
+  triggerPayout: async (type: 'manual' | 'automatic', userId?: string, amount?: number): Promise<ApiResponse<any>> => {
+    // Placeholder for triggering payouts
+    // In a real app, this would interact with your payment processing backend
+    console.log(`Triggering ${type} payout for user ${userId || 'all'} with amount ${amount || 'N/A'}`);
+    return { success: true, data: { message: `Payout triggered: ${type}` } };
   },
 
   generateReferralLink: async (userId: string): Promise<ApiResponse<{ referralLink: string }>> => {
