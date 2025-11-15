@@ -14,7 +14,7 @@ import { Link } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { apiService } from "@/services/apiService";
 import { toast } from "sonner";
-import { useTranslation } from "react-i18next"; // Import useTranslation
+import { useTranslation } from "react-i18next";
 
 interface LoginRegisterModalProps {
   isOpen: boolean;
@@ -23,32 +23,32 @@ interface LoginRegisterModalProps {
 
 const LoginRegisterModal: React.FC<LoginRegisterModalProps> = ({ isOpen, onClose }) => {
   const { login } = useAuth();
-  const { t } = useTranslation(); // Initialize useTranslation
+  const { t } = useTranslation();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoggingIn, setIsLoggingIn] = useState(false);
 
   const handleLogin = async () => {
     setIsLoggingIn(true);
-    toast.loading(t("login")); // Use translation
+    toast.loading(t("login"));
     const result = await apiService.login({ email, password });
     toast.dismiss();
     if (result.success && result.data?.userId) {
       login(result.data.userId);
-      toast.success(t("login_success_toast")); // Use translation
+      toast.success(t("login_success_toast"));
       onClose();
     } else {
-      toast.error(result.error || t("login_failed_toast")); // Use translation
+      toast.error(result.error || t("login_failed_toast"));
     }
     setIsLoggingIn(false);
   };
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent className="sm:max-w-[425px] bg-card text-card-foreground rounded-lg shadow-lg">
         <DialogHeader>
           <DialogTitle className="text-center">{t("login_register_modal_title")}</DialogTitle>
-          <DialogDescription className="text-center">
+          <DialogDescription className="text-center text-muted-foreground">
             {t("login_register_modal_description")}
           </DialogDescription>
         </DialogHeader>
@@ -58,21 +58,21 @@ const LoginRegisterModal: React.FC<LoginRegisterModalProps> = ({ isOpen, onClose
             placeholder={t("email")}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="col-span-3"
+            className="col-span-3 bg-input text-foreground border-border"
           />
           <Input
             type="password"
             placeholder={t("password")}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="col-span-3"
+            className="col-span-3 bg-input text-foreground border-border"
           />
-          <Button onClick={handleLogin} disabled={isLoggingIn} className="w-full">
+          <Button onClick={handleLogin} disabled={isLoggingIn} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-md">
             {isLoggingIn ? t("login") + "..." : t("login")}
           </Button>
-          <div className="text-center text-sm text-gray-600 dark:text-gray-400">
+          <div className="text-center text-sm text-muted-foreground">
             {t("dont_have_account")}{" "}
-            <Link to="/register" className="text-blue-600 hover:underline" onClick={onClose}>
+            <Link to="/register" className="text-primary hover:underline" onClick={onClose}>
               {t("register_here")}
             </Link>
           </div>

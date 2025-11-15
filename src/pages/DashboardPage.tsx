@@ -12,7 +12,7 @@ import { toast } from "sonner";
 import { emailService } from "@/services/emailService";
 import { useAuth } from "@/context/AuthContext";
 import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next"; // Import useTranslation
+import { useTranslation } from "react-i18next";
 
 interface Transaction {
   id: string;
@@ -24,7 +24,7 @@ interface Transaction {
 
 const DashboardPage = () => {
   const { userId, isLoggedIn } = useAuth();
-  const { t } = useTranslation(); // Initialize useTranslation
+  const { t } = useTranslation();
   const [dashboardData, setDashboardData] = useState({
     referralLinks: 0,
     transactionsCount: 0,
@@ -84,11 +84,11 @@ const DashboardPage = () => {
 
   if (!isLoggedIn) {
     return (
-      <Card className="w-full p-6 text-center">
-        <CardTitle className="mb-4">{t("dashboard_access")}</CardTitle>
+      <Card className="w-full p-6 text-center bg-card text-card-foreground rounded-lg shadow-lg">
+        <CardTitle className="mb-4 text-foreground">{t("dashboard_access")}</CardTitle>
         <CardContent>
           <p className="text-muted-foreground">{t("dashboard_login_prompt")}</p>
-          <Button asChild className="mt-4">
+          <Button asChild className="mt-4 bg-primary hover:bg-primary/90 text-primary-foreground rounded-md">
             <Link to="/register">{t("register_now")}</Link>
           </Button>
         </CardContent>
@@ -98,40 +98,40 @@ const DashboardPage = () => {
 
   return (
     <div className="container mx-auto p-4 md:p-8">
-      <h1 className="text-3xl font-bold mb-6 text-gray-900">{t("dashboard")}</h1>
+      <h1 className="text-3xl font-bold mb-6 text-foreground">{t("dashboard")}</h1>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <Card>
+        <Card className="bg-card text-card-foreground rounded-lg shadow-lg">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">{t("referral_links")}</CardTitle>
+            <CardTitle className="text-sm font-medium text-foreground">{t("referral_links")}</CardTitle>
             <span className="text-muted-foreground">🔗</span>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{dashboardData.referralLinks}</div>
+            <div className="text-2xl font-bold text-foreground">{dashboardData.referralLinks}</div>
             <p className="text-xs text-muted-foreground">
               {t("total_links_created")}
             </p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="bg-card text-card-foreground rounded-lg shadow-lg">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">{t("transactions")}</CardTitle>
+            <CardTitle className="text-sm font-medium text-foreground">{t("transactions")}</CardTitle>
             <span className="text-muted-foreground">💸</span>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{dashboardData.transactionsCount}</div>
+            <div className="text-2xl font-bold text-foreground">{dashboardData.transactionsCount}</div>
             <p className="text-xs text-muted-foreground">
               {t("completed_transactions")}
             </p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="bg-card text-card-foreground rounded-lg shadow-lg">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">{t("current_profit")}</CardTitle>
+            <CardTitle className="text-sm font-medium text-foreground">{t("current_profit")}</CardTitle>
             <span className="text-muted-foreground">💰</span>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">${dashboardData.currentProfit.toFixed(2)}</div>
+            <div className="text-2xl font-bold text-foreground">${dashboardData.currentProfit.toFixed(2)}</div>
             <p className="text-xs text-muted-foreground">
               {t("your_earnings_so_far")}
             </p>
@@ -139,14 +139,14 @@ const DashboardPage = () => {
         </Card>
       </div>
 
-      <Card className="mb-8">
+      <Card className="mb-8 bg-card text-card-foreground rounded-lg shadow-lg">
         <CardHeader>
-          <CardTitle>{t("weekly_activity")}</CardTitle>
+          <CardTitle className="text-foreground">{t("weekly_activity")}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex items-center space-x-4">
-            <Progress value={activityPercentage} className="w-full" />
-            <span className="text-sm font-medium">{activityPercentage}%</span>
+            <Progress value={activityPercentage} className="w-full bg-primary" />
+            <span className="text-sm font-medium text-foreground">{activityPercentage}%</span>
           </div>
           <p className="text-sm text-muted-foreground mt-2">
             {activityPercentage === 100
@@ -156,33 +156,33 @@ const DashboardPage = () => {
         </CardContent>
       </Card>
 
-      <Card className="mb-8">
+      <Card className="mb-8 bg-card text-card-foreground rounded-lg shadow-lg">
         <CardHeader>
-          <CardTitle>{t("transactions_history")}</CardTitle>
+          <CardTitle className="text-foreground">{t("transactions_history")}</CardTitle>
         </CardHeader>
         <CardContent>
           {transactions.length > 0 ? (
             <div className="overflow-x-auto">
               <Table>
-                <TableHeader>
+                <TableHeader className="bg-secondary">
                   <TableRow>
-                    <TableHead>{t("product_service")}</TableHead>
-                    <TableHead>{t("referral_commission")}</TableHead>
-                    <TableHead>{t("profit")}</TableHead>
-                    <TableHead>{t("status")}</TableHead>
+                    <TableHead className="text-secondary-foreground">{t("product_service")}</TableHead>
+                    <TableHead className="text-secondary-foreground">{t("referral_commission")}</TableHead>
+                    <TableHead className="text-secondary-foreground">{t("profit")}</TableHead>
+                    <TableHead className="text-secondary-foreground">{t("status")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {transactions.map((transaction) => (
-                    <TableRow key={transaction.id}>
-                      <TableCell className="font-medium">{transaction.productService}</TableCell>
-                      <TableCell>${transaction.referralCommission.toFixed(2)}</TableCell>
-                      <TableCell>${transaction.profit.toFixed(2)}</TableCell>
+                    <TableRow key={transaction.id} className="border-border hover:bg-accent">
+                      <TableCell className="font-medium text-foreground">{transaction.productService}</TableCell>
+                      <TableCell className="text-foreground">${transaction.referralCommission.toFixed(2)}</TableCell>
+                      <TableCell className="text-foreground">${transaction.profit.toFixed(2)}</TableCell>
                       <TableCell>
                         <span className={`px-2 py-1 rounded-full text-xs font-semibold ${
-                          transaction.status === "Completed" ? "bg-green-100 text-green-800" :
-                          transaction.status === "Pending" ? "bg-yellow-100 text-yellow-800" :
-                          "bg-gray-100 text-gray-800"
+                          transaction.status === "Completed" ? "bg-success-background text-success-foreground" :
+                          transaction.status === "Pending" ? "bg-yellow-600/20 text-yellow-300" :
+                          "bg-muted text-muted-foreground"
                         }`}>
                           {transaction.status}
                         </span>
@@ -198,15 +198,15 @@ const DashboardPage = () => {
         </CardContent>
       </Card>
 
-      <Card>
+      <Card className="bg-card text-card-foreground rounded-lg shadow-lg">
         <CardHeader>
-          <CardTitle>{t("video_instructions")}</CardTitle>
+          <CardTitle className="text-foreground">{t("video_instructions")}</CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-sm text-muted-foreground mb-4">
             {t("video_instructions_description")}
           </p>
-          <Button asChild>
+          <Button asChild className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-md">
             <a href={videoInstructionsLink} target="_blank" rel="noopener noreferrer">
               {t("watch_video")}
             </a>

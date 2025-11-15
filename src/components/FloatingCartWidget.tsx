@@ -41,7 +41,7 @@ const FloatingCartWidget: React.FC<FloatingCartWidgetProps> = ({ onShowLoginRegi
   // Click-away listener
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (widgetRef.current && !widgetRef.current.contains(event.target as Node)) {
+      if (widgetRef.current && !widgetRef.current.contains(event.target as Node) && buttonRef.current && !buttonRef.current.contains(event.target as Node)) {
         setIsOpen(false);
       }
     };
@@ -77,7 +77,7 @@ const FloatingCartWidget: React.FC<FloatingCartWidgetProps> = ({ onShowLoginRegi
       ref={widgetRef}
       className={cn(
         "fixed right-4 z-50 flex flex-col items-end transition-all duration-500 ease-in-out",
-        isOpen ? "top-4" : "top-4" // Keep button at top-4
+        isOpen ? "top-4" : "top-4"
       )}
     >
       <Button
@@ -86,8 +86,8 @@ const FloatingCartWidget: React.FC<FloatingCartWidgetProps> = ({ onShowLoginRegi
         size="icon"
         className={cn(
           "relative rounded-full h-11 w-11 shadow-sm transition-all duration-300 ease-in-out",
-          "bg-primary text-primary-foreground hover:bg-primary/90", // Use primary colors for the button
-          isOpen ? "rotate-180" : "" // Rotate for X icon
+          "bg-primary text-primary-foreground hover:bg-primary/90",
+          isOpen ? "rotate-180" : ""
         )}
         onClick={handleToggleCart}
         aria-label={isOpen ? t("close_cart") : t("cart")}
@@ -117,9 +117,9 @@ const FloatingCartWidget: React.FC<FloatingCartWidgetProps> = ({ onShowLoginRegi
 
       <div
         className={cn(
-          "mt-2 bg-surface border border-borderLight rounded-3xl shadow-lg overflow-hidden",
+          "mt-2 bg-cart-background rounded-3xl shadow-lg overflow-hidden",
           "transform-gpu transition-all duration-500 ease-in-out",
-          "w-[380px]", // Fixed width for the panel
+          "w-[380px]",
           isOpen
             ? "max-h-[70vh] opacity-100 scale-y-100"
             : "max-h-0 opacity-0 scale-y-0 pointer-events-none"
@@ -127,41 +127,40 @@ const FloatingCartWidget: React.FC<FloatingCartWidgetProps> = ({ onShowLoginRegi
         style={{ transformOrigin: 'top right' }}
       >
         <div className="flex flex-col h-full">
-          <div className="flex items-center justify-between p-4 border-b border-borderLight">
-            <h2 className="text-lg font-semibold text-textPrimary">{t("cart_modal_title")}</h2>
-            {/* No separate close button, handled by main toggle */}
+          <div className="flex items-center justify-between p-4 border-b border-border">
+            <h2 className="text-lg font-semibold text-foreground">{t("cart_modal_title")}</h2>
           </div>
           <ScrollArea className="flex-grow p-4">
             {cartItems.length === 0 ? (
-              <div className="text-center text-textTertiary py-8">
+              <div className="text-center text-muted-foreground py-8">
                 {t("cart_empty")}
               </div>
             ) : (
               <div className="space-y-4">
                 {cartItems.map((item) => (
-                  <div key={item.id} className="flex items-center justify-between border-b border-borderSoft pb-4 last:border-b-0">
+                  <div key={item.id} className="flex items-center justify-between border-b border-border pb-4 last:border-b-0">
                     <div className="flex-1 pr-2">
-                      <h4 className="font-medium text-textPrimary">{item.name}</h4>
-                      <p className="text-sm text-textSecondary">${item.price.toFixed(2)} {t("each")}</p>
+                      <h4 className="font-medium text-foreground">{item.name}</h4>
+                      <p className="text-sm text-muted-foreground">${item.price.toFixed(2)} {t("each")}</p>
                     </div>
                     <div className="flex items-center space-x-2">
                       <Button
-                        variant="ghost"
+                        variant="secondary"
                         size="icon"
                         onClick={() => updateItemQuantity(item.id, item.quantity - 1)}
                         disabled={item.quantity <= 1}
                         aria-label={t("decrease_quantity", { itemName: item.name })}
-                        className="text-textSecondary hover:bg-surfaceHover"
+                        className="bg-secondary hover:bg-accent text-secondary-foreground rounded-md"
                       >
                         <Minus className="h-4 w-4" />
                       </Button>
-                      <span className="w-8 text-center font-medium text-textPrimary">{item.quantity}</span>
+                      <span className="w-8 text-center font-medium text-foreground">{item.quantity}</span>
                       <Button
-                        variant="ghost"
+                        variant="secondary"
                         size="icon"
                         onClick={() => updateItemQuantity(item.id, item.quantity + 1)}
                         aria-label={t("increase_quantity", { itemName: item.name })}
-                        className="text-textSecondary hover:bg-surfaceHover"
+                        className="bg-secondary hover:bg-accent text-secondary-foreground rounded-md"
                       >
                         <Plus className="h-4 w-4" />
                       </Button>
@@ -169,7 +168,7 @@ const FloatingCartWidget: React.FC<FloatingCartWidgetProps> = ({ onShowLoginRegi
                         variant="destructive"
                         size="icon"
                         onClick={() => removeItem(item.id)}
-                        className="ml-4 bg-error text-white hover:bg-error/90"
+                        className="ml-4 bg-destructive hover:bg-destructive/90 text-destructive-foreground rounded-md"
                         aria-label={t("remove_item", { itemName: item.name })}
                       >
                         <Trash2 className="h-4 w-4" />
@@ -181,15 +180,15 @@ const FloatingCartWidget: React.FC<FloatingCartWidgetProps> = ({ onShowLoginRegi
             )}
           </ScrollArea>
           {cartItems.length > 0 && (
-            <div className="flex flex-col gap-4 p-4 border-t border-borderLight">
-              <div className="flex justify-between text-lg font-semibold text-textPrimary">
+            <div className="flex flex-col gap-4 p-4 border-t border-border">
+              <div className="flex justify-between text-lg font-semibold text-foreground">
                 <span>{t("total")}:</span>
                 <span>${cartTotal.toFixed(2)}</span>
               </div>
-              <Button onClick={handleCheckout} className="w-full bg-primary text-primary-foreground hover:bg-primary/90" aria-label={t("proceed_to_checkout")}>
+              <Button onClick={handleCheckout} className="w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-md" aria-label={t("proceed_to_checkout")}>
                 {t("proceed_to_checkout")}
               </Button>
-              <Button variant="outline" onClick={clearCart} className="w-full border-borderLight text-textSecondary hover:bg-surfaceHover" aria-label={t("clear_cart")}>
+              <Button variant="outline" onClick={clearCart} className="w-full border-border bg-secondary hover:bg-accent text-secondary-foreground rounded-md" aria-label={t("clear_cart")}>
                 {t("clear_cart")}
               </Button>
             </div>

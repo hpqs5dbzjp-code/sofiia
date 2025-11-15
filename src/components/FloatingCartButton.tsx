@@ -35,7 +35,7 @@ const FloatingCartButton: React.FC<FloatingCartButtonProps> = ({ onShowCart }) =
           <span className="sr-only">{t("cart")}</span>
         </Button>
       </TooltipTrigger>
-      <TooltipContent side="left">{t("cart")}</TooltipContent>
+      <TooltipContent side="left" className="bg-popover text-popover-foreground border-border">{t("cart")}</TooltipContent>
     </Tooltip>
   );
 };

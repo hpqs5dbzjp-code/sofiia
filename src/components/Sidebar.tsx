@@ -168,7 +168,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         <SheetContent
           side="left"
           className={cn(
-            "p-0 w-[280px] flex flex-col rounded-r-3xl glass-effect" // Added glass-effect class
+            "p-0 w-[280px] flex flex-col rounded-r-3xl bg-sidebar-background"
           )}
         >
           <div className="flex h-full flex-col justify-between text-sidebar-foreground p-4">
@@ -183,7 +183,7 @@ const Sidebar: React.FC<SidebarProps> = ({
     <div
       className={cn(
         "hidden lg:flex flex-col h-screen fixed left-0 top-0 z-40 transition-all duration-300 ease-in-out",
-        "w-[80px] p-4 rounded-r-3xl glass-effect" // Added glass-effect class
+        "w-[80px] p-4 rounded-r-3xl bg-sidebar-background"
       )}
     >
       <div className="flex h-full flex-col justify-between text-sidebar-foreground">

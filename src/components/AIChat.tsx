@@ -100,7 +100,7 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
   };
 
   return (
-    <div ref={ref} className="w-full h-full flex flex-col rounded-3xl glass-effect">
+    <div ref={ref} className="w-full h-full flex flex-col rounded-3xl bg-chat-background text-chat-foreground shadow-lg">
       <ScrollArea className="flex-grow h-full px-4 pb-4">
         <div className="space-y-4 max-w-3xl mx-auto">
           {messages.length === 0 && (
@@ -146,7 +146,7 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
         </div>
       </ScrollArea>
       <div className="p-4"> {/* Wrapper for the input island, provides bottom padding */}
-        <div className="flex items-center gap-2 p-3 bg-card rounded-full shadow-lg mx-auto max-w-3xl"> {/* Input island */}
+        <div className="flex items-center gap-2 p-3 bg-chat-input-background rounded-full shadow-lg mx-auto max-w-3xl"> {/* Input island */}
           <Input
             placeholder={t("chat_input_placeholder")}
             value={input}
@@ -157,7 +157,7 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
               }
             }}
             disabled={isLoading}
-            className="flex-grow bg-input border-input text-foreground focus:ring-ring focus:border-ring rounded-full"
+            className="flex-grow bg-transparent border-none text-chat-foreground focus:ring-ring focus:border-ring rounded-full"
           />
           <Button onClick={handleSendMessage} disabled={isLoading} className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full">
             <Send className="h-4 w-4" />

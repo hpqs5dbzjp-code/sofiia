@@ -29,10 +29,10 @@ import { emailService } from "@/services/emailService";
 import { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { useNavigate } from "react-router-dom";
-import { useTranslation } from "react-i18next"; // Import useTranslation
+import { useTranslation } from "react-i18next";
 
 const RegistrationPage = () => {
-  const { t } = useTranslation(); // Initialize useTranslation
+  const { t } = useTranslation();
   const [referralLink, setReferralLink] = useState<string | null>(null);
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -86,7 +86,7 @@ const RegistrationPage = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8 bg-card p-10 rounded-lg shadow-md">
+      <div className="max-w-md w-full space-y-8 bg-card p-10 rounded-lg shadow-md text-card-foreground">
         <div>
           <h2 className="mt-6 text-center text-3xl font-extrabold text-foreground">
             {t("registration_page_title")}
@@ -102,9 +102,9 @@ const RegistrationPage = () => {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t("email")}</FormLabel>
+                  <FormLabel className="text-foreground">{t("email")}</FormLabel>
                   <FormControl>
-                    <Input placeholder="you@example.com" {...field} />
+                    <Input placeholder="you@example.com" {...field} className="bg-input text-foreground border-border" />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -115,9 +115,9 @@ const RegistrationPage = () => {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t("password")}</FormLabel>
+                  <FormLabel className="text-foreground">{t("password")}</FormLabel>
                   <FormControl>
-                    <Input type="password" placeholder="********" {...field} />
+                    <Input type="password" placeholder="********" {...field} className="bg-input text-foreground border-border" />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -128,9 +128,9 @@ const RegistrationPage = () => {
               name="confirmPassword"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t("confirm_password")}</FormLabel>
+                  <FormLabel className="text-foreground">{t("confirm_password")}</FormLabel>
                   <FormControl>
-                    <Input type="password" placeholder="********" {...field} />
+                    <Input type="password" placeholder="********" {...field} className="bg-input text-foreground border-border" />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -141,20 +141,20 @@ const RegistrationPage = () => {
               name="role"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t("role")}</FormLabel>
+                  <FormLabel className="text-foreground">{t("role")}</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
-                      <SelectTrigger>
+                      <SelectTrigger className="bg-input text-foreground border-border">
                         <SelectValue placeholder={t("select_a_role")} />
                       </SelectTrigger>
                     </FormControl>
-                    <SelectContent>
+                    <SelectContent className="bg-popover text-popover-foreground border-border">
                       <SelectItem value="referral">{t("referral_role")}</SelectItem>
                       <SelectItem value="owner">{t("owner_role")}</SelectItem>
                       <SelectItem value="buyer">{t("buyer_role")}</SelectItem>
                     </SelectContent>
                   </Select>
-                  <FormDescription>
+                  <FormDescription className="text-muted-foreground">
                     {t("role_description")}
                   </FormDescription>
                   <FormMessage />
@@ -166,14 +166,14 @@ const RegistrationPage = () => {
               name="country"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t("country")}</FormLabel>
+                  <FormLabel className="text-foreground">{t("country")}</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
-                      <SelectTrigger>
+                      <SelectTrigger className="bg-input text-foreground border-border">
                         <SelectValue placeholder={t("select_your_country")} />
                       </SelectTrigger>
                     </FormControl>
-                    <SelectContent>
+                    <SelectContent className="bg-popover text-popover-foreground border-border">
                       <SelectItem value="usa">{t("usa")}</SelectItem>
                       <SelectItem value="uk">{t("uk")}</SelectItem>
                       <SelectItem value="canada">{t("canada")}</SelectItem>
@@ -189,14 +189,14 @@ const RegistrationPage = () => {
               name="language"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t("language")}</FormLabel>
+                  <FormLabel className="text-foreground">{t("language")}</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
-                      <SelectTrigger>
+                      <SelectTrigger className="bg-input text-foreground border-border">
                         <SelectValue placeholder={t("select_your_preferred_language")} />
                       </SelectTrigger>
                     </FormControl>
-                    <SelectContent>
+                    <SelectContent className="bg-popover text-popover-foreground border-border">
                       <SelectItem value="en">{t("english")}</SelectItem>
                       <SelectItem value="es">{t("spanish")}</SelectItem>
                       <SelectItem value="fr">{t("french")}</SelectItem>
@@ -210,18 +210,19 @@ const RegistrationPage = () => {
               control={form.control}
               name="agreement"
               render={({ field }) => (
-                <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
+                <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border border-border p-4">
                   <FormControl>
                     <Checkbox
                       checked={field.value}
                       onCheckedChange={field.onChange}
+                      className="border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
                     />
                   </FormControl>
                   <div className="space-y-1 leading-none">
-                    <FormLabel>
+                    <FormLabel className="text-foreground">
                       {t("agreement_label")}
                     </FormLabel>
-                    <FormDescription>
+                    <FormDescription className="text-muted-foreground">
                       {t("agreement_description")}
                     </FormDescription>
                   </div>
@@ -229,7 +230,7 @@ const RegistrationPage = () => {
                 </FormItem>
               )}
             />
-            <Button type="submit" className="w-full">{t("register")}</Button>
+            <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-md">{t("register")}</Button>
           </form>
         </Form>
         {referralLink && (

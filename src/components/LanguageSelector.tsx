@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { useTranslation } from "react-i18next"; // Corrected import syntax
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
   Command,
@@ -179,18 +179,20 @@ const LanguageSelector: React.FC = () => {
               variant="ghost"
               role="combobox"
               aria-expanded={open}
-              className="w-full justify-center text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground text-sm" // Added text-sm
+              className="w-full justify-center text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground text-sm"
             >
               {selectedLanguage.code.toUpperCase()}
               <span className="sr-only">{t("select_your_preferred_language")}</span>
             </Button>
           </TooltipTrigger>
-          <TooltipContent side="right">{t("language")}</TooltipContent>
+          <TooltipContent side="right" className="bg-popover text-popover-foreground border-border">
+            {t("language")}
+          </TooltipContent>
         </Tooltip>
       </PopoverTrigger>
-      <PopoverContent className="w-[200px] p-0">
-        <Command>
-          <CommandInput placeholder={t("select_your_preferred_language")} />
+      <PopoverContent className="w-[200px] p-0 bg-popover text-popover-foreground border-border rounded-md">
+        <Command className="bg-popover text-popover-foreground">
+          <CommandInput placeholder={t("select_your_preferred_language")} className="border-b border-border" />
           <CommandList>
             <CommandEmpty>{t("no_language_found")}</CommandEmpty>
             <CommandGroup>
@@ -199,7 +201,7 @@ const LanguageSelector: React.FC = () => {
                   key={selectedLanguage.code}
                   value={selectedLanguage.name}
                   onSelect={() => handleLanguageChange(selectedLanguage.code)}
-                  className="bg-accent text-accent-foreground"
+                  className="bg-accent text-accent-foreground hover:bg-accent/80"
                 >
                   <Check
                     className={cn(
@@ -216,6 +218,7 @@ const LanguageSelector: React.FC = () => {
                     key={language.code}
                     value={language.name}
                     onSelect={() => handleLanguageChange(language.code)}
+                    className="hover:bg-accent hover:text-accent-foreground"
                   >
                     <Check
                       className={cn(
