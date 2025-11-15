@@ -11,9 +11,9 @@
     --base-dark-tertiary-text: #777777;
 
     /* Liquid Glass Effect Properties */
-    --glass-background-color: rgba(255, 255, 255, 0.10); /* soft glass base */
-    --glass-backdrop-blur: 20px;
-    --glass-backdrop-brightness: 110%;
+    --glass-background-color: rgba(255, 255, 255, 0.12); /* light glass base */
+    --glass-backdrop-blur: 18px;
+    --glass-backdrop-brightness: 105%;
     --glass-backdrop-saturate: 180%;
     --glass-border-color: rgba(255, 255, 255, 0.25);
     --glass-box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
