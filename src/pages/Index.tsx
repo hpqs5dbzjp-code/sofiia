@@ -1,34 +1,40 @@
 "use client";
 
-import { Link } from "react-router-dom";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import AIChat from "@/components/AIChat";
 import DashboardPage from "./DashboardPage";
 import { useAuth } from "@/context/AuthContext";
-import { Input } from "@/components/ui/input";
-import { useState } from "react";
-import { apiService } from "@/services/apiService";
+import LoginRegisterModal from "@/components/LoginRegisterModal";
 import { toast } from "sonner";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const Index = () => {
-  const { isLoggedIn, login, logout } = useAuth();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const { isLoggedIn, logout } = useAuth();
+  const [showLoginRegisterModal, setShowLoginRegisterModal] = useState(false);
 
-  const handleLogin = async () => {
-    setIsLoggingIn(true);
-    toast.loading("Logging in...");
-    const result = await apiService.login({ email, password });
-    toast.dismiss();
-    if (result.success && result.data?.userId) {
-      login(result.data.userId);
-      toast.success("Logged in successfully!");
-    } else {
-      toast.error(result.error || "Login failed. Please check your credentials.");
+  const videoInstructionsLink = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"; // Example link
+
+  const handleAIChatCommand = (command: 'showDashboard' | 'purchase' | 'help') => {
+    if (command === 'showDashboard') {
+      if (!isLoggedIn) {
+        setShowLoginRegisterModal(true);
+        toast.info("Please log in or register to view your dashboard.");
+      } else {
+        // Dashboard is already conditionally rendered, no explicit action needed here
+        toast.info("Your dashboard is displayed below.");
+      }
+    } else if (command === 'purchase') {
+      if (!isLoggedIn) {
+        setShowLoginRegisterModal(true);
+        toast.info("Please log in or register to make a purchase.");
+      } else {
+        toast.info("Redirecting you to the purchase flow (not implemented yet).");
+        // In a real app, you'd navigate to a purchase page or open a purchase modal
+      }
+    } else if (command === 'help') {
+      toast.info(`Here's some help! You can watch our video instructions: ${videoInstructionsLink}`);
+      // In a real app, you might display a help section or a more detailed response
     }
-    setIsLoggingIn(false);
   };
 
   return (
@@ -43,46 +49,12 @@ const Index = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 w-full max-w-6xl">
         {/* AI Chat Component - Always visible */}
         <div className="flex flex-col items-center justify-center">
-          <AIChat />
+          <AIChat onCommandRecognized={handleAIChatCommand} />
         </div>
 
-        {/* Conditional Content: Login/Register or Dashboard */}
+        {/* Conditional Content: Dashboard for logged-in users */}
         <div className="flex flex-col items-center justify-center">
-          {!isLoggedIn ? (
-            <Card className="w-full max-w-md p-6 space-y-6">
-              <CardHeader>
-                <CardTitle className="text-2xl font-bold text-center">Access Your Account</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <Input
-                  type="email"
-                  placeholder="Email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full"
-                />
-                <Input
-                  type="password"
-                  placeholder="Password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full"
-                />
-                <Button onClick={handleLogin} disabled={isLoggingIn} className="w-full">
-                  {isLoggingIn ? "Logging in..." : "Login"}
-                </Button>
-                <div className="text-center text-sm text-gray-600 dark:text-gray-400">
-                  Don't have an account?{" "}
-                  <Link to="/register" className="text-blue-600 hover:underline">
-                    Register here
-                  </Link>
-                </div>
-                <p className="text-sm text-center text-muted-foreground mt-4">
-                  Register or log in to access your personalized dashboard, generate referral links, and more.
-                </p>
-              </CardContent>
-            </Card>
-          ) : (
+          {isLoggedIn && (
             <div className="w-full">
               <div className="flex justify-end mb-4">
                 <Button onClick={logout} variant="outline">Logout</Button>
@@ -90,8 +62,19 @@ const Index = () => {
               <DashboardPage />
             </div>
           )}
+          {!isLoggedIn && (
+            <div className="w-full max-w-md p-6 text-center text-muted-foreground">
+              <p className="mb-4">Log in or register to access your personalized dashboard and features.</p>
+              <Button onClick={() => setShowLoginRegisterModal(true)}>Login / Register</Button>
+            </div>
+          )}
         </div>
       </div>
+
+      <LoginRegisterModal
+        isOpen={showLoginRegisterModal}
+        onClose={() => setShowLoginRegisterModal(false)}
+      />
     </div>
   );
 };

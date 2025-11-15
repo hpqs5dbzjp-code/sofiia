@@ -8,6 +8,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { apiService } from '@/services/apiService';
 import { toast } from 'sonner';
 import { Send } from 'lucide-react';
+import { useAuth } from '@/context/AuthContext'; // Import useAuth
 
 interface Message {
   id: string;
@@ -15,7 +16,12 @@ interface Message {
   sender: 'user' | 'ai';
 }
 
-const AIChat = () => {
+interface AIChatProps {
+  onCommandRecognized: (command: 'showDashboard' | 'purchase' | 'help') => void;
+}
+
+const AIChat: React.FC<AIChatProps> = ({ onCommandRecognized }) => {
+  const { isLoggedIn } = useAuth(); // Use useAuth to check login status
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -25,11 +31,41 @@ const AIChat = () => {
 
     const userMessage: Message = { id: Date.now().toString(), text: input, sender: 'user' };
     setMessages((prev) => [...prev, userMessage]);
+    const currentInput = input.trim().toLowerCase();
     setInput('');
     setIsLoading(true);
 
+    // Check for specific commands
+    if (currentInput === 'show my dashboard') {
+      onCommandRecognized('showDashboard');
+      const aiResponseText = isLoggedIn
+        ? "Okay, your dashboard is displayed below."
+        : "Please log in or register to view your dashboard. I've opened the login/register modal for you.";
+      const aiMessage: Message = { id: (Date.now() + 1).toString(), text: aiResponseText, sender: 'ai' };
+      setMessages((prev) => [...prev, aiMessage]);
+      setIsLoading(false);
+      return;
+    } else if (currentInput.startsWith('purchase ')) {
+      onCommandRecognized('purchase');
+      const product = currentInput.substring('purchase '.length).trim();
+      const aiResponseText = isLoggedIn
+        ? `Okay, initiating purchase for ${product}. (Feature not fully implemented yet)`
+        : `To purchase ${product}, please log in or register. I've opened the login/register modal for you.`;
+      const aiMessage: Message = { id: (Date.now() + 1).toString(), text: aiResponseText, sender: 'ai' };
+      setMessages((prev) => [...prev, aiMessage]);
+      setIsLoading(false);
+      return;
+    } else if (currentInput === 'help') {
+      onCommandRecognized('help');
+      const aiMessage: Message = { id: (Date.now() + 1).toString(), text: "I can help you with product questions, purchases, and general inquiries. Try commands like 'Show my Dashboard' or 'Purchase [product]'.", sender: 'ai' };
+      setMessages((prev) => [...prev, aiMessage]);
+      setIsLoading(false);
+      return;
+    }
+
+    // If not a command, send to AI backend
     try {
-      const result = await apiService.chatWithAI(input);
+      const result = await apiService.chatWithAI(currentInput);
       if (result.success && result.data?.response) {
         const aiMessage: Message = { id: (Date.now() + 1).toString(), text: result.data.response, sender: 'ai' };
         setMessages((prev) => [...prev, aiMessage]);
@@ -58,7 +94,7 @@ const AIChat = () => {
           <div className="space-y-4">
             {messages.length === 0 && (
               <div className="text-center text-muted-foreground py-8">
-                Ask me anything about our products or referral program!
+                Ask me anything about our products or referral program! Try "Help" for commands.
               </div>
             )}
             {messages.map((message) => (
@@ -88,7 +124,7 @@ const AIChat = () => {
         </ScrollArea>
         <div className="flex gap-2">
           <Input
-            placeholder="Type your question..."
+            placeholder="Type your question or command..."
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyPress={(e) => {
