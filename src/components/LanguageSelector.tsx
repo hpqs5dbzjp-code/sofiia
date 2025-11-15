@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next"; // Corrected import syntax
 import { Button } from "@/components/ui/button";
 import {
   Command,
@@ -16,8 +16,9 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { Check, ChevronsUpDown } from "lucide-react";
+import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 // A representative list of languages. This can be expanded to 150+ as needed.
 // Using ISO 639-1 codes for language keys.
@@ -146,7 +147,7 @@ const allLanguages = [
 // Sort the languages alphabetically by name
 const sortedLanguages = [...allLanguages].sort((a, b) => a.name.localeCompare(b.name));
 
-const LanguageSelector: React.FC<{ isCollapsed: boolean }> = ({ isCollapsed }) => {
+const LanguageSelector: React.FC = () => {
   const { i18n, t } = useTranslation();
   const [open, setOpen] = React.useState(false);
   const [selectedLanguage, setSelectedLanguage] = React.useState(
@@ -172,22 +173,20 @@ const LanguageSelector: React.FC<{ isCollapsed: boolean }> = ({ isCollapsed }) =
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button
-          variant="ghost"
-          role="combobox"
-          aria-expanded={open}
-          className={cn(
-            "w-full justify-between text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-            isCollapsed && "justify-center"
-          )}
-        >
-          {isCollapsed ? (
-            selectedLanguage.code.toUpperCase()
-          ) : (
-            selectedLanguage.name
-          )}
-          {!isCollapsed && <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />}
-        </Button>
+        <Tooltip delayDuration={0}>
+          <TooltipTrigger asChild>
+            <Button
+              variant="ghost"
+              role="combobox"
+              aria-expanded={open}
+              className="w-full justify-center text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+            >
+              {selectedLanguage.code.toUpperCase()}
+              <span className="sr-only">{t("select_your_preferred_language")}</span>
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="right">{t("language")}</TooltipContent>
+        </Tooltip>
       </PopoverTrigger>
       <PopoverContent className="w-[200px] p-0">
         <Command>
@@ -195,24 +194,23 @@ const LanguageSelector: React.FC<{ isCollapsed: boolean }> = ({ isCollapsed }) =
           <CommandList>
             <CommandEmpty>{t("no_language_found")}</CommandEmpty>
             <CommandGroup>
-              {/* Render selected language first, then the rest of the sorted languages */}
               {selectedLanguage && (
                 <CommandItem
                   key={selectedLanguage.code}
                   value={selectedLanguage.name}
                   onSelect={() => handleLanguageChange(selectedLanguage.code)}
-                  className="bg-accent text-accent-foreground" // Highlight selected
+                  className="bg-accent text-accent-foreground"
                 >
                   <Check
                     className={cn(
-                      "mr-2 h-4 w-4 opacity-100" // Always show check for selected
+                      "mr-2 h-4 w-4 opacity-100"
                     )}
                   />
                   {selectedLanguage.name}
                 </CommandItem>
               )}
               {sortedLanguages
-                .filter((language) => language.code !== selectedLanguage?.code) // Filter out the already rendered selected language
+                .filter((language) => language.code !== selectedLanguage?.code)
                 .map((language) => (
                   <CommandItem
                     key={language.code}

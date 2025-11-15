@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import Sidebar from "@/components/Sidebar";
 import HelpModal from "@/components/HelpModal";
 import CartModal from "@/components/CartModal";
+import FloatingCartButton from "@/components/FloatingCartButton"; // Import the new component
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useTranslation } from "react-i18next";
@@ -21,7 +22,7 @@ const Index = () => {
   const [showCartModal, setShowCartModal] = useState(false);
   const [showDashboardContent, setShowDashboardContent] = useState(false);
   const [activeSection, setActiveSection] = useState<'chat' | 'dashboard' | 'cart' | 'help' | 'home'>('chat');
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  // Removed isSidebarCollapsed state
   const { t } = useTranslation();
 
   const chatRef = useRef<HTMLDivElement>(null);
@@ -37,8 +38,6 @@ const Index = () => {
       setActiveSection('chat'); // Default to chat
     }
   }, [isLoggedIn, showDashboardContent]);
-
-  // Removed scrollToChat function as it is no longer used.
 
   const handleAIChatCommand = (command: 'showDashboard' | 'purchase' | 'help') => {
     if (command === 'showDashboard') {
@@ -66,23 +65,18 @@ const Index = () => {
     }
   };
 
-  const toggleSidebarCollapse = () => {
-    setIsSidebarCollapsed(!isSidebarCollapsed);
-  };
+  // Removed toggleSidebarCollapse function
 
   // Determine the margin-left for the main content based on sidebar state
+  // Sidebar is now permanently collapsed to 60px
   const mainContentMarginClass = isMobile
     ? "ml-0" // No margin on mobile, sidebar is a sheet
-    : isSidebarCollapsed
-      ? "lg:ml-[60px]" // Collapsed sidebar width
-      : "lg:ml-[250px]"; // Expanded sidebar width
+    : "lg:ml-[60px]"; // Fixed collapsed sidebar width
 
   // Determine the width for the main content based on sidebar state
   const mainContentWidthClass = isMobile
     ? "w-full" // Full width on mobile
-    : isSidebarCollapsed
-      ? "lg:w-[calc(100%-60px)]" // Collapsed sidebar width
-      : "lg:w-[calc(100%-250px)]"; // Expanded sidebar width
+    : "lg:w-[calc(100%-60px)]"; // Fixed collapsed sidebar width
 
   return (
     <div className="flex min-h-screen bg-background text-foreground">
@@ -94,8 +88,7 @@ const Index = () => {
         onShowCart={() => setShowCartModal(true)}
         activeSection={activeSection}
         onSetActiveSection={setActiveSection}
-        isCollapsed={isSidebarCollapsed}
-        toggleCollapse={toggleSidebarCollapse}
+        // isCollapsed and toggleCollapse props are removed
       />
 
       <div className={cn(
@@ -130,6 +123,7 @@ const Index = () => {
         onClose={() => setShowCartModal(false)}
         onShowLoginRegister={() => setShowLoginRegisterModal(true)}
       />
+      <FloatingCartButton onShowCart={() => setShowCartModal(true)} />
     </div>
   );
 };
