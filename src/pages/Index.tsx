@@ -1,16 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import AIChat from "@/components/AIChat";
 import DashboardPage from "./DashboardPage";
 import { useAuth } from "@/context/AuthContext";
 import LoginRegisterModal from "@/components/LoginRegisterModal";
 import { toast } from "sonner";
+import Sidebar from "@/components/Sidebar"; // Import the new Sidebar component
+import { cn } from "@/lib/utils"; // Import cn for conditional class names
 
 const Index = () => {
-  const { isLoggedIn, logout } = useAuth();
+  const { isLoggedIn } = useAuth();
   const [showLoginRegisterModal, setShowLoginRegisterModal] = useState(false);
+  const [showDashboardContent, setShowDashboardContent] = useState(false); // State to control dashboard visibility
 
   const videoInstructionsLink = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"; // Example link
 
@@ -20,8 +22,8 @@ const Index = () => {
         setShowLoginRegisterModal(true);
         toast.info("Please log in or register to view your dashboard.");
       } else {
-        // Dashboard is already conditionally rendered, no explicit action needed here
-        toast.info("Your dashboard is displayed below.");
+        setShowDashboardContent(true); // Show dashboard if logged in
+        toast.info("Your dashboard is displayed.");
       }
     } else if (command === 'purchase') {
       if (!isLoggedIn) {
@@ -38,34 +40,33 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 p-4">
-      <div className="text-center max-w-4xl mx-auto mb-8">
-        <h1 className="text-5xl font-extrabold mb-6 leading-tight">Welcome to SofiIA</h1>
-        <p className="text-xl text-gray-700 dark:text-gray-300 mb-8">
-          Your intelligent platform for referrals, analytics, and financial management.
-        </p>
-      </div>
+    <div className="flex min-h-screen bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+      <Sidebar
+        onToggleDashboard={setShowDashboardContent}
+        showDashboardContent={showDashboardContent}
+      />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 w-full max-w-6xl">
-        {/* AI Chat Component - Always visible */}
-        <div className="flex flex-col items-center justify-center">
-          <AIChat onCommandRecognized={handleAIChatCommand} />
+      <div className={cn(
+        "flex-1 flex flex-col items-center justify-center p-4 transition-all duration-300 ease-in-out",
+        "lg:ml-[250px]" // Offset for desktop sidebar
+      )}>
+        <div className="text-center max-w-4xl mx-auto mb-8">
+          <h1 className="text-5xl font-extrabold mb-6 leading-tight">Welcome to SofiIA</h1>
+          <p className="text-xl text-gray-700 dark:text-gray-300 mb-8">
+            Your intelligent platform for referrals, analytics, and financial management.
+          </p>
         </div>
 
-        {/* Conditional Content: Dashboard for logged-in users */}
-        <div className="flex flex-col items-center justify-center">
-          {isLoggedIn && (
-            <div className="w-full">
-              <div className="flex justify-end mb-4">
-                <Button onClick={logout} variant="outline">Logout</Button>
-              </div>
+        <div className="grid grid-cols-1 gap-8 w-full max-w-6xl">
+          {/* AI Chat Component - Always visible */}
+          <div className="flex flex-col items-center justify-center">
+            <AIChat onCommandRecognized={handleAIChatCommand} />
+          </div>
+
+          {/* Conditional Content: Dashboard for logged-in users, toggled by sidebar */}
+          {isLoggedIn && showDashboardContent && (
+            <div className="w-full mt-8">
               <DashboardPage />
-            </div>
-          )}
-          {!isLoggedIn && (
-            <div className="w-full max-w-md p-6 text-center text-muted-foreground">
-              <p className="mb-4">Log in or register to access your personalized dashboard and features.</p>
-              <Button onClick={() => setShowLoginRegisterModal(true)}>Login / Register</Button>
             </div>
           )}
         </div>
