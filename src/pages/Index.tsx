@@ -116,8 +116,8 @@ const Index = () => {
         onClose={() => setShowHelpModal(false)}
       />
 
-      {/* Conditional rendering for Cart UI */}
-      {isMobile ? (
+      {/* Conditional rendering for Cart UI - hidden for admins */}
+      {!isAdmin && (isMobile ? (
         <>
           <CartModal
             isOpen={showCartModal}
@@ -130,7 +130,7 @@ const Index = () => {
         <FloatingCartWidget
           onShowLoginRegister={() => setShowLoginRegisterModal(true)}
         />
-      )}
+      ))}
     </div>
   );
 };

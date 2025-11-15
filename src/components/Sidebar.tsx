@@ -127,32 +127,22 @@ const Sidebar: React.FC<SidebarProps> = ({
       <div className="flex flex-col items-center gap-4 mt-4">
         <Sparkles className="h-7 w-7 text-primary" />
         <div className="space-y-2 w-full">
-          {renderMenuItem(Home, "home", handleHomeClick, activeSection === 'home')}
-          {isLoggedIn && renderMenuItem(LayoutDashboard, "dashboard", handleDashboardClick, showDashboardContent)}
-          {renderMenuItem(HelpCircle, "help_instructions", handleHelpClick, activeSection === 'help')}
-          
-          {isAdmin && (
-            <Tooltip delayDuration={0}>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="default"
-                  className={cn(
-                    "w-full justify-center relative text-wrap h-auto py-2 text-base",
-                    "bg-primary text-primary-foreground hover:bg-primary/90",
-                    "mt-4"
-                  )}
-                  onClick={handleAdminClick}
-                  aria-label={t("admin_panel")}
-                >
-                  <ShieldCheck className="h-5 w-5" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent side="right">{t("admin_panel")}</TooltipContent>
-            </Tooltip>
+          {isAdmin ? (
+            <>
+              {renderMenuItem(Home, "home", handleHomeClick, activeSection === 'home')}
+              {renderMenuItem(ShieldCheck, "admin_panel", handleAdminClick, activeSection === 'home', undefined, isAdmin)}
+              {renderMenuItem(HelpCircle, "help_instructions", handleHelpClick, activeSection === 'help')}
+              {renderMenuItem(Settings, "settings", () => { toast.info(t("settings_coming_soon_toast")); if (isMobile) setIsSheetOpen(false); }, false)}
+            </>
+          ) : (
+            <>
+              {renderMenuItem(Home, "home", handleHomeClick, activeSection === 'home')}
+              {isLoggedIn && renderMenuItem(LayoutDashboard, "dashboard", handleDashboardClick, showDashboardContent)}
+              {renderMenuItem(HelpCircle, "help_instructions", handleHelpClick, activeSection === 'help')}
+              {isLoggedIn && renderMenuItem(LinkIcon, "referrals", () => { toast.info(t("referrals_coming_soon_toast")); if (isMobile) setIsSheetOpen(false); }, false)}
+              {renderMenuItem(Settings, "settings", () => { toast.info(t("settings_coming_soon_toast")); if (isMobile) setIsSheetOpen(false); }, false)}
+            </>
           )}
-
-          {isLoggedIn && renderMenuItem(LinkIcon, "referrals", () => { toast.info(t("referrals_coming_soon_toast")); if (isMobile) setIsSheetOpen(false); }, false)}
-          {renderMenuItem(Settings, "settings", () => { toast.info(t("settings_coming_soon_toast")); if (isMobile) setIsSheetOpen(false); }, false)}
         </div>
       </div>
 
