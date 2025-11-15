@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -24,6 +24,7 @@ import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { toast } from "sonner";
 import LanguageSelector from "./LanguageSelector";
+import TypingEffect from './TypingEffect'; // Import the new component
 
 interface SidebarProps {
   onToggleDashboard: (show: boolean) => void;
@@ -53,6 +54,16 @@ const Sidebar: React.FC<SidebarProps> = ({
   const isMobile = useIsMobile();
   const [isSheetOpen, setIsSheetOpen] = React.useState(false);
   const { t } = useTranslation();
+
+  // State to trigger typing animation reset
+  const [typingTrigger, setTypingTrigger] = useState(0);
+
+  // Effect to trigger typing animation when sidebar opens
+  React.useEffect(() => {
+    if (!isCollapsed || isSheetOpen) { // Sidebar is open (either not collapsed or sheet is open)
+      setTypingTrigger(prev => prev + 1);
+    }
+  }, [isCollapsed, isSheetOpen]); // Depend on sidebar collapse state and sheet open state
 
   const handleLogout = () => {
     logout();
@@ -176,7 +187,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           <div className="flex flex-col items-start mb-4 pl-2"> {/* Added mb-4 for spacing below title/description */}
             <h2 className="text-4xl font-extrabold text-foreground text-left">SofiIA</h2>
             <p className="text-sm text-muted-foreground text-left mt-1">
-              {t("marketplace_description")}
+              <TypingEffect text={t("marketplace_description")} speed={70} trigger={typingTrigger} />
             </p>
           </div>
         )}
