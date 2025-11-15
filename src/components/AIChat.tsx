@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect, forwardRef } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader } from '@/components/ui/card'; // Removed CardTitle
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { apiService } from '@/services/apiService';
 import { toast } from 'sonner';
@@ -102,12 +102,16 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
   return (
     <Card ref={ref} className="w-full mx-auto h-full flex flex-col border-none shadow-xl dark:shadow-none bg-white dark:bg-gray-800">
       <CardHeader className="border-b dark:border-gray-700">
-        <CardTitle className="text-center text-gray-900 dark:text-gray-100">SofiIA Chat Assistant</CardTitle>
+        {/* Removed CardTitle: <CardTitle className="text-center text-gray-900 dark:text-gray-100">SofiIA Chat Assistant</CardTitle> */}
       </CardHeader>
       <CardContent className="flex flex-col flex-grow p-4 overflow-hidden">
         <ScrollArea className="flex-grow h-full pr-4 mb-4">
           <div className="space-y-4">
-            {/* Removed the default welcome message */}
+            {messages.length === 0 && (
+              <div className="text-center text-muted-foreground py-8">
+                Ask me anything about our products or referral program! Try "Help" for commands.
+              </div>
+            )}
             {messages.map((message) => (
               <div
                 key={message.id}

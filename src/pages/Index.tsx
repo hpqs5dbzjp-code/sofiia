@@ -105,13 +105,6 @@ const Index = () => {
         mainContentWidthClass, // Apply dynamic width
         "min-h-screen" // Ensure it stretches vertically
       )}>
-        <div className="text-center max-w-4xl mx-auto mb-8">
-          <h1 className="text-5xl font-extrabold mb-6 leading-tight">Welcome to SofiIA</h1>
-          <p className="text-xl text-gray-700 dark:text-gray-300 mb-8">
-            Your intelligent platform for referrals, analytics, and financial management.
-          </p>
-        </div>
-
         {/* This div will now take up the remaining height and width */}
         <div className="flex-1 flex flex-col w-full">
           {/* AI Chat Component - Always visible */}
