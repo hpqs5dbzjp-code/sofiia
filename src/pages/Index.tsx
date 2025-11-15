@@ -11,7 +11,7 @@ import HelpModal from "@/components/HelpModal";
 import CartModal from "@/components/CartModal";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { useTranslation } from "react-i18next"; // Import useTranslation
+import { useTranslation } from "react-i18next";
 
 const Index = () => {
   const { isLoggedIn } = useAuth();
@@ -22,7 +22,7 @@ const Index = () => {
   const [showDashboardContent, setShowDashboardContent] = useState(false);
   const [activeSection, setActiveSection] = useState<'chat' | 'dashboard' | 'cart' | 'help' | 'home'>('chat');
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
-  const { t } = useTranslation(); // Initialize useTranslation
+  const { t } = useTranslation();
 
   const chatRef = useRef<HTMLDivElement>(null);
 
@@ -38,9 +38,7 @@ const Index = () => {
     }
   }, [isLoggedIn, showDashboardContent]);
 
-  const scrollToChat = () => {
-    chatRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
+  // Removed scrollToChat function as it is no longer used.
 
   const handleAIChatCommand = (command: 'showDashboard' | 'purchase' | 'help') => {
     if (command === 'showDashboard') {
@@ -94,7 +92,6 @@ const Index = () => {
         onShowLoginRegister={() => setShowLoginRegisterModal(true)}
         onShowHelp={() => setShowHelpModal(true)}
         onShowCart={() => setShowCartModal(true)}
-        onScrollToChat={scrollToChat}
         activeSection={activeSection}
         onSetActiveSection={setActiveSection}
         isCollapsed={isSidebarCollapsed}

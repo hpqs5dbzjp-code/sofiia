@@ -133,8 +133,12 @@ const Sidebar: React.FC<SidebarProps> = ({
       isCollapsed ? "w-[60px] items-center" : "w-full"
     )}>
       <div className="space-y-2">
-        <div className={cn("flex items-center mb-4", isCollapsed ? "justify-center" : "justify-between")}>
-          {!isCollapsed && <h2 className="text-xl font-bold text-sidebar-primary-foreground">SofiIA</h2>}
+        {/* SofiIA Title */}
+        {!isCollapsed && (
+          <h2 className="text-xl font-bold text-sidebar-primary-foreground mb-4 text-center">SofiIA</h2>
+        )}
+        {/* Toggle button */}
+        <div className={cn("flex items-center mb-4", isCollapsed ? "justify-center" : "justify-end")}>
           {!isMobile && (
             <Button
               variant="ghost"
