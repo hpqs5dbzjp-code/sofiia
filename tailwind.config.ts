@@ -31,7 +31,7 @@ export default {
           foreground: "#0D0D0F", // Text on primary should be dark
         },
         bgMain: "#0D0D0F", // Darkest, for sidebar
-        bgPage: "#1E1E1E", // Main content background
+        bgPage: "#262626", // Main content background - UPDATED to be slightly lighter
         bgPanel: "#282828", // For cards, popovers, etc.
         bgElevated: "#333333", // For secondary elements
         surface: "#3A3A3A", // For muted elements

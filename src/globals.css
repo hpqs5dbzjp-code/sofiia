@@ -5,7 +5,7 @@
 @layer base {
   :root {
     --bg-main-color: #0D0D0F; /* Explicitly define for sidebar */
-    --bg-page-color: #1E1E1E; /* Explicitly define for main content */
+    --bg-page-color: #262626; /* Explicitly define for main content - UPDATED */
     --bg-panel-color: #282828;
     --bg-elevated-color: #333333;
     --surface-color: #3A3A3A;
