@@ -107,11 +107,7 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
       <CardContent className="flex flex-col flex-grow p-4 overflow-hidden">
         <ScrollArea className="flex-grow h-full pr-4 mb-4">
           <div className="space-y-4">
-            {messages.length === 0 && (
-              <div className="text-center text-muted-foreground py-8">
-                Ask me anything about our products or referral program! Try "Help" for commands.
-              </div>
-            )}
+            {/* Removed the default welcome message */}
             {messages.map((message) => (
               <div
                 key={message.id}
