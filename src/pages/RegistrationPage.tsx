@@ -2,7 +2,7 @@
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod"; // Corrected Zod import
+import * as z from "zod";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -31,12 +31,25 @@ import { useAuth } from "@/context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
+// Define an interface for the form values to resolve circular dependency
+interface RegistrationFormValues {
+  email: string;
+  password: string;
+  confirmPassword: string;
+  role?: Array<"referral" | "owner" | "buyer">;
+  country: string;
+  language: string;
+  agreement: boolean;
+  emailSubscription?: boolean;
+}
+
 const RegistrationPage = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation(); // 't' is now in scope here
   const [referralLink, setReferralLink] = useState<string | null>(null);
   const { login } = useAuth();
   const navigate = useNavigate();
 
+  // Moved formSchema definition inside the component
   const formSchema = z.object({
     email: z.string().email({ message: t("invalid_email") }),
     password: z.string().min(8, { message: t("password_min_length") }),
@@ -44,16 +57,16 @@ const RegistrationPage = () => {
     role: z.array(z.enum(["referral", "owner", "buyer"])).optional(),
     country: z.string().min(1, { message: t("select_your_country") }),
     language: z.string().min(1, { message: t("select_your_preferred_language") }),
-    agreement: z.boolean().refine((val: boolean) => val === true, { // Explicitly typed 'val'
+    agreement: z.boolean().refine((val: boolean) => val === true, {
       message: t("terms_agreement_required"),
     }),
     emailSubscription: z.boolean().default(false).optional(),
-  }).refine((data: z.infer<typeof formSchema>) => data.password === data.confirmPassword, { // Explicitly typed 'data'
+  }).refine((data: RegistrationFormValues) => data.password === data.confirmPassword, {
     message: t("passwords_dont_match"),
     path: ["confirmPassword"],
   });
 
-  const form = useForm<z.infer<typeof formSchema>>({
+  const form = useForm<RegistrationFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       email: "",
@@ -67,7 +80,7 @@ const RegistrationPage = () => {
     },
   });
 
-  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+  const onSubmit = async (values: RegistrationFormValues) => {
     toast.loading(t("registering_user"));
     const result = await apiService.register(values);
     toast.dismiss();
@@ -165,7 +178,7 @@ const RegistrationPage = () => {
                                       ? innerField.onChange([...(innerField.value || []), roleOption as "referral" | "owner" | "buyer"])
                                       : innerField.onChange(
                                           innerField.value?.filter(
-                                            (role: "referral" | "owner" | "buyer") => role !== (roleOption as "referral" | "owner" | "buyer") // Explicitly typed 'role'
+                                            (role: "referral" | "owner" | "buyer") => role !== (roleOption as "referral" | "owner" | "buyer")
                                           )
                                         );
                                   }}
