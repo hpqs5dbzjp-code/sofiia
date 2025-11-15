@@ -136,5 +136,6 @@
   "ai_chat_help_response": "Posso ajudá-lo com perguntas sobre produtos, compras e dúvidas gerais. Tente comandos como 'Mostrar meu Painel' ou 'Comprar [produto]'.",
   "typing": "Digitando...",
   "toggle_menu": "Alternar menu",
-  "no_language_found": "Nenhum idioma encontrado."
+  "no_language_found": "Nenhum idioma encontrado.",
+  "marketplace_description": "Mercado de bens e serviços"
 }

@@ -136,5 +136,6 @@
   "ai_chat_help_response": "Ich kann Ihnen bei Produktfragen, Einkäufen und allgemeinen Anfragen helfen. Probieren Sie Befehle wie 'Mein Dashboard anzeigen' oder 'Produkt [Produktname] kaufen'.",
   "typing": "Tippt...",
   "toggle_menu": "Menü umschalten",
-  "no_language_found": "Keine Sprache gefunden."
+  "no_language_found": "Keine Sprache gefunden.",
+  "marketplace_description": "Marktplatz für Waren und Dienstleistungen"
 }

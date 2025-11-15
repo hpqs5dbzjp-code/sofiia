@@ -17,7 +17,6 @@ import {
   ChevronRight,
   Link as LinkIcon,
   Settings,
-  // Sparkles, // Removed Sparkles icon
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
@@ -132,10 +131,13 @@ const Sidebar: React.FC<SidebarProps> = ({
       isCollapsed ? "w-[60px] items-center" : "w-full"
     )}>
       <div className="space-y-2">
-        {/* SofiIA Title */}
+        {/* SofiIA Title and Description */}
         {!isCollapsed && (
-          <div className="flex items-center justify-start mb-4 pl-2"> {/* Changed justify-center to justify-start and added pl-2 for padding */}
-            <h2 className="text-4xl font-extrabold text-black text-left">SofiIA</h2> {/* Changed text-blue-600 to text-black and text-center to text-left, increased font size */}
+          <div className="flex flex-col items-start mb-4 pl-2">
+            <h2 className="text-4xl font-extrabold text-foreground text-left">SofiIA</h2>
+            <p className="text-sm text-muted-foreground text-left mt-1">
+              {t("marketplace_description")}
+            </p>
           </div>
         )}
         {/* Toggle button */}

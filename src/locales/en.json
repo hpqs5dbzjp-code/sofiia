@@ -136,5 +136,6 @@
   "ai_chat_help_response": "I can help you with product questions, purchases, and general inquiries. Try commands like 'Show my Dashboard' or 'Purchase [product]'.",
   "typing": "Typing...",
   "toggle_menu": "Toggle menu",
-  "no_language_found": "No language found."
+  "no_language_found": "No language found.",
+  "marketplace_description": "Marketplace for goods and services"
 }
