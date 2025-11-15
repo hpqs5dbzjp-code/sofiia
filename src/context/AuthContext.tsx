@@ -10,6 +10,7 @@ interface AuthContextType {
   isLoggedIn: boolean;
   userId: string | null;
   isAdmin: boolean;
+  userRole: string | null; // Added userRole to context type
   login: (id: string) => void; // Keep for now, but will be less used directly
   logout: () => void;
 }
@@ -22,6 +23,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
   const [userId, setUserId] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState<boolean>(false);
+  const [userRole, setUserRole] = useState<string | null>(null); // New state for user role
   const [isAuthLoading, setIsAuthLoading] = useState(true); // New loading state for AuthContext specific logic
 
   useEffect(() => {
@@ -41,15 +43,19 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         if (error) {
           console.error("Error fetching user profile:", error);
           setIsAdmin(false);
+          setUserRole(null); // Set role to null on error
         } else if (profile) {
           setIsAdmin(profile.role === 'admin');
+          setUserRole(profile.role); // Set user role
         } else {
           setIsAdmin(false);
+          setUserRole(null); // Set role to null if no profile
         }
       } else {
         setUserId(null);
         setIsLoggedIn(false);
         setIsAdmin(false);
+        setUserRole(null); // Clear role on logout
       }
       setIsAuthLoading(false);
     };
@@ -87,7 +93,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   }
 
   return (
-    <AuthContext.Provider value={{ isLoggedIn, userId, isAdmin, login, logout }}>
+    <AuthContext.Provider value={{ isLoggedIn, userId, isAdmin, userRole, login, logout }}>
       {children}
     </AuthContext.Provider>
   );

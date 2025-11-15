@@ -42,7 +42,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   activeSection,
   onSetActiveSection,
 }) => {
-  const { isLoggedIn, logout, userId, isAdmin } = useAuth();
+  const { isLoggedIn, logout, userId, isAdmin, userRole } = useAuth(); // Get userRole
   const {  } = useCart();
   const isMobile = useIsMobile();
   const [isSheetOpen, setIsSheetOpen] = React.useState(false);
@@ -159,7 +159,9 @@ const Sidebar: React.FC<SidebarProps> = ({
                 <LogOut className="h-5 w-5" />
               </Button>
             </TooltipTrigger>
-            <TooltipContent side="right">{`${t("logout")} (${userId})`}</TooltipContent>
+            <TooltipContent side="right">
+              {t("logout")} ({userId}) {userRole && `(${t(userRole + '_role')})`} {/* Display role */}
+            </TooltipContent>
           </Tooltip>
         ) : (
           <Tooltip delayDuration={0}>
