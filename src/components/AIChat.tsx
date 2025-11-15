@@ -103,7 +103,7 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
   };
 
   return (
-    <Card ref={ref} className="w-full mx-auto h-full flex flex-col border-none shadow-xl dark:shadow-none bg-card text-card-foreground">
+    <Card ref={ref} className="w-full mx-auto h-full flex flex-col border shadow-lg rounded-3xl bg-card text-card-foreground">
       <CardHeader className="border-b border-border">
         {/* Removed CardTitle */}
       </CardHeader>
