@@ -51,12 +51,6 @@
   }
 }
 
-/* This rule is moved here to ensure the 'border-border' utility class
-   is available after Tailwind's utility classes have been generated. */
-* {
-  @apply border-border;
-}
-
 @keyframes fade-in-up {
   from {
     opacity: 0;
