@@ -14,6 +14,7 @@ import {
   User,
   Link as LinkIcon,
   Settings,
+  Sparkles, // Import Sparkles icon
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
@@ -27,7 +28,6 @@ interface SidebarProps {
   showDashboardContent: boolean;
   onShowLoginRegister: () => void;
   onShowHelp: () => void;
-  // Removed onShowCart as it's no longer used in Sidebar
   activeSection: 'chat' | 'dashboard' | 'cart' | 'help' | 'home';
   onSetActiveSection: (section: 'chat' | 'dashboard' | 'cart' | 'help' | 'home') => void;
 }
@@ -37,7 +37,6 @@ const Sidebar: React.FC<SidebarProps> = ({
   showDashboardContent,
   onShowLoginRegister,
   onShowHelp,
-  // Removed onShowCart from destructuring
   activeSection,
   onSetActiveSection,
 }) => {
@@ -91,12 +90,12 @@ const Sidebar: React.FC<SidebarProps> = ({
           <Button
             variant="ghost"
             className={cn(
-              "w-full justify-center text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative text-wrap h-auto py-2 text-base", // Added text-base
+              "w-full justify-center text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative text-wrap h-auto py-2 text-base",
               isActive && "bg-sidebar-accent text-sidebar-accent-foreground"
             )}
             onClick={onClick}
           >
-            <IconComponent className="h-5 w-5" /> {/* Increased icon size */}
+            <IconComponent className="h-5 w-5" />
             {showBadge !== undefined && showBadge > 0 && (
               <span className="absolute right-2 top-1/2 -translate-y-1/2 ml-auto px-2 py-0.5 text-xs font-bold bg-red-500 text-white rounded-full">
                 {showBadge}
@@ -112,11 +111,11 @@ const Sidebar: React.FC<SidebarProps> = ({
   const sidebarContent = (
     <div className={cn(
       "flex h-full flex-col justify-between bg-sidebar text-sidebar-foreground p-4 shadow-lg transition-all duration-300 ease-in-out",
-      "w-[80px] items-center" // Updated width
+      "w-[80px] items-center"
     )}>
-      <div className="flex flex-col items-center gap-4 mt-4"> {/* Added gap for logo and menu */}
-        <h2 className="text-xl font-bold text-primary text-center">SofiIA</h2> {/* SofiIA Logo */}
-        <div className="space-y-2 w-full"> {/* Menu items */}
+      <div className="flex flex-col items-center gap-4 mt-4">
+        <Sparkles className="h-7 w-7 text-primary" /> {/* SofiIA Logo as icon */}
+        <div className="space-y-2 w-full">
           {renderMenuItem(Home, "home", handleHomeClick, activeSection === 'home')}
           {isLoggedIn && renderMenuItem(LayoutDashboard, "dashboard", handleDashboardClick, showDashboardContent)}
           {renderMenuItem(HelpCircle, "help_instructions", handleHelpClick, activeSection === 'help')}
@@ -133,10 +132,10 @@ const Sidebar: React.FC<SidebarProps> = ({
             <TooltipTrigger asChild>
               <Button
                 variant="ghost"
-                className="w-full justify-center text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground text-wrap h-auto py-2 text-sm" // Adjusted text size
+                className="w-full justify-center text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground text-wrap h-auto py-2 text-sm"
                 onClick={handleLogout}
               >
-                <LogOut className="h-5 w-5" /> {/* Increased icon size */}
+                <LogOut className="h-5 w-5" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="right">{`${t("logout")} (${userId})`}</TooltipContent>
@@ -146,10 +145,10 @@ const Sidebar: React.FC<SidebarProps> = ({
             <TooltipTrigger asChild>
               <Button
                 variant="ghost"
-                className="w-full justify-center text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground text-wrap h-auto py-2 text-sm" // Adjusted text size
+                className="w-full justify-center text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground text-wrap h-auto py-2 text-sm"
                 onClick={() => { onShowLoginRegister(); if (isMobile) setIsSheetOpen(false); }}
               >
-                <User className="h-5 w-5" /> {/* Increased icon size */}
+                <User className="h-5 w-5" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="right">{t("login_register")}</TooltipContent>
@@ -178,7 +177,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   return (
     <div className={cn(
       "hidden lg:flex flex-col h-screen fixed left-0 top-0 z-40 transition-all duration-300 ease-in-out",
-      "w-[80px]" // Updated fixed width
+      "w-[80px]"
     )}>
       {sidebarContent}
     </div>
