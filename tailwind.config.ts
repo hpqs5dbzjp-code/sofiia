@@ -30,13 +30,12 @@ export default {
           soft: "#FFD188",
           foreground: "#0D0D0F", // Text on primary should be dark
         },
-        bgMain: "#0D0D0F",
-        bgPanel: "#1A1A1D",
-        bgChat: "#111113",
-        bgElevated: "#18181B",
-        surface: "#242427",
-        surfaceAlt: "#2D2D31",
-        surfaceHover: "#3A3A40",
+        bgMain: "#0D0D0F", // Darkest, for sidebar
+        bgPage: "#1E1E1E", // Main content background
+        bgPanel: "#282828", // For cards, popovers, etc.
+        bgElevated: "#333333", // For secondary elements
+        surface: "#3A3A3A", // For muted elements
+        surfaceAlt: "#444444", // For accent elements
         textPrimary: "#FFFFFF",
         textSecondary: "#E5E5E5",
         textTertiary: "#B3B3B3",
@@ -44,6 +43,12 @@ export default {
         borderSoft: "rgba(255,255,255,0.04)",
         error: "#FF4D4F",
         warning: "#FFCC00",
+        success: { // New success color for dark theme
+          DEFAULT: "#22C55E",
+          foreground: "#FFFFFF",
+          background: "rgba(34, 197, 94, 0.2)", // Light background for success messages
+          border: "#16A34A",
+        },
 
         // Shadcn/ui mappings to custom palette
         background: "var(--background)",

@@ -85,13 +85,13 @@ const RegistrationPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8 bg-white p-10 rounded-lg shadow-md">
+    <div className="min-h-screen flex items-center justify-center bg-background py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-md w-full space-y-8 bg-card p-10 rounded-lg shadow-md">
         <div>
-          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
+          <h2 className="mt-6 text-center text-3xl font-extrabold text-foreground">
             {t("registration_page_title")}
           </h2>
-          <p className="mt-2 text-center text-sm text-gray-600">
+          <p className="mt-2 text-center text-sm text-muted-foreground">
             {t("registration_page_description")}
           </p>
         </div>
@@ -233,9 +233,9 @@ const RegistrationPage = () => {
           </form>
         </Form>
         {referralLink && (
-          <div className="mt-4 p-4 bg-green-50 border border-green-200 rounded-md text-sm text-green-800">
+          <div className="mt-4 p-4 bg-success-background border border-success-border rounded-md text-sm text-success-foreground">
             <p className="font-medium">{t("your_referral_link")}</p>
-            <a href={referralLink} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline break-all">
+            <a href={referralLink} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline break-all">
               {referralLink}
             </a>
             <Button
@@ -245,7 +245,7 @@ const RegistrationPage = () => {
                 navigator.clipboard.writeText(referralLink);
                 toast.info(t("referral_link_copied_toast"));
               }}
-              className="ml-2"
+              className="ml-2 text-success-foreground hover:bg-success-background/50"
             >
               {t("copy")}
             </Button>
