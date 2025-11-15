@@ -10,7 +10,7 @@ import { toast } from 'sonner';
 import { Send } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { cn } from '@/lib/utils';
-import { useTranslation } from 'react-i18next'; // Import useTranslation
+import { useTranslation } from 'react-i18next';
 
 interface Message {
   id: string;
@@ -29,7 +29,7 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const { t, i18n } = useTranslation(); // Initialize useTranslation
+  const { t, i18n } = useTranslation();
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -64,7 +64,8 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
       return;
     } else if (currentInput.startsWith(t('purchase_command_prefix').toLowerCase())) {
       onCommandRecognized('purchase');
-      const product = currentInput.substring(t('purchase_command_prefix').toLowerCase().length).trim();
+      // The 'product' variable was declared but not used, so it's removed.
+      // const product = currentInput.substring(t('purchase_command_prefix').toLowerCase().length).trim();
       const aiResponseText = isLoggedIn
         ? t("opening_cart_info_toast")
         : t("purchase_login_info_toast");

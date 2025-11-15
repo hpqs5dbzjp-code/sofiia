@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils";
 
 // A representative list of languages. This can be expanded to 150+ as needed.
 // Using ISO 639-1 codes for language keys.
-const languages = [
+const allLanguages = [
   { code: "en", name: "English" },
   { code: "es", name: "Español" },
   { code: "fr", name: "Français" },
@@ -142,23 +142,25 @@ const languages = [
   { code: "zu", name: "isiZulu" }
 ];
 
+// Sort the languages alphabetically by name
+const sortedLanguages = [...allLanguages].sort((a, b) => a.name.localeCompare(b.name));
 
 const LanguageSelector: React.FC<{ isCollapsed: boolean }> = ({ isCollapsed }) => {
   const { i18n, t } = useTranslation();
   const [open, setOpen] = React.useState(false);
   const [selectedLanguage, setSelectedLanguage] = React.useState(
-    languages.find((lang) => lang.code === i18n.language) || languages[0]
+    sortedLanguages.find((lang) => lang.code === i18n.language) || sortedLanguages[0]
   );
 
   React.useEffect(() => {
-    const currentLang = languages.find((lang) => lang.code === i18n.language);
+    const currentLang = sortedLanguages.find((lang) => lang.code === i18n.language);
     if (currentLang) {
       setSelectedLanguage(currentLang);
     }
   }, [i18n.language]);
 
   const handleLanguageChange = (langCode: string) => {
-    const newLang = languages.find((lang) => lang.code === langCode);
+    const newLang = sortedLanguages.find((lang) => lang.code === langCode);
     if (newLang) {
       i18n.changeLanguage(newLang.code);
       setSelectedLanguage(newLang);
@@ -192,21 +194,39 @@ const LanguageSelector: React.FC<{ isCollapsed: boolean }> = ({ isCollapsed }) =
           <CommandList>
             <CommandEmpty>{t("no_language_found")}</CommandEmpty>
             <CommandGroup>
-              {languages.map((language) => (
+              {/* Render selected language first, then the rest of the sorted languages */}
+              {selectedLanguage && (
                 <CommandItem
-                  key={language.code}
-                  value={language.name}
-                  onSelect={() => handleLanguageChange(language.code)}
+                  key={selectedLanguage.code}
+                  value={selectedLanguage.name}
+                  onSelect={() => handleLanguageChange(selectedLanguage.code)}
+                  className="bg-accent text-accent-foreground" // Highlight selected
                 >
                   <Check
                     className={cn(
-                      "mr-2 h-4 w-4",
-                      selectedLanguage.code === language.code ? "opacity-100" : "opacity-0"
+                      "mr-2 h-4 w-4 opacity-100" // Always show check for selected
                     )}
                   />
-                  {language.name}
+                  {selectedLanguage.name}
                 </CommandItem>
-              ))}
+              )}
+              {sortedLanguages
+                .filter((language) => language.code !== selectedLanguage?.code) // Filter out the already rendered selected language
+                .map((language) => (
+                  <CommandItem
+                    key={language.code}
+                    value={language.name}
+                    onSelect={() => handleLanguageChange(language.code)}
+                  >
+                    <Check
+                      className={cn(
+                        "mr-2 h-4 w-4",
+                        selectedLanguage.code === language.code ? "opacity-100" : "opacity-0"
+                      )}
+                    />
+                    {language.name}
+                  </CommandItem>
+                ))}
             </CommandGroup>
           </CommandList>
         </Command>
