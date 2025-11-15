@@ -103,8 +103,8 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
   };
 
   return (
-    <Card ref={ref} className="w-full mx-auto h-full flex flex-col border-none shadow-xl dark:shadow-none bg-white dark:bg-gray-800">
-      <CardHeader className="border-b dark:border-gray-700">
+    <Card ref={ref} className="w-full mx-auto h-full flex flex-col border-none shadow-xl dark:shadow-none bg-card text-card-foreground">
+      <CardHeader className="border-b border-border">
         {/* Removed CardTitle */}
       </CardHeader>
       <CardContent className="flex flex-col flex-grow p-4 overflow-hidden">
@@ -128,14 +128,14 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
                   className={cn(
                     "max-w-[70%] p-3 rounded-lg shadow-md",
                     message.sender === 'user'
-                      ? 'bg-blue-500 text-white'
-                      : 'bg-gray-200 text-gray-800 dark:bg-gray-700 dark:text-gray-200'
+                      ? 'bg-primary text-primary-foreground'
+                      : 'bg-muted text-muted-foreground'
                   )}
                 >
                   {message.text}
                   <span className={cn(
                     "block text-xs mt-1",
-                    message.sender === 'user' ? 'text-blue-100' : 'text-gray-500 dark:text-gray-400'
+                    message.sender === 'user' ? 'text-primary-foreground/80' : 'text-muted-foreground/80'
                   )}>
                     {formatTimestamp(message.timestamp)}
                   </span>
@@ -144,7 +144,7 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
             ))}
             {isLoading && (
               <div className="flex justify-start animate-fade-in-up">
-                <div className="max-w-[70%] p-3 rounded-lg bg-gray-200 text-gray-800 dark:bg-gray-700 dark:text-gray-200 animate-pulse shadow-md">
+                <div className="max-w-[70%] p-3 rounded-lg bg-muted text-muted-foreground animate-pulse shadow-md">
                   {t("typing")}
                 </div>
               </div>
@@ -152,7 +152,7 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
             <div ref={messagesEndRef} />
           </div>
         </ScrollArea>
-        <div className="flex gap-2 pt-4 border-t dark:border-gray-700">
+        <div className="flex gap-2 pt-4 border-t border-border">
           <Input
             placeholder={t("chat_input_placeholder")}
             value={input}
@@ -163,9 +163,9 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
               }
             }}
             disabled={isLoading}
-            className="flex-grow bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-900 dark:text-gray-100 focus:ring-blue-500 focus:border-blue-500"
+            className="flex-grow bg-input border-input text-foreground focus:ring-ring focus:border-ring"
           />
-          <Button onClick={handleSendMessage} disabled={isLoading} className="bg-blue-600 hover:bg-blue-700 text-white">
+          <Button onClick={handleSendMessage} disabled={isLoading} className="bg-primary hover:bg-primary/90 text-primary-foreground">
             <Send className="h-4 w-4" />
             <span className="sr-only">{t("send")}</span>
           </Button>

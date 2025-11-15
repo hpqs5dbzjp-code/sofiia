@@ -46,43 +46,43 @@
   }
 
   .dark {
-    --background: 220 13% 10%; /* Dark charcoal */
+    --background: 220 13% 8%; /* Very dark charcoal */
     --foreground: 210 40% 98%; /* Off-white */
 
-    --card: 220 13% 15%; /* Slightly lighter charcoal */
+    --card: 220 13% 12%; /* Slightly lighter dark charcoal for cards */
     --card-foreground: 210 40% 98%; /* Off-white */
 
-    --popover: 220 13% 15%; /* Slightly lighter charcoal */
+    --popover: 220 13% 12%; /* Slightly lighter dark charcoal */
     --popover-foreground: 210 40% 98%; /* Off-white */
 
     --primary: 142.1 76.2% 45%; /* Green, slightly desaturated for dark mode */
     --primary-foreground: 210 40% 98%; /* Light text */
 
-    --secondary: 220 13% 20%; /* Medium charcoal */
+    --secondary: 220 13% 18%; /* Medium dark charcoal */
     --secondary-foreground: 210 40% 98%; /* Light text */
 
-    --muted: 220 13% 20%; /* Medium charcoal */
+    --muted: 220 13% 18%; /* Medium dark charcoal */
     --muted-foreground: 215 20.2% 65.1%; /* Medium light gray */
 
-    --accent: 220 13% 20%; /* Medium charcoal */
+    --accent: 220 13% 18%; /* Medium dark charcoal */
     --accent-foreground: 210 40% 98%; /* Light text */
 
     --destructive: 0 62.8% 30.6%; /* Darker Red */
     --destructive-foreground: 210 40% 98%; /* Off-white */
 
-    --border: 220 13% 25%; /* Dark border */
-    --input: 220 13% 20%; /* Dark input border */
+    --border: 220 13% 22%; /* Dark border */
+    --input: 220 13% 18%; /* Dark input border */
     --ring: 142.1 76.2% 45%; /* Primary green for ring */
 
     --radius: 0.5rem;
 
-    --sidebar-background: 220 13% 10%; /* Match global background */
+    --sidebar-background: 220 13% 8%; /* Match global background */
     --sidebar-foreground: 210 40% 98%; /* Off-white */
     --sidebar-primary: 142.1 76.2% 45%; /* Green */
     --sidebar-primary-foreground: 210 40% 98%; /* Light text */
-    --sidebar-accent: 220 13% 20%; /* Medium charcoal for hover */
+    --sidebar-accent: 220 13% 18%; /* Medium dark charcoal for hover */
     --sidebar-accent-foreground: 210 40% 98%; /* Light text */
-    --sidebar-border: 220 13% 25%; /* Dark border */
+    --sidebar-border: 220 13% 22%; /* Dark border */
     --sidebar-ring: 142.1 76.2% 45%; /* Primary green for ring */
     --sidebar-width: 280px;
   }
