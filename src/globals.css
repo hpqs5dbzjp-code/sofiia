@@ -4,87 +4,51 @@
 
 @layer base {
   :root {
-    --background: 0 0% 98%; /* Light neutral background, e.g., #FAFAFA */
-    --foreground: 222.2 84% 4.9%; /* Dark text */
+    --background: #0D0D0F; /* bgMain */
+    --foreground: #FFFFFF; /* textPrimary */
 
-    --card: 210 40% 96.1%; /* Light gray for cards/panels, slightly darker than background */
-    --card-foreground: 222.2 84% 4.9%; /* Dark text */
+    --card: #1A1A1D; /* bgPanel */
+    --card-foreground: #FFFFFF; /* textPrimary */
 
-    --popover: 0 0% 100%; /* White */
-    --popover-foreground: 222.2 84% 4.9%; /* Dark text */
+    --popover: #1A1A1D; /* bgPanel */
+    --popover-foreground: #FFFFFF; /* textPrimary */
 
-    --primary: 142.1 76.2% 36.3%; /* Vibrant Green */
-    --primary-foreground: 355.7 100% 97.3%; /* Off-white */
+    --primary: #FF9900; /* primary */
+    --primary-foreground: #0D0D0F; /* bgMain for contrast */
 
-    --secondary: 210 40% 96.1%; /* Light gray */
-    --secondary-foreground: 222.2 47.4% 11.2%; /* Dark text */
+    --secondary: #18181B; /* bgElevated */
+    --secondary-foreground: #FFFFFF; /* textPrimary */
 
-    --muted: 210 40% 96.1%; /* Light gray */
-    --muted-foreground: 215.4 16.3% 46.9%; /* Medium gray */
+    --muted: #242427; /* surface */
+    --muted-foreground: #E5E5E5; /* textSecondary */
 
-    --accent: 210 40% 96.1%; /* Light gray */
-    --accent-foreground: 222.2 47.4% 11.2%; /* Dark text */
+    --accent: #2D2D31; /* surfaceAlt */
+    --accent-foreground: #FFFFFF; /* textPrimary */
 
-    --destructive: 0 84.2% 60.2%; /* Red */
-    --destructive-foreground: 210 40% 98%; /* Off-white */
+    --destructive: #FF4D4F; /* error */
+    --destructive-foreground: #FFFFFF; /* textPrimary */
 
-    --border: 214.3 31.8% 91.4%; /* Light border */
-    --input: 214.3 31.8% 91.4%; /* Light input border */
-    --ring: 142.1 76.2% 36.3%; /* Primary green for ring */
+    --border: rgba(255,255,255,0.08); /* borderLight */
+    --input: rgba(255,255,255,0.08); /* borderLight */
+    --ring: #FF9900; /* primary */
 
     --radius: 0.5rem;
 
-    --sidebar-background: var(--background); /* Match global background */
-    --sidebar-foreground: 222.2 47.4% 11.2%; /* Dark text */
-    --sidebar-primary: 142.1 76.2% 36.3%; /* Vibrant Green */
-    --sidebar-primary-foreground: 355.7 100% 97.3%; /* Off-white */
-    --sidebar-accent: 142.1 76.2% 90%; /* Very light green for hover */
-    --sidebar-accent-foreground: 222.2 47.4% 11.2%; /* Dark text */
-    --sidebar-border: 214.3 31.8% 91.4%; /* Light border */
-    --sidebar-ring: 142.1 76.2% 36.3%; /* Primary green for ring */
+    /* Sidebar colors now derive from main theme */
+    --sidebar-background: var(--background);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--accent);
+    --sidebar-accent-foreground: var(--accent-foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
     --sidebar-width: 60px; /* Fixed width for collapsed sidebar */
   }
 
+  /* Remove explicit dark theme definition as :root now defines the dark theme */
   .dark {
-    --background: 220 13% 8%; /* Very dark charcoal */
-    --foreground: 210 40% 98%; /* Off-white */
-
-    --card: 220 13% 12%; /* Slightly lighter dark charcoal for cards */
-    --card-foreground: 210 40% 98%; /* Off-white */
-
-    --popover: 220 13% 12%; /* Slightly lighter dark charcoal */
-    --popover-foreground: 210 40% 98%; /* Off-white */
-
-    --primary: 142.1 76.2% 45%; /* Green, slightly desaturated for dark mode */
-    --primary-foreground: 210 40% 98%; /* Light text */
-
-    --secondary: 220 13% 18%; /* Medium dark charcoal */
-    --secondary-foreground: 210 40% 98%; /* Light text */
-
-    --muted: 220 13% 18%; /* Medium dark charcoal */
-    --muted-foreground: 215 20.2% 65.1%; /* Medium light gray */
-
-    --accent: 220 13% 18%; /* Medium dark charcoal */
-    --accent-foreground: 210 40% 98%; /* Light text */
-
-    --destructive: 0 62.8% 30.6%; /* Darker Red */
-    --destructive-foreground: 210 40% 98%; /* Off-white */
-
-    --border: 220 13% 22%; /* Dark border */
-    --input: 220 13% 18%; /* Dark input border */
-    --ring: 142.1 76.2% 45%; /* Primary green for ring */
-
-    --radius: 0.5rem;
-
-    --sidebar-background: var(--background); /* Match global background */
-    --sidebar-foreground: 210 40% 98%; /* Off-white */
-    --sidebar-primary: 142.1 76.2% 45%; /* Green */
-    --sidebar-primary-foreground: 210 40% 98%; /* Light text */
-    --sidebar-accent: 220 13% 18%; /* Medium dark charcoal for hover */
-    --sidebar-accent-foreground: 210 40% 98%; /* Light text */
-    --sidebar-border: 220 13% 22%; /* Dark border */
-    --sidebar-ring: 142.1 76.2% 45%; /* Primary green for ring */
-    --sidebar-width: 60px; /* Fixed width for collapsed sidebar */
+    /* No changes needed here, :root now defines the dark theme */
   }
 }
 
