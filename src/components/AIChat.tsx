@@ -148,7 +148,7 @@ const AIChat = forwardRef<HTMLDivElement, AIChatProps>(({ onCommandRecognized },
                   {t("typing")}
                 </div>
               </div>
-            )}
+            ))}
             <div ref={messagesEndRef} />
           </div>
         </ScrollArea>
