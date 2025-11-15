@@ -137,5 +137,9 @@
   "typing": "Набирає...",
   "toggle_menu": "Перемкнути меню",
   "no_language_found": "Мову не знайдено.",
-  "marketplace_description": "Маркетплейс товарів та послуг"
+  "marketplace_description": "Маркетплейс товарів та послуг",
+  "close_cart": "Закрити кошик",
+  "decrease_quantity": "Зменшити кількість {{itemName}}",
+  "increase_quantity": "Збільшити кількість {{itemName}}",
+  "remove_item": "Видалити {{itemName}} з кошика"
 }

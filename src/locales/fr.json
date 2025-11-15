@@ -137,5 +137,9 @@
   "typing": "Écriture...",
   "toggle_menu": "Basculer le menu",
   "no_language_found": "Aucune langue trouvée.",
-  "marketplace_description": "Marché de biens et services"
+  "marketplace_description": "Marché de biens et services",
+  "close_cart": "Fermer le panier",
+  "decrease_quantity": "Diminuer la quantité de {{itemName}}",
+  "increase_quantity": "Augmenter la quantité de {{itemName}}",
+  "remove_item": "Retirer {{itemName}} du panier"
 }

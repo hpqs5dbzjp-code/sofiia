@@ -137,5 +137,9 @@
   "typing": "جارٍ الكتابة...",
   "toggle_menu": "تبديل القائمة",
   "no_language_found": "لم يتم العثور على لغة.",
-  "marketplace_description": "سوق للسلع والخدمات"
+  "marketplace_description": "سوق للسلع والخدمات",
+  "close_cart": "إغلاق السلة",
+  "decrease_quantity": "تقليل كمية {{itemName}}",
+  "increase_quantity": "زيادة كمية {{itemName}}",
+  "remove_item": "إزالة {{itemName}} من السلة"
 }

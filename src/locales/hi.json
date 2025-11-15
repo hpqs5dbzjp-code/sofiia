@@ -137,5 +137,9 @@
   "typing": "टाइप कर रहा है...",
   "toggle_menu": "मेनू टॉगल करें",
   "no_language_found": "कोई भाषा नहीं मिली।",
-  "marketplace_description": "सामानों और सेवाओं के लिए बाज़ार"
+  "marketplace_description": "सामानों और सेवाओं के लिए बाज़ार",
+  "close_cart": "कार्ट बंद करें",
+  "decrease_quantity": "{{itemName}} की मात्रा घटाएँ",
+  "increase_quantity": "{{itemName}} की मात्रा बढ़ाएँ",
+  "remove_item": "कार्ट से {{itemName}} हटाएँ"
 }

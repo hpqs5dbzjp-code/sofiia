@@ -137,5 +137,9 @@
   "typing": "Tippt...",
   "toggle_menu": "Menü umschalten",
   "no_language_found": "Keine Sprache gefunden.",
-  "marketplace_description": "Marktplatz für Waren und Dienstleistungen"
+  "marketplace_description": "Marktplatz für Waren und Dienstleistungen",
+  "close_cart": "Warenkorb schließen",
+  "decrease_quantity": "Menge von {{itemName}} verringern",
+  "increase_quantity": "Menge von {{itemName}} erhöhen",
+  "remove_item": "{{itemName}} aus dem Warenkorb entfernen"
 }

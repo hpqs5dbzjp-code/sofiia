@@ -137,5 +137,9 @@
   "typing": "入力中...",
   "toggle_menu": "メニューを切り替える",
   "no_language_found": "言語が見つかりません。",
-  "marketplace_description": "商品とサービスのマーケットプレイス"
+  "marketplace_description": "商品とサービスのマーケットプレイス",
+  "close_cart": "カートを閉じる",
+  "decrease_quantity": "{{itemName}} の数量を減らす",
+  "increase_quantity": "{{itemName}} の数量を増やす",
+  "remove_item": "カートから {{itemName}} を削除"
 }

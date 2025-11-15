@@ -137,5 +137,9 @@
   "typing": "Typing...",
   "toggle_menu": "Toggle menu",
   "no_language_found": "No language found.",
-  "marketplace_description": "Marketplace for goods and services"
+  "marketplace_description": "Marketplace for goods and services",
+  "close_cart": "Close cart",
+  "decrease_quantity": "Decrease quantity of {{itemName}}",
+  "increase_quantity": "Increase quantity of {{itemName}}",
+  "remove_item": "Remove {{itemName}} from cart"
 }

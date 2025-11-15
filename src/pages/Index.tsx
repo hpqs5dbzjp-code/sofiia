@@ -8,8 +8,9 @@ import LoginRegisterModal from "@/components/LoginRegisterModal";
 import { toast } from "sonner";
 import Sidebar from "@/components/Sidebar";
 import HelpModal from "@/components/HelpModal";
-import CartModal from "@/components/CartModal";
-import FloatingCartButton from "@/components/FloatingCartButton"; // Import the new component
+import CartModal from "@/components/CartModal"; // Mobile Sheet
+import CartIslandPanel from "@/components/CartIslandPanel"; // Desktop Island
+import FloatingCartButton from "@/components/FloatingCartButton";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useTranslation } from "react-i18next";
@@ -22,20 +23,17 @@ const Index = () => {
   const [showCartModal, setShowCartModal] = useState(false);
   const [showDashboardContent, setShowDashboardContent] = useState(false);
   const [activeSection, setActiveSection] = useState<'chat' | 'dashboard' | 'cart' | 'help' | 'home'>('chat');
-  // Removed isSidebarCollapsed state
   const { t } = useTranslation();
 
   const chatRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // When user logs in, automatically show dashboard and set active section
     if (isLoggedIn && !showDashboardContent) {
       setShowDashboardContent(true);
       setActiveSection('dashboard');
     } else if (!isLoggedIn && showDashboardContent) {
-      // If logged out, hide dashboard
       setShowDashboardContent(false);
-      setActiveSection('chat'); // Default to chat
+      setActiveSection('chat');
     }
   }, [isLoggedIn, showDashboardContent]);
 
@@ -54,7 +52,7 @@ const Index = () => {
         setShowLoginRegisterModal(true);
         toast.info(t("purchase_login_info_toast"));
       } else {
-        setShowCartModal(true); // Open cart modal for purchase flow
+        setShowCartModal(true);
         setActiveSection('cart');
         toast.info(t("opening_cart_info_toast"));
       }
@@ -65,18 +63,13 @@ const Index = () => {
     }
   };
 
-  // Removed toggleSidebarCollapse function
-
-  // Determine the margin-left for the main content based on sidebar state
-  // Sidebar is now permanently collapsed to 60px
   const mainContentMarginClass = isMobile
-    ? "ml-0" // No margin on mobile, sidebar is a sheet
-    : "lg:ml-[60px]"; // Fixed collapsed sidebar width
+    ? "ml-0"
+    : "lg:ml-[60px]";
 
-  // Determine the width for the main content based on sidebar state
   const mainContentWidthClass = isMobile
-    ? "w-full" // Full width on mobile
-    : "lg:w-[calc(100%-60px)]"; // Fixed collapsed sidebar width
+    ? "w-full"
+    : "lg:w-[calc(100%-60px)]";
 
   return (
     <div className="flex min-h-screen bg-background text-foreground">
@@ -85,10 +78,8 @@ const Index = () => {
         showDashboardContent={showDashboardContent}
         onShowLoginRegister={() => setShowLoginRegisterModal(true)}
         onShowHelp={() => setShowHelpModal(true)}
-        onShowCart={() => setShowCartModal(true)}
         activeSection={activeSection}
         onSetActiveSection={setActiveSection}
-        // isCollapsed and toggleCollapse props are removed
       />
 
       <div className={cn(
@@ -118,11 +109,22 @@ const Index = () => {
         isOpen={showHelpModal}
         onClose={() => setShowHelpModal(false)}
       />
-      <CartModal
-        isOpen={showCartModal}
-        onClose={() => setShowCartModal(false)}
-        onShowLoginRegister={() => setShowLoginRegisterModal(true)}
-      />
+
+      {/* Conditional rendering for Cart UI */}
+      {isMobile ? (
+        <CartModal
+          isOpen={showCartModal}
+          onClose={() => setShowCartModal(false)}
+          onShowLoginRegister={() => setShowLoginRegisterModal(true)}
+        />
+      ) : (
+        <CartIslandPanel
+          isOpen={showCartModal}
+          onClose={() => setShowCartModal(false)}
+          onShowLoginRegister={() => setShowLoginRegisterModal(true)}
+        />
+      )}
+      
       <FloatingCartButton onShowCart={() => setShowCartModal(true)} />
     </div>
   );

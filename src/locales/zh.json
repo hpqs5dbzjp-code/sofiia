@@ -137,5 +137,9 @@
   "typing": "正在输入...",
   "toggle_menu": "切换菜单",
   "no_language_found": "未找到语言。",
-  "marketplace_description": "商品和服务市场"
+  "marketplace_description": "商品和服务市场",
+  "close_cart": "关闭购物车",
+  "decrease_quantity": "减少 {{itemName}} 的数量",
+  "increase_quantity": "增加 {{itemName}} 的数量",
+  "remove_item": "从购物车中移除 {{itemName}}"
 }

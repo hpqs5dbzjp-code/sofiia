@@ -137,5 +137,9 @@
   "typing": "Escribiendo...",
   "toggle_menu": "Alternar menú",
   "no_language_found": "No se encontró el idioma.",
-  "marketplace_description": "Mercado de bienes y servicios"
+  "marketplace_description": "Mercado de bienes y servicios",
+  "close_cart": "Cerrar carrito",
+  "decrease_quantity": "Disminuir cantidad de {{itemName}}",
+  "increase_quantity": "Aumentar cantidad de {{itemName}}",
+  "remove_item": "Eliminar {{itemName}} del carrito"
 }

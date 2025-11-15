@@ -137,5 +137,9 @@
   "typing": "Печатает...",
   "toggle_menu": "Переключить меню",
   "no_language_found": "Язык не найден.",
-  "marketplace_description": "Торговая площадка для товаров и услуг"
+  "marketplace_description": "Торговая площадка для товаров и услуг",
+  "close_cart": "Закрыть корзину",
+  "decrease_quantity": "Уменьшить количество {{itemName}}",
+  "increase_quantity": "Увеличить количество {{itemName}}",
+  "remove_item": "Удалить {{itemName}} из корзины"
 }

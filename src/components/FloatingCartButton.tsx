@@ -21,8 +21,10 @@ const FloatingCartButton: React.FC<FloatingCartButtonProps> = ({ onShowCart }) =
         <Button
           variant="default"
           size="icon"
-          className="fixed right-4 top-1/2 -translate-y-1/2 z-50 rounded-full h-12 w-12 shadow-lg transition-all duration-200 hover:scale-105 bg-primary text-primary-foreground hover:bg-primary/90"
+          className="fixed right-4 top-4 z-50 rounded-full h-11 w-11 shadow-sm transition-all duration-200 hover:scale-105 bg-primary text-primary-foreground hover:bg-primary/90"
           onClick={onShowCart}
+          aria-label={t("cart")}
+          aria-expanded={cartItemCount > 0}
         >
           <ShoppingCart className="h-5 w-5" />
           {cartItemCount > 0 && (
