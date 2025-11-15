@@ -155,31 +155,32 @@ const Sidebar: React.FC<SidebarProps> = ({
       "flex h-full flex-col justify-between bg-sidebar text-sidebar-foreground p-4 shadow-lg transition-all duration-300 ease-in-out",
       isCollapsed ? "w-[60px] items-center" : "w-full"
     )}>
+      {/* Toggle button - moved to top */}
+      <div className={cn("flex items-center pt-2", isCollapsed ? "justify-center" : "justify-end")}>
+        {!isMobile && (
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={toggleCollapse}
+            className="text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+          >
+            {isCollapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
+            <span className="sr-only">{t("toggle_menu")}</span>
+          </Button>
+        )}
+      </div>
+
       <div className="space-y-2">
         {/* SofiIA Title and Description */}
         {!isCollapsed && (
-          <div className="flex flex-col items-start mb-4 pl-2">
+          <div className="flex flex-col items-start mb-4 pl-2"> {/* Added mb-4 for spacing below title/description */}
             <h2 className="text-4xl font-extrabold text-foreground text-left">SofiIA</h2>
             <p className="text-sm text-muted-foreground text-left mt-1">
               {t("marketplace_description")}
             </p>
           </div>
         )}
-        {/* Toggle button */}
-        <div className={cn("flex items-center mb-4", isCollapsed ? "justify-center" : "justify-end")}>
-          {!isMobile && (
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={toggleCollapse}
-              className="text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-            >
-              {isCollapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
-              <span className="sr-only">{t("toggle_menu")}</span>
-            </Button>
-          )}
-        </div>
-
+        
         {renderMenuItem(Home, "home", handleHomeClick, activeSection === 'home')}
         {isLoggedIn && renderMenuItem(LayoutDashboard, "dashboard", handleDashboardClick, showDashboardContent)}
         {renderMenuItem(ShoppingCart, "cart", handleCartClick, activeSection === 'cart', cartItemCount)}
