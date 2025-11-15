@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --bg-main-color: #0D0D0F; /* Explicitly define for sidebar */
+    --bg-main-color: rgba(30, 30, 30, 0.85); /* Explicitly define for sidebar with transparency */
     --bg-page-color: #262626; /* Explicitly define for main content - UPDATED */
     --bg-panel-color: #282828;
     --bg-elevated-color: #333333;
