@@ -206,5 +206,6 @@
   "user_activated_toast": "تم تفعيل المستخدم بنجاح!",
   "user_blocked_toast": "تم حظر المستخدم بنجاح!",
   "sending_message_to_user_toast": "جارٍ إرسال رسالة إلى {{email}}...",
-  "viewing_user_stats_toast": "جارٍ عرض إحصائيات {{email}}..."
+  "viewing_user_stats_toast": "جارٍ عرض إحصائيات {{email}}...",
+  "supabase_realtime_error_toast": "خطأ підключення Supabase Realtime. Дані можуть бути не в реальному часі."
 }

@@ -183,7 +183,7 @@ const AdminAnalyticsContent: React.FC = () => {
     <div className="space-y-8">
       {/* Data Overview */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Card className="bg-card text-card-foreground rounded-lg">
+        <Card className="bg-card text-card-foreground rounded-lg border-none">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-foreground">{t("total_active_users")}</CardTitle>
             <Users className="h-4 w-4 text-muted-foreground" />
@@ -192,7 +192,7 @@ const AdminAnalyticsContent: React.FC = () => {
             <div className="text-2xl font-bold text-foreground">{adminData.activeUsers}</div>
           </CardContent>
         </Card>
-        <Card className="bg-card text-card-foreground rounded-lg">
+        <Card className="bg-card text-card-foreground rounded-lg border-none">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-foreground">{t("referral_conversion_rate")}</CardTitle>
             <Percent className="h-4 w-4 text-muted-foreground" />
@@ -201,7 +201,7 @@ const AdminAnalyticsContent: React.FC = () => {
             <div className="text-2xl font-bold text-foreground">{(adminData.referralConversionRate * 100).toFixed(2)}%</div>
           </CardContent>
         </Card>
-        <Card className="bg-card text-card-foreground rounded-lg">
+        <Card className="bg-card text-card-foreground rounded-lg border-none">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-foreground">{t("total_user_profit")}</CardTitle>
             <DollarSign className="h-4 w-4 text-muted-foreground" />
@@ -210,7 +210,7 @@ const AdminAnalyticsContent: React.FC = () => {
             <div className="text-2xl font-bold text-foreground">${adminData.totalUserProfit.toFixed(2)}</div>
           </CardContent>
         </Card>
-        <Card className="bg-card text-card-foreground rounded-lg">
+        <Card className="bg-card text-card-foreground rounded-lg border-none">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium text-foreground">{t("total_platform_profit")}</CardTitle>
             <DollarSign className="h-4 w-4 text-muted-foreground" />
@@ -222,7 +222,7 @@ const AdminAnalyticsContent: React.FC = () => {
       </div>
 
       {/* User Management */}
-      <Card className="bg-card text-card-foreground rounded-lg">
+      <Card className="bg-card text-card-foreground rounded-lg border-none">
         <CardHeader>
           <CardTitle className="text-foreground">{t("manage_users")}</CardTitle>
         </CardHeader>
@@ -241,7 +241,7 @@ const AdminAnalyticsContent: React.FC = () => {
               <SelectTrigger className="w-full sm:w-[180px] bg-input text-foreground border-none">
                 <SelectValue placeholder={t("filter_by_role")} />
               </SelectTrigger>
-              <SelectContent className="bg-popover text-popover-foreground border-border">
+              <SelectContent className="bg-popover text-popover-foreground border-none">
                 <SelectItem value="all">{t("all_roles")}</SelectItem>
                 <SelectItem value="admin">{t("admin_role")}</SelectItem>
                 <SelectItem value="referral">{t("referral_role")}</SelectItem>
@@ -320,7 +320,7 @@ const AdminAnalyticsContent: React.FC = () => {
       </Card>
 
       {/* Payout Management */}
-      <Card className="bg-card text-card-foreground rounded-lg">
+      <Card className="bg-card text-card-foreground rounded-lg border-none">
         <CardHeader>
           <CardTitle className="text-foreground">{t("payout_management")}</CardTitle>
         </CardHeader>
@@ -331,7 +331,7 @@ const AdminAnalyticsContent: React.FC = () => {
               <SelectTrigger id="payout-user" className="bg-input text-foreground border-none">
                 <SelectValue placeholder={t("select_user")} />
               </SelectTrigger>
-              <SelectContent className="bg-popover text-popover-foreground border-border">
+              <SelectContent className="bg-popover text-popover-foreground border-none">
                 {users.map(user => (
                   <SelectItem key={user.id} value={user.id}>{user.email} ({user.role})</SelectItem>
                 ))}
@@ -360,7 +360,7 @@ const AdminAnalyticsContent: React.FC = () => {
         </CardContent>
       </Card>
 
-      <Card className="bg-card text-card-foreground rounded-lg">
+      <Card className="bg-card text-card-foreground rounded-lg border-none">
         <CardHeader>
           <CardTitle className="text-foreground">{t("campaign_management")}</CardTitle>
         </CardHeader>
@@ -379,14 +379,14 @@ const AdminAnalyticsContent: React.FC = () => {
               </>
             )}
           </Button>
-          <Button variant="outline" className="w-full border-border bg-secondary hover:bg-accent text-secondary-foreground rounded-md">
+          <Button variant="outline" className="w-full border-none bg-secondary hover:bg-accent text-secondary-foreground rounded-md">
             <ClipboardList className="h-4 w-4 mr-2" /> {t("manage_user_roles")}
           </Button>
         </CardContent>
       </Card>
 
       {/* Logs */}
-      <Card className="bg-card text-card-foreground rounded-lg">
+      <Card className="bg-card text-card-foreground rounded-lg border-none">
         <CardHeader>
           <CardTitle className="text-foreground">{t("activity_logs")}</CardTitle>
         </CardHeader>

@@ -10,9 +10,12 @@ import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button"; // Import Button
+import { LogOut } from "lucide-react"; // Import LogOut icon
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"; // Import Tooltip
 
 const AdminAnalyticsPage: React.FC = () => {
-  const { isAdmin, isLoggedIn } = useAuth();
+  const { isAdmin, isLoggedIn, logout } = useAuth(); // Get logout function
   const navigate = useNavigate();
   const { t } = useTranslation();
   const isMobile = useIsMobile();
@@ -27,15 +30,18 @@ const AdminAnalyticsPage: React.FC = () => {
     }
   }, [isLoggedIn, isAdmin, navigate, t]);
 
-  // Placeholder for AI chat commands, if admin chat needs specific commands
   const handleAIChatCommand = (command: 'showDashboard' | 'purchase' | 'help') => {
-    // Admin chat might have different commands or handle them differently
     console.log("Admin AI Chat Command:", command);
     toast.info(`Admin AI Chat received command: ${command}`);
   };
 
+  const handleLogout = () => {
+    logout();
+    navigate('/');
+  };
+
   if (!isLoggedIn || !isAdmin) {
-    return null; // Or a loading spinner, or a simple message
+    return null;
   }
 
   return (
@@ -43,7 +49,25 @@ const AdminAnalyticsPage: React.FC = () => {
       "flex flex-col min-h-screen bg-background text-foreground",
       isMobile ? "p-4" : "p-8"
     )}>
-      <h1 className="text-3xl font-bold mb-6 text-foreground">{t("admin_analytics_page_title")}</h1>
+      <div className="flex items-center justify-between mb-6">
+        <h1 className="text-3xl font-bold text-foreground">{t("admin_analytics_page_title")}</h1>
+        <Tooltip delayDuration={0}>
+          <TooltipTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={handleLogout}
+              className="text-destructive hover:bg-destructive/20"
+              aria-label={t("logout")}
+            >
+              <LogOut className="h-5 w-5" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="left" className="bg-popover text-popover-foreground border-none">
+            {t("logout")}
+          </TooltipContent>
+        </Tooltip>
+      </div>
 
       <div className={cn(
         "grid gap-8",
@@ -51,7 +75,7 @@ const AdminAnalyticsPage: React.FC = () => {
       )}>
         {/* Main AI Chat Assistant */}
         <div className={cn(
-          "flex flex-col rounded-3xl bg-card", // Removed shadow-lg
+          "flex flex-col rounded-3xl bg-card border-none", // Removed shadow-lg, added border-none
           isMobile ? "col-span-1 h-[50vh]" : "lg:col-span-2 h-[80vh]"
         )}>
           <div className="p-4 border-b border-border">
@@ -70,7 +94,7 @@ const AdminAnalyticsPage: React.FC = () => {
         )}>
           <AdminAnalyticsContent />
           {/* Placeholder for AI Agents or other admin-specific widgets */}
-          <Card className="bg-card text-card-foreground rounded-lg"> {/* Removed shadow-lg */}
+          <Card className="bg-card text-card-foreground rounded-lg border-none"> {/* Removed shadow-lg, added border-none */}
             <CardHeader>
               <CardTitle className="text-foreground">{t("connected_ai_agents")}</CardTitle>
             </CardHeader>

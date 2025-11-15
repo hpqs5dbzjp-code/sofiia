@@ -206,5 +206,6 @@
   "user_activated_toast": "उपयोगकर्ता सफलतापूर्वक सक्रिय हो गया!",
   "user_blocked_toast": "उपयोगकर्ता सफलतापूर्वक ब्लॉक हो गया!",
   "sending_message_to_user_toast": "{{email}} को संदेश भेज रहा है...",
-  "viewing_user_stats_toast": "{{email}} के लिए सांख्यिकी देख रहा है..."
+  "viewing_user_stats_toast": "{{email}} के लिए सांख्यिकी देख रहा है...",
+  "supabase_realtime_error_toast": "Supabase Realtime connection error. Data might not be real-time."
 }
