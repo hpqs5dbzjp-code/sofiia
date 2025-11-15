@@ -17,7 +17,7 @@ import {
   ChevronRight,
   Link as LinkIcon,
   Settings,
-  Sparkles, // Import Sparkles icon
+  // Sparkles, // Removed Sparkles icon
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
@@ -32,7 +32,6 @@ interface SidebarProps {
   onShowLoginRegister: () => void;
   onShowHelp: () => void;
   onShowCart: () => void;
-  // onScrollToChat removed as it's no longer used
   activeSection: 'chat' | 'dashboard' | 'cart' | 'help' | 'home';
   onSetActiveSection: (section: 'chat' | 'dashboard' | 'cart' | 'help' | 'home') => void;
   isCollapsed: boolean;
@@ -45,7 +44,6 @@ const Sidebar: React.FC<SidebarProps> = ({
   onShowLoginRegister,
   onShowHelp,
   onShowCart,
-  // onScrollToChat removed from destructuring
   activeSection,
   onSetActiveSection,
   isCollapsed,
@@ -136,9 +134,8 @@ const Sidebar: React.FC<SidebarProps> = ({
       <div className="space-y-2">
         {/* SofiIA Title */}
         {!isCollapsed && (
-          <div className="flex items-center justify-center mb-4">
-            <Sparkles className="h-6 w-6 text-blue-600 mr-2" />
-            <h2 className="text-3xl font-extrabold text-blue-600 text-center">SofiIA</h2>
+          <div className="flex items-center justify-start mb-4 pl-2"> {/* Changed justify-center to justify-start and added pl-2 for padding */}
+            <h2 className="text-4xl font-extrabold text-black text-left">SofiIA</h2> {/* Changed text-blue-600 to text-black and text-center to text-left, increased font size */}
           </div>
         )}
         {/* Toggle button */}
