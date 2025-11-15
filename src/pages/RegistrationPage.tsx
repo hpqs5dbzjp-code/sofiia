@@ -27,7 +27,6 @@ import { apiService } from "@/services/apiService";
 import { referralLinkGenerator } from "@/utils/referralLinkGenerator";
 import { emailService } from "@/services/emailService";
 import { useState } from "react";
-import { useAuth } from "@/context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -46,7 +45,6 @@ interface RegistrationFormValues {
 const RegistrationPage = () => {
   const { t } = useTranslation();
   const [referralLink, setReferralLink] = useState<string | null>(null);
-  const { login } = useAuth();
   const navigate = useNavigate();
 
   const formSchema = z.object({
@@ -81,25 +79,31 @@ const RegistrationPage = () => {
 
   const onSubmit = async (values: RegistrationFormValues) => {
     toast.loading(t("registering_user"));
-    // Pass the role to the register function
+    console.log("Attempting registration with values:", values);
     const result = await apiService.register({
       email: values.email,
       password: values.password,
-      role: values.role, // Pass the selected roles
+      role: values.role,
     });
     toast.dismiss();
+    console.log("Registration API result:", result);
 
     if (result.success && result.data?.userId) {
       toast.success(t("registration_successful_toast"));
       const userId = result.data.userId;
-      login(userId); // AuthContext will now handle session and profile fetching
       const generatedLink = referralLinkGenerator(userId);
       setReferralLink(generatedLink);
       toast.info(`${t("your_referral_link")}: ${generatedLink}`, { duration: 5000 });
       emailService.triggerRegistrationEmail(userId, values.email);
-      navigate("/");
+      navigate("/"); // Navigate to home after successful registration and login
     } else {
       toast.error(result.error || t("registration_failed_toast"));
+      if (result.error?.includes("confirm your account")) {
+        // If email confirmation is required, don't navigate, let user see the message
+        // and manually log in after confirmation.
+      } else {
+        // For other errors, user might want to try again on the same page
+      }
     }
   };
 

@@ -54,11 +54,15 @@ export const apiService = {
       return { success: false, error: error.message };
     }
 
-    if (data.user) {
-      return { success: true, data: { userId: data.user.id } };
+    // Check if a session was immediately created (e.g., if email confirmation is off)
+    if (data.session) {
+      return { success: true, data: { userId: data.user?.id || data.session.user.id } };
+    } else if (data.user && !data.session) {
+      // User created, but no session (likely email confirmation required)
+      return { success: false, error: "Registration successful! Please check your email to confirm your account and log in." };
     } else {
-      // This case might happen if email confirmation is required but not yet done
-      return { success: false, error: "Registration successful, but user data not immediately available. Check email for confirmation." };
+      // Fallback for unexpected scenarios
+      return { success: false, error: "Registration failed: No user data or session returned." };
     }
   },
 
@@ -115,7 +119,7 @@ export const apiService = {
         platformProfit: 2500.50,
         userRoles: [
           { id: 'user1', email: 'user1@example.com', role: 'referrer' },
-          { id: 'user2', email: 'user2@example.com', role: 'buyer' },
+          { id: 'user2@example.com', email: 'user2@example.com', role: 'buyer' },
           { id: 'admin-user-id', email: 'admin@example.com', role: 'admin' }, // This ID will be replaced by actual Supabase user IDs
         ],
         logs: [
