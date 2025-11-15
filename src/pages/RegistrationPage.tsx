@@ -41,12 +41,13 @@ const RegistrationPage = () => {
     email: z.string().email({ message: t("invalid_email") }),
     password: z.string().min(8, { message: t("password_min_length") }),
     confirmPassword: z.string(),
-    role: z.enum(["referral", "owner", "buyer"], { message: t("select_role_prompt") }),
+    role: z.array(z.enum(["referral", "owner", "buyer"])).optional(), // Changed to array for multi-select checkboxes
     country: z.string().min(1, { message: t("select_your_country") }),
     language: z.string().min(1, { message: t("select_your_preferred_language") }),
     agreement: z.boolean().refine((val) => val === true, {
       message: t("terms_agreement_required"),
     }),
+    emailSubscription: z.boolean().default(false).optional(), // New field for email subscription
   }).refine((data) => data.password === data.confirmPassword, {
     message: t("passwords_dont_match"),
     path: ["confirmPassword"],
@@ -58,26 +59,27 @@ const RegistrationPage = () => {
       email: "",
       password: "",
       confirmPassword: "",
-      role: "buyer",
+      role: [], // Default to empty array for roles
       country: "",
       language: "",
       agreement: false,
+      emailSubscription: false, // Default for new field
     },
   });
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     toast.loading(t("registering_user"));
-    const result = await apiService.register(values);
+    const result = await apiService.register(values); // This will be a mock call without a backend
     toast.dismiss();
 
     if (result.success) {
       toast.success(t("registration_successful_toast"));
-      const userId = result.data?.userId || "temp-user-id";
+      const userId = result.data?.userId || "temp-user-id"; // Mock userId
       login(userId);
       const generatedLink = referralLinkGenerator(userId);
       setReferralLink(generatedLink);
       toast.info(`${t("your_referral_link")}: ${generatedLink}`, { duration: 5000 });
-      emailService.triggerRegistrationEmail(userId, values.email);
+      emailService.triggerRegistrationEmail(userId, values.email); // This will be a mock call without a backend
       navigate("/");
     } else {
       toast.error(result.error || t("registration_failed_toast"));
@@ -142,21 +144,43 @@ const RegistrationPage = () => {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="text-foreground">{t("role")}</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl>
-                      <SelectTrigger className="bg-input text-foreground border-border">
-                        <SelectValue placeholder={t("select_a_role")} />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent className="bg-popover text-popover-foreground border-border">
-                      <SelectItem value="referral">{t("referral_role")}</SelectItem>
-                      <SelectItem value="owner">{t("owner_role")}</SelectItem>
-                      <SelectItem value="buyer">{t("buyer_role")}</SelectItem>
-                    </SelectContent>
-                  </Select>
                   <FormDescription className="text-muted-foreground">
                     {t("role_description")}
                   </FormDescription>
+                  <div className="space-y-2">
+                    {["referral", "owner", "buyer"].map((roleOption) => (
+                      <FormField
+                        key={roleOption}
+                        control={form.control}
+                        name="role"
+                        render={({ field: innerField }) => {
+                          const isChecked = innerField.value?.includes(roleOption);
+                          return (
+                            <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                              <FormControl>
+                                <Checkbox
+                                  checked={isChecked}
+                                  onCheckedChange={(checked) => {
+                                    return checked
+                                      ? innerField.onChange([...(innerField.value || []), roleOption])
+                                      : innerField.onChange(
+                                          innerField.value?.filter(
+                                            (value) => value !== roleOption
+                                          )
+                                        );
+                                  }}
+                                  className="border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
+                                />
+                              </FormControl>
+                              <FormLabel className="font-normal text-foreground">
+                                {t(`${roleOption}_role`)}
+                              </FormLabel>
+                            </FormItem>
+                          );
+                        }}
+                      />
+                    ))}
+                  </div>
                   <FormMessage />
                 </FormItem>
               )}
@@ -224,6 +248,30 @@ const RegistrationPage = () => {
                     </FormLabel>
                     <FormDescription className="text-muted-foreground">
                       {t("agreement_description")}
+                    </FormDescription>
+                  </div>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="emailSubscription"
+              render={({ field }) => (
+                <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border border-border p-4">
+                  <FormControl>
+                    <Checkbox
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                      className="border-border data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground"
+                    />
+                  </FormControl>
+                  <div className="space-y-1 leading-none">
+                    <FormLabel className="text-foreground">
+                      {t("email_subscription_label")}
+                    </FormLabel>
+                    <FormDescription className="text-muted-foreground">
+                      {t("email_subscription_description")}
                     </FormDescription>
                   </div>
                   <FormMessage />
